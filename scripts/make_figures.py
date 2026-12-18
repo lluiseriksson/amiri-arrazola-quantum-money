@@ -99,7 +99,7 @@ def make_fig1(hp_data: dict) -> None:
     # Panel (a): M=2 hidden-matching thresholds vs universal bound
     ax1.axhline(25.0, color="#333333", linestyle=":", linewidth=1.2, label=r"Asymptotic limit $25\%$ ($\epsilon_r\to 0$)")
     ax1.plot(ns_even, e_univ, color="#7f7f7f", linestyle="--", label=r"Universal-cloning bound $\frac{1}{4}-\frac{1}{4(n+1)}$")
-    ax1.plot(ns_even, e_exact, color="#1b5e91", linestyle="-", label=r"Exact single-game $\frac{1}{4}-\frac{1}{4(n-1)}$ (Thm. 2)")
+    ax1.plot(ns_even, e_exact, color="#1b5e91", linestyle="-", label=r"Exact single-game $\frac{1}{4}-\frac{1}{4(n-1)}$ (Thm. 3.2)")
     ax1.plot(ns_even, e_997, color="#c94a38", linestyle="-.", linewidth=1.5, label=r"Fixed $\frac{997}{999}$ protocol ($\to 24.950\%$)")
 
     ax1.scatter([14], [e_exact[idx14]], color="#1b5e91", s=34, zorder=5)
@@ -124,9 +124,9 @@ def make_fig1(hp_data: dict) -> None:
 
     # Panel (b): M=2 vs M=3 exact single-game thresholds + asymptotic scaling
     ax2.axhline(100.0 / 3.0, color="#2a7f62", linestyle=":", linewidth=1.2, label=r"$M=3$ asymptote $33.\overline{3}\%$")
-    ax2.plot(ns_even, e_m3, color="#2a7f62", linestyle="-", label=r"Exact $M=3$ threshold (Thm. 4)")
+    ax2.plot(ns_even, e_m3, color="#2a7f62", linestyle="-", label=r"Exact $M=3$ threshold (Thm. 5.1)")
     ax2.axhline(25.0, color="#1b5e91", linestyle=":", linewidth=1.2, label=r"$M=2$ asymptote $25\%$")
-    ax2.plot(ns_even, e_exact, color="#1b5e91", linestyle="-", label=r"Exact $M=2$ threshold (Thm. 2)")
+    ax2.plot(ns_even, e_exact, color="#1b5e91", linestyle="-", label=r"Exact $M=2$ threshold (Thm. 3.2)")
     ax2.fill_between(ns_even, e_exact, e_m3, color="#2a7f62", alpha=0.09)
 
     ax2.scatter([14], [e_m3[idx14]], color="#2a7f62", s=34, zorder=5)
@@ -233,7 +233,7 @@ def make_fig2(hp_data: dict) -> None:
     assert abs(float(F14) - float(ref14["F"])) < 1e-12
     assert abs(float(G14) - float(ref14["G"])) < 1e-12
 
-    ax1.set_title(r"(a) Exact asymmetric fidelity frontier $(F, G)$ (Thm. 3)")
+    ax1.set_title(r"(a) Exact asymmetric fidelity frontier $(F, G)$ (Thm. 4.1)")
     ax1.set_xlabel(r"Verifier 1 average fidelity $F$")
     ax1.set_ylabel(r"Verifier 2 average fidelity $G$")
     ax1.set_xlim(0.0, 1.03)
@@ -278,16 +278,16 @@ def make_fig3(hp_data: dict) -> None:
         assert abs(Fmp_q3[idx] - float(ref["F_MP_q3"])) < 1e-12
 
     # Panel (a): Cloning & MP hierarchy
-    ax1.plot(ns, F12_q2, color="#1b5e91", marker="o", markersize=3.2, label=r"$1\to 2$, $q=2$: $\frac{1}{2}+\frac{1}{n}$ (Thms. 1, 2)")
-    ax1.plot(ns, F12_q3, color="#c94a38", linestyle="--", marker="s", markersize=2.8, label=r"$1\to 2$, $q\geq 3$: exact $U(1)^n$ (Thm. 5)")
-    ax1.plot(ns, F13_q2, color="#2a7f62", linestyle="-", marker="^", markersize=3.2, label=r"$1\to 3$, $q=2$: isometric (Thm. 4)")
+    ax1.plot(ns, F12_q2, color="#1b5e91", marker="o", markersize=3.2, label=r"$1\to 2$, $q=2$: $\frac{1}{2}+\frac{1}{n}$ (Thms. 3.1, 3.2)")
+    ax1.plot(ns, F12_q3, color="#c94a38", linestyle="--", marker="s", markersize=2.8, label=r"$1\to 2$, $q\geq 3$: exact $U(1)^n$ (Thm. 6.1)")
+    ax1.plot(ns, F13_q2, color="#2a7f62", linestyle="-", marker="^", markersize=3.2, label=r"$1\to 3$, $q=2$: isometric (Thm. 5.1)")
     ax1.plot(ns, Fmp_q2, color="#7b52ab", linestyle="-.", label=r"$1\to\infty$ MP, $q=2$: $\frac{3}{n}-\frac{2}{n^2}$")
     ax1.plot(ns, Fmp_q3, color="#d9822b", linestyle=":", linewidth=1.9, label=r"$1\to\infty$ MP, $q\geq 3$: $\frac{2}{n}-\frac{1}{n^2}$")
 
     ax1.axhline(0.5, color="#1b5e91", linestyle=":", linewidth=0.8, alpha=0.45)
     ax1.axhline(1.0 / 3.0, color="#2a7f62", linestyle=":", linewidth=0.8, alpha=0.45)
 
-    ax1.set_title(r"(a) Optimal cloning fidelities across $M$ and alphabet $q$")
+    ax1.set_title(r"(a) Analyzed cloning and estimation fidelities")
     ax1.set_xlabel(r"State dimension $n$")
     ax1.set_ylabel(r"Optimal average fidelity $\overline{F}$")
     ax1.set_xlim(1.5, 24.5)
@@ -310,7 +310,7 @@ def make_fig3(hp_data: dict) -> None:
 
     # Shade spectral gap between top two eigenvalues (1/n)
     top1 = [0.5 + 1.0 / n for n in ns_spec]
-    top2 = [0.5 for _ in ns_spec]
+    top2 = [max(0.5, 2.0 / n) for n in ns_spec]
     ax2.fill_between(ns_spec, top2, top1, color="#1b5e91", alpha=0.12)
     ax2.annotate(
         r"Exact top gap $\frac{1}{n}$" + "\n" + r"(all $n\geq 4$; $\frac{1}{6}$ at $n=3$)",
@@ -321,7 +321,7 @@ def make_fig3(hp_data: dict) -> None:
         bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#cccccc", alpha=0.95),
     )
 
-    ax2.set_title(r"(b) Nonzero spectrum of $nQ(n)$ ($B_n$ blocks, Thm. 1)")
+    ax2.set_title(r"(b) Nonzero spectrum of $nQ(n)$ ($B_n$ blocks, Thm. 3.1)")
     ax2.set_xlabel(r"State dimension $n$")
     ax2.set_ylabel(r"Eigenvalue of $nQ(n)$")
     ax2.set_xlim(2.5, 24.5)

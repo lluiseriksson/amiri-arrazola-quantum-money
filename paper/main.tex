@@ -17,7 +17,7 @@
   linkcolor=blue!55!black,
   citecolor=blue!55!black,
   urlcolor=blue!55!black,
-  pdftitle={Exact Hyperoctahedral Resolution of the Amiri-Arrazola Quantum Money Conjectures},
+  pdftitle={Hyperoctahedral Cloning Theory for Discrete Phase States and Hidden-Matching Quantum Money},
   pdfauthor={Lluis Eriksson}
 ]{hyperref}
 
@@ -32,6 +32,7 @@
 
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\Id}{I}
+\newcommand{\Swap}{S_{\mathrm{swap}}}
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\bra}[1]{\langle #1\rvert}
 \newcommand{\braket}[2]{\langle #1\vert #2\rangle}
@@ -40,12 +41,12 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textit{Exact Resolution of the Amiri-Arrazola Quantum Money Conjectures}}
+\fancyhead[L]{\small\textit{Hyperoctahedral Cloning Theory for Discrete Phase States}}
 \fancyhead[R]{\small\textit{Lluis Eriksson}}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
-\title{\textbf{Exact Hyperoctahedral Resolution of the Amiri-Arrazola Quantum Money Conjectures, Asymmetric Cloning Frontier, Multi-Verifier Cloning, and Phase-Alphabet Dichotomy}}
+\title{\textbf{Hyperoctahedral Cloning Theory for Discrete Phase States: Hidden-Matching Quantum Money Security, Asymmetric Pareto Frontier, Isometric 1-to-3 Cloning, and Phase-Alphabet Dichotomy}}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -53,22 +54,22 @@
 \maketitle
 
 \begin{abstract}
-In 2017, Amiri and Arrazola (\emph{Phys.\ Rev.\ A} \textbf{95}, 062334) introduced a family of secret-key hidden-matching quantum money schemes with classical verification based on $n$-dimensional binary phase states $\ket{\phi_x} = n^{-1/2}\sum_{i=1}^n (-1)^{x_i}\ket{i}$ ($x \in \{0,1\}^n$). Casting optimal $1 \to 2$ counterfeiting as a semidefinite program (SDP) with Choi objective operator $Q(n)$ on $(\mathbb{C}^n)^{\otimes 3}$, they verified numerically for $n \le 14$ that $n\norm{Q(n)}_\infty = \frac{1}{2}+\frac{1}{n}$, conjectured that $\overline{F} \le \frac{1}{2}+\frac{1}{n}$ holds for every $n \ge 2$, and conjectured that the resulting noise tolerance approaches the fundamental $25\%$ limit as $n \to \infty$.
+We analyze optimal cloning, state estimation, and counterfeiting security for $n$-dimensional discrete phase states $\ket{\phi_x^{(q)}} = n^{-1/2}\sum_{i=1}^n e^{2\pi i x_i/q}\ket{i}$ ($x \in \mathbb{Z}_q^n$, $n \ge 2$, $q \ge 2$) via representation theory of the hyperoctahedral group $B_n = (\mathbb{Z}_2)^n \rtimes S_n$ and the torus $U(1)^n \rtimes S_n$. For binary phase states ($q=2$), this framework governs the hidden-matching quantum money protocols of Amiri and Arrazola (\emph{Phys.\ Rev.\ A} \textbf{95}, 062334, 2017), who verified numerically for $n \le 14$ that the $1 \to 2$ Choi objective satisfies $n\norm{Q(n)}_\infty = \frac{1}{2}+\frac{1}{n}$ and conjectured $\overline{F} \le \frac{1}{2}+\frac{1}{n}$ and asymptotic $25\%$ noise tolerance for all even $n$. While the symmetric $1 \to 2$ binary cloning bound was independently proved in October to November 2026 by the Omega Institute TruReturing project, full coherent-attack protocol security, the asymmetric cloning frontier, multi-copy binary cloning, and the phase-alphabet dichotomy remained open.
 
-We resolve both conjectures unconditionally for all dimensions and develop the complete cloning theory of discrete phase-state ensembles via representation theory of the hyperoctahedral group $B_n = (\mathbb{Z}_2)^n \rtimes S_n$. First, we obtain the complete closed-form spectrum and multiplicities of $nQ(n)$ for every integer $n \ge 2$, proving $n\norm{Q(n)}_\infty = \frac{1}{2}+\frac{1}{n}$ with exact spectral gap $\frac{1}{n}$ for all $n \ge 4$ ($\frac{1}{6}$ at $n=3$, and $\frac{1}{2}$ at $n=2$). Second, we establish strong SDP duality by constructing an explicit $n$-Kraus $B_n$-covariant symmetric cloner attaining uniform per-state fidelity $F_x = G_x = \frac{1}{2}+\frac{1}{n}$ for every $x \in \{0,1\}^n$ and every $n \ge 2$. For hidden-matching quantum money (even $n \ge 4$), this determines the exact single-game threshold $e_{\mathrm{opt}}^{\mathrm{HM}}(n) = \frac{1}{4}-\frac{1}{4(n-1)}$ (strictly below the universal-cloning bound $\frac{1}{4}-\frac{1}{4(n+1)}$), proving that the protocol noise tolerance satisfies $e_{\min}(n,\epsilon_r) = (1-\epsilon_r)(\frac{1}{4}-\frac{1}{4(n-1)}) \to 25\%$ as $n \to \infty$ and auxiliary overhead $\epsilon_r \to 0^+$ (and approaches $\frac{997}{3996} \approx 24.950\%$ under Amiri and Arrazola's fixed $\epsilon_r = 2/999$). Third, for every $n \ge 2$ and $\lambda \in [0,1]$, we determine the exact asymmetric cloning Pareto frontier $(F,G)$ from the largest real root of a single explicit cubic polynomial $P_n(t,\lambda)=0$. Fourth, for $1 \to 3$ binary cloning, we prove via Perron-Frobenius orbit reduction and Sylvester's criterion that $\overline{F}_{1\to 3}(n;q=2) = \frac{n+6+\sqrt{n^2+12n-12}}{6n}$ for all $n \ge 2$, attained by a pure rank-1 Choi isometry $V_n^{(1\to 3)}$ (unique up to global phase for $n \ge 3$); we also derive the exact measure-and-prepare limit $\overline{F}_{\mathrm{MP}}(n;q=2)=\frac{3}{n}-\frac{2}{n^2}$ and all-$M$ multi-verifier bounds yielding $\lim_{n\to\infty} e_{\mathrm{opt}}^{\mathrm{HM},(M)}(n) = \frac{M-1}{2M}$. Fifth, for $q$-ary phase states ($x \in \mathbb{Z}_q^n$), we prove an exact $q=2$ versus $q \ge 3$ dichotomy: every $q \ge 3$ collapses identically to the continuous $U(1)^n$ ensemble with optimal $1 \to 2$ fidelity $\frac{n+2+\sqrt{n^2+4n-4}}{4n}$ (strictly below $\frac{1}{2}+\frac{1}{n}$ by $\frac{2}{n(n+2+\sqrt{n^2+4n-4})} > 0$) and measure-and-prepare limit $\frac{2}{n}-\frac{1}{n^2}$. All algebraic, spectral, Sylvester, and trace-preservation identities are additionally verified by exact rational arithmetic, 50-digit arbitrary-precision checks, adversarial tests, and a 21-theorem Lean 4.36.0 formalization.
+We establish five main results: (1) the full seven-branch rational spectrum and exact top spectral gap of $nQ(n)$ for all $n \ge 2$; (2) a self-contained coherent-attack security proof for hidden-matching quantum money across all even $n \ge 4$ using trace-nonincreasing conditional Choi maps, a paired white-register Azuma-Hoeffding martingale, and without-replacement sampling concentration, proving exponential unforgeability below $e_{\min}(n,\epsilon_r) = (1-\epsilon_r)(\frac{1}{4}-\frac{1}{4(n-1)}) \to 25\%$ as $n \to \infty$ and $\epsilon_r \to 0^+$ (and $\frac{997}{3996} \approx 24.950\%$ for fixed $\epsilon_r = 2/999$); (3) the exact asymmetric $1 \to 2$ cloning support function and strictly concave Pareto frontier $(F,G)$ from a single cubic $P_n(t,\lambda)=0$ for all $n \ge 2$; (4) the exact $1 \to 3$ binary cloning fidelity $\overline{F}_{1\to 3}(n;q=2) = \frac{n+6+\sqrt{n^2+12n-12}}{6n}$ for all $n \ge 2$, uniquely attained for $n \ge 3$ by a pure rank-1 Choi isometry $V_n^{(1\to 3)}$, together with the exact $1 \to \infty$ estimation limit $\frac{3}{n}-\frac{2}{n^2}$ and all-$M$ multi-verifier bounds yielding $\lim_{n\to\infty} e_{\mathrm{opt}}^{\mathrm{HM},(M)}(n) = \frac{M-1}{2M}$; and (5) an exact two-copy Choi moment dichotomy showing that every $q \ge 3$ collapses to continuous $U(1)^n$ single-copy marginal fidelity objectives with $1 \to 2$ optimum $\frac{n+2+\sqrt{n^2+4n-4}}{4n}$ (strictly below binary by $\frac{2}{n(n+2+\sqrt{n^2+4n-4})} > 0$) and $1 \to \infty$ limit $\frac{2}{n}-\frac{1}{n^2}$. Selected algebraic certificates and finite-dimensional checks are provided in a companion repository with exact rational arithmetic, 50-digit \texttt{mpmath} scripts, \texttt{pytest} checks, and 21 audited Lean 4.36.0 theorems.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Quantum money, conceived by Wiesner \cite{Wiesner1983}, exploits the no-cloning theorem to prevent counterfeiting of quantum banknotes. A major practical barrier to Wiesner's original scheme is that verification requires quantum communication with the bank. Gavinsky \cite{Gavinsky2012} overcame this barrier using hidden-matching quantum retrieval games (QRGs) \cite{BarYossef2004} to achieve classical verification, and subsequent works by Pastawski et al.\ \cite{Pastawski2012} and Georgiou and Kerenidis \cite{Georgiou2015} introduced noise tolerance up to $\frac{1}{2}-\frac{1}{\sqrt{8}} \approx 14.6\%$ and $12.5\%$, respectively.
+Quantum money, introduced by Wiesner \cite{Wiesner1983}, uses the no-cloning theorem to prevent banknote counterfeiting. Gavinsky \cite{Gavinsky2012} achieved classical verification via hidden-matching quantum retrieval games (QRGs) \cite{BarYossef2004}, and subsequent protocols by Pastawski et al.\ \cite{Pastawski2012} and Georgiou and Kerenidis \cite{Georgiou2015} established noise tolerance up to $\frac{1}{2}-\frac{1}{\sqrt{8}} \approx 14.6\%$ and $12.5\%$, respectively. Practical quantum money schemes using BB84 and Wiesner weak coherent states were investigated in \cite{Bozzio2018,Bozzio2019}, while experimental and linear-optical hidden-matching and sampling-matching protocols were developed in \cite{Guan2018,Kumar2019}.
 
-In a landmark paper, Amiri and Arrazola \cite{AmiriArrazola2017} formulated a family of secret-key hidden-matching quantum money schemes with classical verification, linear coin reusability, and near-optimal noise tolerance. Each register of a coin stores an $n$-dimensional binary phase state
+Amiri and Arrazola \cite{AmiriArrazola2017} proposed a family of secret-key hidden-matching quantum money schemes with classical verification, linear coin reusability, and high noise tolerance. Each register of a coin stores an $n$-dimensional binary phase state
 \begin{equation}
 \label{eq:phi_x}
 \ket{\phi_x} = \frac{1}{\sqrt{n}}\sum_{i=1}^{n} (-1)^{x_i}\ket{i}, \qquad x = (x_1,\dots,x_n) \in \{0,1\}^n,
 \end{equation}
-and for even $n \ge 4$, verification relies on a 1-factorization of the complete graph $K_n$ into $n-1$ pairwise disjoint perfect matchings $M_1,\dots,M_{n-1}$. Using a teleportation reduction adapted from Croke and Kent \cite{CrokeKent2012}, Amiri and Arrazola reduced security against arbitrary coherent counterfeiting attacks to a single-register semidefinite program (SDP) maximizing the symmetric average $1 \to 2$ cloning fidelity $\overline{F} = \frac{1}{2}(F+G)$ over all completely positive trace-preserving (CPTP) maps $\Psi : L(\mathcal{X}) \to L(\mathcal{Y}\otimes\mathcal{Z})$ with $\mathcal{X} \cong \mathcal{Y} \cong \mathcal{Z} \cong \mathbb{C}^n$. In the Choi representation $J(\Psi) = \sum_{i,j=1}^n \ketbra{i}{j}_{\mathcal{X}} \otimes \Psi(\ketbra{i}{j})_{\mathcal{Y}\mathcal{Z}}$, this SDP is
+and for even $n \ge 4$, verification uses a 1-factorization of the complete graph $K_n$ into $n-1$ pairwise disjoint perfect matchings $M_1,\dots,M_{n-1}$. In Section II (Security) of \cite{AmiriArrazola2017}, optimal single-register $1 \to 2$ counterfeiting is formulated as a semidefinite program (SDP) maximizing the symmetric average cloning fidelity $\overline{F} = \frac{1}{2}(F+G)$ over completely positive trace-preserving (CPTP) maps $\Psi : L(\mathcal{X}) \to L(\mathcal{Y}\otimes\mathcal{Z})$ with $\mathcal{X} \cong \mathcal{Y} \cong \mathcal{Z} \cong \mathbb{C}^n$. In the Choi representation $J(\Psi) = \sum_{i,j=1}^n \ketbra{i}{j}_{\mathcal{X}} \otimes \Psi(\ketbra{i}{j})_{\mathcal{Y}\mathcal{Z}}$, this SDP is
 \begin{equation}
 \label{eq:primal_sdp}
 \overline{F}_{1\to 2}(n) = \max\Bigl\{ \langle Q(n), X \rangle : X \in L(\mathcal{X}\otimes\mathcal{Y}\otimes\mathcal{Z}),\; X \succeq 0,\; \Tr_{\mathcal{Y}\mathcal{Z}}(X) = \Id_{\mathcal{X}} \Bigr\},
@@ -78,47 +79,36 @@ where $\phi_x := \ketbra{\phi_x}{\phi_x}$ and the $n^3 \times n^3$ objective ope
 \label{eq:Qn_def}
 Q(n) = \frac{1}{2^{n+1}} \sum_{x \in \{0,1\}^n} \Bigl(\phi_x^{\mathcal{X}} \otimes \phi_x^{\mathcal{Y}} \otimes \Id_{\mathcal{Z}} + \phi_x^{\mathcal{X}} \otimes \Id_{\mathcal{Y}} \otimes \phi_x^{\mathcal{Z}}\Bigr).
 \end{equation}
-The dual SDP minimizes $\Tr(Y)$ over Hermitian $Y \in \mathrm{Herm}(\mathcal{X})$ satisfying $Y_{\mathcal{X}} \otimes \Id_{\mathcal{Y}\mathcal{Z}} \succeq Q(n)$, yielding the scalar dual bound $\overline{F}_{1\to 2}(n) \le n\norm{Q(n)}_\infty$ via $Y = \norm{Q(n)}_\infty \Id_{\mathcal{X}}$.
+The dual SDP minimizes $\Tr(Y)$ over Hermitian $Y \in \mathrm{Herm}(\mathcal{X})$ satisfying $Y_{\mathcal{X}} \otimes \Id_{\mathcal{Y}\mathcal{Z}} \succeq Q(n)$, yielding the upper bound $\overline{F}_{1\to 2}(n) \le n\norm{Q(n)}_\infty$ via $Y = \norm{Q(n)}_\infty \Id_{\mathcal{X}}$.
 
-Amiri and Arrazola computed $\norm{Q(n)}_\infty$ numerically only up to $n \le 14$, finding $n\norm{Q(n)}_\infty = \frac{1}{2}+\frac{1}{n}$. At $n=14$, this yields $23.03\%$ tolerable noise after accounting for their $997/999$ white-state fraction, compared to their Section IV Lemma 1 universal-cloning upper bound of $23.3\%$. They explicitly posed two open conjectures in \cite{AmiriArrazola2017}:
+Amiri and Arrazola evaluated $\norm{Q(n)}_\infty$ numerically for $n \le 14$, obtaining $23.03\%$ tolerable noise at $n=14$ with their $997/999$ white-state fraction, compared to their Section III Lemma 1 universal-cloning upper bound of $23.3\%$. They stated two conjectures in \cite{AmiriArrazola2017}:
 \begin{enumerate}[label=\textbf{C\arabic*.},leftmargin=2.2em]
-  \item \emph{Operator-norm and cloning-fidelity conjecture} (Section III of \cite{AmiriArrazola2017}): For all $n \ge 2$, $\overline{F}_{1\to 2}(n) \le n\norm{Q(n)}_\infty = \frac{1}{2}+\frac{1}{n}$.
-  \item \emph{Asymptotic $25\%$ noise-tolerance conjecture} (Abstract, Section I, Section IV, and Conclusion of \cite{AmiriArrazola2017}): As even dimension $n \to \infty$, the tolerable noise of the hidden-matching quantum money scheme approaches $25\%$, matching the general upper bound $\frac{1}{2}-\frac{1}{4}\frac{n+2}{n+1} = \frac{1}{4}-\frac{1}{4(n+1)} \to 25\%$ proved in Section IV Lemma 1 of \cite{AmiriArrazola2017}.
+  \item \emph{Fidelity bound conjecture} (Section II, Eq.\ (21) of \cite{AmiriArrazola2017}): For all even $n \ge 4$ (using $n\norm{Q(n)}_\infty$ as the dual bounding mechanism), $\overline{F}_{1\to 2}(n) \le \frac{1}{2}+\frac{1}{n}$.
+  \item \emph{Asymptotic $25\%$ noise-tolerance conjecture} (Abstract, Sections I and III, and Conclusion of \cite{AmiriArrazola2017}): As even dimension $n \to \infty$, the tolerable noise of the hidden-matching quantum money scheme approaches $25\%$, matching the universal-cloning upper bound $\frac{1}{2}-\frac{1}{4}\frac{n+2}{n+1} = \frac{1}{4}-\frac{1}{4(n+1)} \to 25\%$ proved in Section III Lemma 1 of \cite{AmiriArrazola2017}.
 \end{enumerate}
 
-Despite substantial work on hidden-matching quantum money \cite{Bozzio2018,Bozzio2019}, covariant quantum cloning \cite{Werner1998,KeylWerner1999,Bruss2000,Fan2003,Scarani2005}, and SDP symmetry reduction \cite{Watrous2018}, an exact all-dimension proof of C1 and C2 has remained absent because $Q(n)$ has exponential naive sum size $2^n$ and dimension $n^3$, while its binary-phase symmetry group is the discrete hyperoctahedral group $B_n = (\mathbb{Z}_2)^n \rtimes S_n$ rather than the full unitary group $U(n)$ or continuous torus $U(1)^n$.
+\subsection{Relation to prior work and main contributions}
+\label{sec:prior_art}
 
-\subsection{Main results}
-\label{sec:summary}
+Covariant quantum cloning and phase estimation have a rich literature \cite{Werner1998,KeylWerner1999,Bruss2000,Fan2003,Macchiavello2003,Durt2005,Scarani2005,BaeAcin2006,Watrous2018}. Most closely related to C1, the Omega Institute TruReturing project \cite{TruReturing2026} (preregistration issue \#24701 on 31 October 2026; Lean formalization merged 28 November 2026) independently proved the symmetric $1 \to 2$ binary cloning bound $\overline{F}_{1\to 2}(n) = \frac{1}{2}+\frac{1}{n}$ using the fourth-sign-moment identity, parity-sector block decomposition, and an explicit attaining Choi operator. That prior work explicitly separated the single-register cloning bound from full multi-register protocol security, and did not address asymmetric cloning, multi-copy ($1 \to 3$ or $1 \to M$) binary cloning, or higher-alphabet phase ensembles.
 
-We resolve both conjectures unconditionally for all $n \ge 2$ (and all even $n \ge 4$ for the hidden-matching protocol) and establish a unified algebraic framework covering asymmetric, multi-verifier, measure-and-prepare, and $q$-ary phase-state cloning:
-
+Building on the hyperoctahedral symmetry group $B_n = (\mathbb{Z}_2)^n \rtimes S_n$, our paper extends this picture across five directions:
 \begin{itemize}[leftmargin=1.4em]
-  \item \textbf{Theorem~\ref{thm:spectrum} (Complete $B_n$-spectral decomposition of $Q(n)$, all $n \ge 2$).} Using the exact two-copy Choi moment identity $M_2^{\mathrm{Choi}}(n) = n^{-2}(I + F + \ketbra{\Omega}{\Omega} - 2\Delta)$, we decompose $(\mathbb{C}^n)^{\otimes 3}$ under $B_n = (\mathbb{Z}_2)^n \rtimes S_n$ into $n$ weight-1 sectors $V_a$ ($\dim 3n-2$) and $\binom{n}{3}$ weight-3 sectors $W_{\{i,j,k\}}$ ($\dim 6$), obtaining the exact closed-form list of all $n^3$ eigenvalues of $nQ(n)$ across seven rational algebraic branches (Table~\ref{tab:spectrum}). In particular, $n\norm{Q(n)}_\infty = \frac{1}{2}+\frac{1}{n}$ for all $n \ge 2$, with exact spectral gap $\frac{1}{n}$ for all $n \ge 4$ ($\frac{1}{6}$ at $n=3$, and $\frac{1}{2}$ at $n=2$). This proves Conjecture C1 unconditionally.
-  \item \textbf{Theorem~\ref{thm:sdp_money} (Strong SDP duality, explicit optimal cloner, and $25\%$ threshold).} By $B_n$-twirling and Schur's lemma, $Y^* = (\frac{1}{2n}+\frac{1}{n^2})\Id_{\mathcal{X}}$ is the unique $B_n$-invariant dual optimum, and an explicit $n$-Kraus $B_n$-covariant CPTP map $\Psi_n^*$ attains uniform per-state fidelity $F_x = G_x = \frac{1}{2}+\frac{1}{n}$ for every $x \in \{0,1\}^n$ and every $n \ge 2$. Consequently, for every even $n \ge 4$, the single-game hidden-matching error-tolerance threshold is exactly $e_{\mathrm{opt}}^{\mathrm{HM}}(n) = \frac{1}{4}-\frac{1}{4(n-1)}$, strictly below Amiri and Arrazola's universal-cloning bound $\frac{1}{4}-\frac{1}{4(n+1)}$ by $\frac{1}{2(n^2-1)} > 0$. This proves Conjecture C2 unconditionally: the protocol threshold $e_{\min}(n,\epsilon_r) = (1-\epsilon_r)(\frac{1}{4}-\frac{1}{4(n-1)})$ converges to $25\%$ as $n \to \infty$ and $\epsilon_r \to 0^+$ (and to $\frac{997}{3996} \approx 24.950\%$ if $\epsilon_r = 2/999$ is held fixed).
-  \item \textbf{Theorem~\ref{thm:pareto} (Exact asymmetric Pareto frontier, all $n \ge 2$).} For every weight $\lambda \in [0,1]$, $\max_\Psi(\lambda F + (1-\lambda)G) = t_{\max}(n,\lambda)/n$, where $t_{\max}(n,\lambda) \in [\frac{n+2}{2}, n]$ is the largest real root of the explicit cubic
-  \begin{equation}
-  \label{eq:intro_cubic}
-  P_n(t,\lambda) = t(t-2)(t-n) + \lambda(1-\lambda)\bigl((n^2-2n+4)t - n(n+2)\bigr) = 0.
-  \end{equation}
-  For $n \ge 3$, $t_{\max}$ is strictly simple on $(0,1)$, yielding an exact closed-form parametrization of the complete fidelity frontier $(F,G)$ and hidden-matching error frontier $(p_{\mathrm{Ver}_1}, p_{\mathrm{Ver}_2})$ (attained by an explicit $B_n$-covariant $n$-Kraus cloner with uniform per-state fidelities), while at $n=2$ the frontier collapses to $(1,1)$.
-  \item \textbf{Theorem~\ref{thm:multicopy} (Exact isometric $1 \to 3$ binary cloner, measure-and-prepare limit, and all-$M$ bounds).} For every $n \ge 2$, the exact $1 \to 3$ binary cloning fidelity is
-  \begin{equation}
-  \label{eq:intro_f13}
-  \overline{F}_{1\to 3}(n;q=2) = \frac{n + 6 + \sqrt{n^2 + 12n - 12}}{6n},
-  \end{equation}
-  proved for all $n \ge 2$ via entrywise nonnegativity, Perron-Frobenius orbit reduction on parity sectors $W_0, W_2, W_4$, and Sylvester's criterion on the $4\times 4$ quotient matrix of $W_2$. Strikingly, whereas optimal $1 \to 2$ cloning uses Kraus rank $n$, optimal $1 \to 3$ cloning is achieved for every $n \ge 2$ by a \emph{pure isometry} $V_n^{(1\to 3)} : \mathbb{C}^n \to (\mathbb{C}^n)^{\otimes 3}$ (Choi rank $1$, unique up to global phase for $n \ge 3$). We further prove the exact $1 \to \infty$ measure-and-prepare limit $\overline{F}_{\mathrm{MP}}(n;q=2) = \frac{3}{n}-\frac{2}{n^2}$ for all $n \ge 2$ and derive exact all-$M$ sandwich bounds $\max(\frac{1}{M}+\frac{M-1}{Mn}, \frac{3}{n}-\frac{2}{n^2}) \le \overline{F}_{1\to M}(n;q=2) \le \frac{1}{M}+\frac{3M-1}{Mn}$, yielding the $M$-verifier asymptotic error tolerance $\lim_{n\to\infty} e_{\mathrm{opt}}^{\mathrm{HM},(M)}(n) = \frac{M-1}{2M}$.
-  \item \textbf{Theorem~\ref{thm:qary} (Exact $q=2$ versus $q \ge 3$ phase-alphabet dichotomy).} Replacing binary phases $(-1)^{x_i}$ by $q$-ary phases $\omega_q^{x_i} = e^{2\pi i x_i/q}$ ($x \in \mathbb{Z}_q^n$), we prove that for every $q \ge 3$ the two-copy Choi moment operator loses the swap operator $F$ and collapses identically to the continuous $U(1)^n$-invariant operator $n^{-2}(I + \ketbra{\Omega}{\Omega} - \Delta)$. Its $U(1)^n$-charge decomposition yields a complete 5-eigenvalue spectrum of $nQ_{\ge 3}(n)$, proving $\overline{F}_{1\to 2}(n;q \ge 3) = \frac{n+2+\sqrt{n^2+4n-4}}{4n}$ (recovering the continuous phase-covariant cloning fidelity of Bru\ss\ et al.\ \cite{Bruss2000} at $n=2$ and Fan et al.\ \cite{Fan2003} for general $n$), strictly below the binary value by $\Delta F(n) = \frac{2}{n(n+2+\sqrt{n^2+4n-4})} > 0$, together with the exact measure-and-prepare limit $\overline{F}_{\mathrm{MP}}(n;q \ge 3) = \frac{2}{n}-\frac{1}{n^2}$.
+  \item \textbf{Theorem~\ref{thm:spectrum} (Full $B_n$ spectrum of $nQ(n)$, all $n \ge 2$).} Extending C1 to exact operator-norm equality for all integers $n \ge 2$ (including odd $n$), we determine all seven rational eigenvalue branches, all multiplicities, all small-$n$ degeneracies ($n=2,3,4$), and the exact top spectral gap ($\frac{1}{2}$ at $n=2$, $\frac{1}{6}$ at $n=3$, and $\frac{1}{n}$ for all $n \ge 4$).
+  \item \textbf{Theorem~\ref{thm:sdp_money} (Symmetric duality and coherent-attack protocol security for C2).} Alongside the $B_n$-covariant $n$-Kraus symmetric cloner $\Psi_n^*$ and unique $B_n$-invariant dual optimum, we close the protocol-security gap for C2 across all even $n \ge 4$ without power-of-two teleportation assumptions: a five-line trace-nonincreasing conditional Choi bound handles arbitrary coherent attacks and Bayesian posteriors, and a paired white-register Azuma-Hoeffding martingale combined with Hoeffding's without-replacement sampling bound \cite{Hoeffding1963,BardenetMaillard2015} yields exponential unforgeability for every $\beta < e_{\min}(n,\epsilon_r) = (1-\epsilon_r)(\frac{1}{4}-\frac{1}{4(n-1)})$.
+  \item \textbf{Theorem~\ref{thm:pareto} (Exact asymmetric cloning Pareto frontier, all $n \ge 2$).} For every weight $\lambda \in [0,1]$, $\max_\Psi(\lambda F + (1-\lambda)G) = t_{\max}(n,\lambda)/n$ where $t_{\max}(n,\lambda) \in [\frac{n+2}{2}, n]$ is the largest real root of a single explicit cubic $P_n(t,\lambda) = 0$. Using second-order eigenvalue perturbation theory, we prove $h_n''(\lambda) > 0$ on $(0,1)$ for all $n \ge 3$, establishing smoothness and strict concavity of the complete $(F,G)$ frontier and its $B_n$-covariant attainment.
+  \item \textbf{Theorem~\ref{thm:multicopy} (Exact isometric $1 \to 3$ binary cloner, $1 \to \infty$ limit, and all-$M$ bounds).} Using entrywise nonnegativity, Perron-Frobenius orbit reduction on parity sectors $W_0, W_2, W_4$, and Sylvester's criterion on the $4\times 4$ quotient matrix of $W_2$, we prove $\overline{F}_{1\to 3}(n;q=2) = \frac{n+6+\sqrt{n^2+12n-12}}{6n}$ for all $n \ge 2$, attained by a pure rank-1 Choi isometry $V_n^{(1\to 3)}$ (unique up to global phase for $n \ge 3$). We also establish the exact $1 \to \infty$ cloning-estimation limit $\overline{F}_{\mathrm{MP}}(n;q=2) = \frac{3}{n}-\frac{2}{n^2}$ via quantum de Finetti / infinite extendibility \cite{BaeAcin2006,HorodeckiShorRuskai2003} and derive all-$M$ sandwich bounds yielding $\lim_{n\to\infty} e_{\mathrm{opt}}^{\mathrm{HM},(M)}(n) = \frac{M-1}{2M}$.
+  \item \textbf{Theorem~\ref{thm:qary} (Two-copy moment dichotomy: $q=2$ versus $q \ge 3$).} For every $q \ge 3$, the two-copy Choi moment operator loses the swap operator $\Swap$ and coincides with the continuous $U(1)^n$ moment operator. Consequently, for all linear single-copy marginal fidelity objectives, every $q \ge 3$ ensemble reproduces the continuous phase-covariant $1 \to 2$ optimum $\frac{n+2+\sqrt{n^2+4n-4}}{4n}$ \cite{Bruss2000,Fan2003,Durt2005} (strictly below binary by $\Delta F(n) = \frac{2}{n(n+2+\sqrt{n^2+4n-4})} > 0$) and the continuous phase-estimation limit $\frac{2}{n}-\frac{1}{n^2}$ \cite{Macchiavello2003}.
 \end{itemize}
 
-\section{Preliminaries and Exact Choi Moment Operators}
+\section{Preliminaries and Two-Copy Choi Moment Operators}
 \label{sec:prelim}
 
-Throughout, let $n \ge 2$ be an integer, let $\{\ket{1},\dots,\ket{n}\}$ be the computational basis of $\mathbb{C}^n$, and let $I$, $F$, $\ketbra{\Omega}{\Omega}$, and $\Delta$ denote the standard operators on $\mathbb{C}^n \otimes \mathbb{C}^n$:
+Throughout, let $n \ge 2$ be an integer and let $\{\ket{1},\dots,\ket{n}\}$ be the computational basis of $\mathbb{C}^n$. To avoid notation overlap with Verifier 1's fidelity $F$, we denote the swap operator on $\mathbb{C}^n \otimes \mathbb{C}^n$ by $\Swap$, alongside the standard operators
 \begin{equation}
 \label{eq:std_ops}
 I = \sum_{i,j=1}^n \ketbra{i,j}{i,j},\quad
-F = \sum_{i,j=1}^n \ketbra{j,i}{i,j},\quad
+\Swap = \sum_{i,j=1}^n \ketbra{j,i}{i,j},\quad
 \ket{\Omega} = \sum_{i=1}^n \ket{i,i},\quad
 \Delta = \sum_{i=1}^n \ketbra{i,i}{i,i}.
 \end{equation}
@@ -126,115 +116,123 @@ For any integer alphabet size $q \ge 2$, let $\omega_q = e^{2\pi i/q}$ and defin
 \begin{equation}
 \ket{\phi_x^{(q)}} = \frac{1}{\sqrt{n}}\sum_{i=1}^n \omega_q^{x_i}\ket{i}, \qquad \phi_x^{(q)} := \ketbra{\phi_x^{(q)}}{\phi_x^{(q)}}, \qquad x \in \mathbb{Z}_q^n.
 \end{equation}
-For $q=2$, $\ket{\phi_x^{(2)}} = \ket{\phi_x}$ is real and $(\phi_x)^T = \phi_x$. For a general CPTP channel $\Psi : L(\mathcal{X}) \to L(\mathcal{Y}_1\otimes\cdots\otimes\mathcal{Y}_M)$ with Choi operator $J(\Psi) = \sum_{i,j=1}^n \ketbra{i}{j}_{\mathcal{X}} \otimes \Psi(\ketbra{i}{j})_{\mathcal{Y}_1\cdots\mathcal{Y}_M}$, the fidelity of the $r$-th reduced output $\rho_{x,r} = \Tr_{\mathcal{Y}_{\ne r}}[\Psi(\phi_x^{(q)})]$ with $\phi_x^{(q)}$ satisfies the exact Choi trace identity
+For $q=2$, $\ket{\phi_x^{(2)}} = \ket{\phi_x}$ is real and $(\phi_x)^T = \phi_x$. For a CPTP channel $\Psi : L(\mathcal{X}) \to L(\mathcal{Y}_1\otimes\cdots\otimes\mathcal{Y}_M)$ with Choi operator $J(\Psi) = \sum_{i,j=1}^n \ketbra{i}{j}_{\mathcal{X}} \otimes \Psi(\ketbra{i}{j})_{\mathcal{Y}_1\cdots\mathcal{Y}_M}$, the fidelity of the $r$-th reduced output $\rho_{x,r} = \Tr_{\mathcal{Y}_{\ne r}}[\Psi(\phi_x^{(q)})]$ with $\phi_x^{(q)}$ satisfies
 \begin{equation}
 \label{eq:choi_trace}
 \bra{\phi_x^{(q)}}\rho_{x,r}\ket{\phi_x^{(q)}}
 = \Tr_{\mathcal{X}\mathcal{Y}_1\cdots\mathcal{Y}_M}\Bigl[\bigl((\phi_x^{(q)})^T_{\mathcal{X}} \otimes \phi_{x,\mathcal{Y}_r}^{(q)} \otimes \Id_{\mathcal{Y}_{\ne r}}\bigr)\, J(\Psi)\Bigr].
 \end{equation}
-Averaging over uniform $x \in \mathbb{Z}_q^n$ therefore reduces every linear fidelity objective to the two-copy Choi moment operator
+Averaging over uniform $x \in \mathbb{Z}_q^n$ reduces every linear single-copy marginal fidelity objective to the two-copy Choi moment operator
 \begin{equation}
 \label{eq:Mq_def}
 M_q^{\mathrm{Choi}}(n) := \frac{1}{q^n}\sum_{x \in \mathbb{Z}_q^n} (\phi_x^{(q)})^T \otimes \phi_x^{(q)} \in L(\mathbb{C}^n \otimes \mathbb{C}^n).
 \end{equation}
 
-\begin{lemma}[Exact Choi moment dichotomy]
+\begin{lemma}[Two-copy Choi moment dichotomy]
 \label{lem:moment}
 For every integer $n \ge 2$ and every integer $q \ge 2$,
 \begin{equation}
 \label{eq:Mq_closed}
 M_q^{\mathrm{Choi}}(n) =
 \begin{cases}
-\dfrac{1}{n^2}\bigl(I + F + \ketbra{\Omega}{\Omega} - 2\Delta\bigr), & q = 2, \\[8pt]
+\dfrac{1}{n^2}\bigl(I + \Swap + \ketbra{\Omega}{\Omega} - 2\Delta\bigr), & q = 2, \\[8pt]
 \dfrac{1}{n^2}\bigl(I + \ketbra{\Omega}{\Omega} - \Delta\bigr), & q \ge 3.
 \end{cases}
 \end{equation}
-Moreover, the $q \ge 3$ operator coincides identically with the continuous $U(1)^n$ phase average $\int_{[0,2\pi)^n} (\phi_\theta)^T \otimes \phi_\theta \, \frac{d\theta}{(2\pi)^n}$, and in both cases $n^2 M_q^{\mathrm{Choi}}(n)$ is real symmetric and entrywise nonnegative in the computational basis.
+Moreover, the $q \ge 3$ operator coincides identically with the continuous $U(1)^n$ phase average $\int_{[0,2\pi)^n} (\phi_\theta)^T \otimes \phi_\theta \, \frac{d\theta}{(2\pi)^n}$, and in both cases $n^2 M_q^{\mathrm{Choi}}(n)$ is real symmetric with computational-basis entries in $\{0,1\}$.
 \end{lemma}
 
 \begin{proof}
-In the computational basis, $\bra{i,k}(\phi_x^{(q)})^T \otimes \phi_x^{(q)}\ket{j,l} = n^{-2}\omega_q^{x_j - x_i + x_k - x_l}$. Because the coordinates $x_1,\dots,x_n \in \mathbb{Z}_q$ are independent and uniform, the average $q^{-n}\sum_x \omega_q^{x_j - x_i + x_k - x_l}$ equals $1$ if the signed indicator vector $e_j - e_i + e_k - e_l \in \mathbb{Z}^n$ vanishes modulo $q$, and equals $0$ otherwise.
+In the computational basis,
+\[
+\bra{i,k}\bigl((\phi_x^{(q)})^T \otimes \phi_x^{(q)}\bigr)\ket{j,l} = n^{-2}\omega_q^{x_j - x_i + x_k - x_l}.
+\]
+Because $x_1,\dots,x_n \in \mathbb{Z}_q$ are independent and uniform, the average $q^{-n}\sum_x \omega_q^{x_j - x_i + x_k - x_l}$ equals $1$ when $e_j - e_i + e_k - e_l \equiv 0 \pmod{q}$, and $0$ otherwise. Every entry of $e_j - e_i + e_k - e_l \in \mathbb{Z}^n$ lies in $\{-2,-1,0,1,2\}$.
 \begin{itemize}[leftmargin=1.4em]
-  \item If $q \ge 3$, then $2 \not\equiv 0 \pmod{q}$, so $e_j - e_i + e_k - e_l \equiv 0 \pmod{q}$ holds if and only if $e_j - e_i + e_k - e_l = 0$ in $\mathbb{Z}^n$ (which is also the exact condition for the continuous $U(1)^n$ integral). This holds if and only if $(i=j \text{ and } k=l)$ or $(i=k \text{ and } j=l)$, corresponding respectively to $I$ and $\ketbra{\Omega}{\Omega}$, with overlap $i=j=k=l$ corresponding to $\Delta$. Inclusion-exclusion yields $n^2 M_q^{\mathrm{Choi}}(n) = I + \ketbra{\Omega}{\Omega} - \Delta$.
-  \item If $q = 2$, then $-1 \equiv +1 \pmod{2}$, so the condition becomes $e_i + e_j + e_k + e_l \equiv 0 \pmod{2}$. This adds a third pairing $(i=l \text{ and } j=k)$, corresponding to $F$, whose pairwise overlaps with both $I$ and $\ketbra{\Omega}{\Omega}$ are $i=j=k=l$ ($\Delta$). By inclusion-exclusion, the diagonal entry $i=j=k=l$ is counted $3 - 2 = 1$ time, giving $n^2 M_2^{\mathrm{Choi}}(n) = I + F + \ketbra{\Omega}{\Omega} - 2\Delta$.
+  \item If $q \ge 3$, then $2 \not\equiv 0 \pmod{q}$, so vanishing modulo $q$ is equivalent to $e_j - e_i + e_k - e_l = 0$ in $\mathbb{Z}^n$ (which is also the continuous $U(1)^n$ condition). This holds if and only if $(i=j \text{ and } k=l)$ or $(i=k \text{ and } j=l)$, corresponding to $I$ and $\ketbra{\Omega}{\Omega}$, with overlap $i=j=k=l$ ($\Delta$). Inclusion-exclusion gives $n^2 M_q^{\mathrm{Choi}}(n) = I + \ketbra{\Omega}{\Omega} - \Delta$.
+  \item If $q = 2$, then $-1 \equiv +1 \pmod{2}$, giving $e_i + e_j + e_k + e_l \equiv 0 \pmod{2}$. This adds the pairing $(i=l \text{ and } j=k)$ ($\Swap$), whose pairwise overlaps with $I$ and $\ketbra{\Omega}{\Omega}$ are $i=j=k=l$ ($\Delta$). Inclusion-exclusion yields $n^2 M_2^{\mathrm{Choi}}(n) = I + \Swap + \ketbra{\Omega}{\Omega} - 2\Delta$.
 \end{itemize}
-Finally, $(I + F + \ketbra{\Omega}{\Omega} - 2\Delta)\ket{i,i} = \sum_{r=1}^n \ket{r,r}$ and $(I + \ketbra{\Omega}{\Omega} - \Delta)\ket{i,i} = \sum_{r=1}^n \ket{r,r}$, while on $i \ne j$ all off-diagonal entries come from $I$ or $I+F$; hence every matrix entry in the computational basis is in $\{0,1\}$.
+Finally, both operators map $\ket{i,i}$ to $\sum_{r=1}^n \ket{r,r}$, while on $i \ne j$ all off-diagonal entries come from $I$ or $I+\Swap$; hence every computational-basis entry lies in $\{0,1\}$.
 \end{proof}
 
-\section{Complete \texorpdfstring{$B_n$}{Bn}-Spectral Decomposition of \texorpdfstring{$Q(n)$}{Q(n)} and Resolution of Conjectures C1 and C2}
+\begin{remark}[Scope of the $q \ge 3$ collapse]
+\label{rem:higher_moments}
+Lemma~\ref{lem:moment} equates $\mathbb{Z}_q^n$ ($q \ge 3$) with the continuous torus $U(1)^n$ at the level of the two-copy Choi moment operator $M_q^{\mathrm{Choi}}(n)$, and hence for every linear single-copy marginal fidelity objective (including $1 \to M$ cloning and single-copy measure-and-prepare estimation). The ensembles themselves do not coincide at higher moments: for instance, when $q=3$ and $i \ne j$, $\bra{i,i,i}\mathbb{E}_x[(\phi_x^{(3)})^{\otimes 3}]\ket{j,j,j} = n^{-3} \ne 0$, whereas continuous $U(1)^n$ averaging yields $0$.
+\end{remark}
+
+\section{\texorpdfstring{$B_n$}{Bn}-Spectral Decomposition of \texorpdfstring{$Q(n)$}{Q(n)} and Hidden-Matching Protocol Security}
 \label{sec:thm12}
 
-By Lemma~\ref{lem:moment} and Eq.\ \eqref{eq:Qn_def}, the Amiri-Arrazola Choi objective operator satisfies
+By Lemma~\ref{lem:moment} and Eq.\ \eqref{eq:Qn_def}, the Amiri-Arrazola Choi objective satisfies
 \begin{equation}
 \label{eq:Qn_op}
-2n^2 Q(n) = (I + F + \ketbra{\Omega}{\Omega} - 2\Delta)_{\mathcal{X}\mathcal{Y}} \otimes \Id_{\mathcal{Z}}
-          + (I + F + \ketbra{\Omega}{\Omega} - 2\Delta)_{\mathcal{X}\mathcal{Z}} \otimes \Id_{\mathcal{Y}}.
+2n^2 Q(n) = (I + \Swap + \ketbra{\Omega}{\Omega} - 2\Delta)_{\mathcal{X}\mathcal{Y}} \otimes \Id_{\mathcal{Z}}
+          + (I + \Swap + \ketbra{\Omega}{\Omega} - 2\Delta)_{\mathcal{X}\mathcal{Z}} \otimes \Id_{\mathcal{Y}}.
 \end{equation}
-Let $B_n = (\mathbb{Z}_2)^n \rtimes S_n \subset O(n)$ be the hyperoctahedral group of signed permutation matrices, generated by diagonal sign flips $D_s = \operatorname{diag}((-1)^{s_1},\dots,(-1)^{s_n})$ ($s \in \{0,1\}^n$) and permutation matrices $P_\pi$ ($\pi \in S_n$). Because $B_n$ permutes the binary phase ensemble $\{\ket{\phi_x}\}$ up to global sign, $Q(n)$ commutes with $U^{\otimes 3}$ for every $U \in B_n$.
+Let $B_n = (\mathbb{Z}_2)^n \rtimes S_n \subset O(n)$ be the hyperoctahedral group generated by diagonal sign flips $D_s = \operatorname{diag}((-1)^{s_1},\dots,(-1)^{s_n})$ ($s \in \{0,1\}^n$) and permutation matrices $P_\pi$ ($\pi \in S_n$). Because $B_n$ permutes $\{\ket{\phi_x}\}$ up to global sign, $Q(n)$ commutes with $U^{\otimes 3}$ for all $U \in B_n$.
 
-\subsection{Complete spectral decomposition}
+\subsection{Full spectral decomposition}
 
-\begin{theorem}[Complete $B_n$-spectrum of $nQ(n)$, proving Conjecture C1]
+\begin{theorem}[Full $B_n$-spectrum of $nQ(n)$ for all $n \ge 2$]
 \label{thm:spectrum}
-For every integer $n \ge 2$, the operator $nQ(n)$ on $(\mathbb{C}^n)^{\otimes 3}$ decomposes orthogonally under $B_n$ into $n$ weight-1 sectors $V_a$ ($\dim V_a = 3n-2$) and $\binom{n}{3}$ weight-3 sectors $W_{\{i,j,k\}}$ ($\dim W_{\{i,j,k\}} = 6$). Its complete spectrum consists of the seven rational algebraic branches listed in Table~\ref{tab:spectrum}, whose multiplicities sum identically to $n^3$. In particular, for every $n \ge 2$,
+For every integer $n \ge 2$, the diagonal sign subgroup $(\mathbb{Z}_2)^n \subset B_n$ decomposes $(\mathbb{C}^n)^{\otimes 3}$ into $n$ orthogonal weight-1 sectors $V_a$ ($\dim V_a = 3n-2$, permuted transitively by $S_n$) and $\binom{n}{3}$ orthogonal weight-3 sectors $W_{\{i,j,k\}}$ ($\dim W_{\{i,j,k\}} = 6$, permuted transitively by $S_n$). The complete spectrum of $nQ(n)$ consists of the seven rational eigenvalue branches in Table~\ref{tab:spectrum}, whose multiplicities sum identically to $n^3$. In particular, for every $n \ge 2$,
 \begin{equation}
 \label{eq:norm_exact}
 n\norm{Q(n)}_\infty = \frac{1}{2} + \frac{1}{n},
 \end{equation}
-attained with multiplicity $n$ (one eigenvector in each weight-1 sector $V_a$). For all $n \ge 5$, all seven eigenvalues in Table~\ref{tab:spectrum} are pairwise distinct in strictly decreasing order. The exact boundary degeneracies at small $n$ are:
+attained with multiplicity $n$ (one eigenvector in each sector $V_a$). For all $n \ge 5$, the seven branches are pairwise distinct in strictly decreasing order. The exact small-$n$ merged spectra and top spectral gaps are:
 \begin{itemize}[leftmargin=1.4em]
-  \item $n=2$: branches $\frac{2}{n}, \frac{3}{2n}, \frac{1}{2n}$ have zero multiplicity, and $\frac{1}{2}$ coincides with $\frac{1}{n}$, giving spectrum $\{1^{(2)}, (\frac{1}{2})^{(4)}, 0^{(2)}\}$ and spectral gap $\frac{1}{2}$;
-  \item $n=3$: $\frac{2}{n} = \frac{2}{3} > \frac{1}{2}$, so the second-largest eigenvalue is $\frac{2}{3}$ (spectral gap $\frac{1}{6}$);
-  \item $n=4$: $\frac{2}{n}$ coincides with $\frac{1}{2}$, yielding $\{(\frac{3}{4})^{(4)}, (\frac{1}{2})^{(8)}, (\frac{3}{8})^{(16)}, (\frac{1}{4})^{(4)}, (\frac{1}{8})^{(16)}, 0^{(16)}\}$;
+  \item $n=2$: branches $\frac{2}{n}, \frac{3}{2n}, \frac{1}{2n}$ have zero multiplicity and $\frac{1}{n}=\frac{1}{2}$, giving $\{1^{(2)}, (\frac{1}{2})^{(4)}, 0^{(2)}\}$ (top gap $\frac{1}{2}$);
+  \item $n=3$: $\frac{2}{n} = \frac{2}{3} > \frac{1}{2}$ and $\frac{3}{2n} = \frac{1}{2}$, giving $\{(\frac{5}{6})^{(3)}, (\frac{2}{3})^{(1)}, (\frac{1}{2})^{(8)}, (\frac{1}{3})^{(3)}, (\frac{1}{6})^{(5)}, 0^{(7)}\}$ (top gap $\frac{1}{6}$);
+  \item $n=4$: $\frac{2}{n} = \frac{1}{2}$, giving $\{(\frac{3}{4})^{(4)}, (\frac{1}{2})^{(8)}, (\frac{3}{8})^{(16)}, (\frac{1}{4})^{(4)}, (\frac{1}{8})^{(16)}, 0^{(16)}\}$ (top gap $\frac{1}{4}$);
   \item all $n \ge 4$: the exact top spectral gap of $nQ(n)$ is $\frac{1}{n}$.
 \end{itemize}
 \end{theorem}
 
 \begin{table}[t]
 \centering
-\caption{Complete exact spectrum of $nQ(n)$ for all integers $n \ge 2$ (Theorem~\ref{thm:spectrum}). Total multiplicity sums identically to $n + n + \binom{n}{3} + \frac{n(n^2-4)}{3} + n + \frac{n(n^2-4)}{3} + \binom{n}{3} + n(n-1) = n^3$.}
+\caption{Exact spectrum of $nQ(n)$ for all integers $n \ge 2$ (Theorem~\ref{thm:spectrum}). Total multiplicity sums identically to $n + n + \binom{n}{3} + \frac{n(n^2-4)}{3} + n + \frac{n(n^2-4)}{3} + \binom{n}{3} + n(n-1) = n^3$.}
 \label{tab:spectrum}
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Eigenvalue of $nQ(n)$ & Eigenvalue of $2n^2 Q(n)$ & Multiplicity & $B_n$ sector origin \\
+Eigenvalue of $nQ(n)$ & $2n^2 Q(n)$ & Multiplicity & Sector / module origin \\
 \midrule
-$\dfrac{1}{2}+\dfrac{1}{n}$ & $n+2$ & $n$ & $V_a$, $S_{n-1}$-trivial ($4\times 4$ block) \\[6pt]
-$\dfrac{1}{2}$ & $n$ & $n$ & $V_a$, $S_{n-1}$-trivial ($4\times 4$ block) \\[6pt]
+$\dfrac{1}{2}+\dfrac{1}{n}$ & $n+2$ & $n$ & $V_a$, $\mathbf{1}^{\oplus 4}$ ($4\times 4$ block $H_4$) \\[6pt]
+$\dfrac{1}{2}$ & $n$ & $n$ & $V_a$, $\mathbf{1}^{\oplus 4}$ ($4\times 4$ block $H_4$) \\[6pt]
 $\dfrac{2}{n}$ & $4$ & $\dbinom{n}{3}$ & $W_{\{i,j,k\}}$, $S_3$-trivial (dim 1) \\[6pt]
-$\dfrac{3}{2n}$ & $3$ & $\dfrac{n(n^2-4)}{3}$ & $V_a$ std.\ ($n(n-2)$) $+$ $W_{\{i,j,k\}}$ std.\ ($2\binom{n}{3}$) \\[6pt]
-$\dfrac{1}{n}$ & $2$ & $n$ & $V_a$, $S_{n-1}$-trivial ($4\times 4$ block) \\[6pt]
-$\dfrac{1}{2n}$ & $1$ & $\dfrac{n(n^2-4)}{3}$ & $V_a$ std.\ ($n(n-2)$) $+$ $W_{\{i,j,k\}}$ std.\ ($2\binom{n}{3}$) \\[6pt]
+$\dfrac{3}{2n}$ & $3$ & $\dfrac{n(n^2-4)}{3}$ & $V_a$, $\mathrm{Std}_{n-1}\!\otimes\!\mathbb{C}^3$ ($n(n-2)$) $+$ $W_{\{i,j,k\}}$ std.\ ($2\binom{n}{3}$) \\[6pt]
+$\dfrac{1}{n}$ & $2$ & $n$ & $V_a$, $\mathbf{1}^{\oplus 4}$ ($4\times 4$ block $H_4$) \\[6pt]
+$\dfrac{1}{2n}$ & $1$ & $\dfrac{n(n^2-4)}{3}$ & $V_a$, $\mathrm{Std}_{n-1}\!\otimes\!\mathbb{C}^3$ ($n(n-2)$) $+$ $W_{\{i,j,k\}}$ std.\ ($2\binom{n}{3}$) \\[6pt]
 $0$ & $0$ & $\dbinom{n}{3} + n(n-1)$ & $V_a$ ($n + n(n-2)$) $+$ $W_{\{i,j,k\}}$ sign ($\binom{n}{3}$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{proof}
-We diagonalize $H(n) := 2n^2 Q(n) = A + B$, where $A = (I + F + \ketbra{\Omega}{\Omega} - 2\Delta)_{\mathcal{X}\mathcal{Y}} \otimes \Id_{\mathcal{Z}}$ and $B = (I + F + \ketbra{\Omega}{\Omega} - 2\Delta)_{\mathcal{X}\mathcal{Z}} \otimes \Id_{\mathcal{Y}}$.
+We diagonalize $H(n) := 2n^2 Q(n) = A + B$, where $A = (I + \Swap + \ketbra{\Omega}{\Omega} - 2\Delta)_{\mathcal{X}\mathcal{Y}} \otimes \Id_{\mathcal{Z}}$ and $B = (I + \Swap + \ketbra{\Omega}{\Omega} - 2\Delta)_{\mathcal{X}\mathcal{Z}} \otimes \Id_{\mathcal{Y}}$.
 
 \textbf{Step 1: Sign-parity decomposition under $(\mathbb{Z}_2)^n$.}
-For any computational basis triple $\ket{x,y,z}$ ($x,y,z \in \{1,\dots,n\}$), we have $D_s^{\otimes 3}\ket{x,y,z} = (-1)^{s_x + s_y + s_z}\ket{x,y,z}$. Its parity character $\chi(x,y,z) := e_x + e_y + e_z \bmod 2$ in $(\mathbb{Z}_2)^n$ has Hamming weight $1$ or $3$. Because $H(n)$ commutes with $D_s^{\otimes 3}$, $(\mathbb{C}^n)^{\otimes 3}$ splits into mutually orthogonal $H(n)$-invariant eigenspaces of $(\mathbb{Z}_2)^n$:
+For any computational basis triple $\ket{x,y,z}$ ($x,y,z \in \{1,\dots,n\}$), we have $D_s^{\otimes 3}\ket{x,y,z} = (-1)^{s_x + s_y + s_z}\ket{x,y,z}$. Its parity character $\chi(x,y,z) := e_x + e_y + e_z \bmod 2$ in $(\mathbb{Z}_2)^n$ has Hamming weight $1$ or $3$. Since $H(n)$ commutes with $D_s^{\otimes 3}$, $(\mathbb{C}^n)^{\otimes 3}$ splits into orthogonal $H(n)$-invariant eigenspaces of $(\mathbb{Z}_2)^n$:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
-  \item \emph{Weight-3 sectors} $W_{\{i,j,k\}}$ for each unordered triple $\{i,j,k\} \subset \{1,\dots,n\}$ ($\binom{n}{3}$ sectors, each of dimension $6$, spanned by the $6$ permutations of $\ket{i,j,k}$).
-  \item \emph{Weight-1 sectors} $V_a$ for each $a \in \{1,\dots,n\}$ ($n$ sectors, each of dimension $3n-2$), spanned by $\ket{a,a,a}$ together with the three $(n-1)$-element families $\{\ket{a,j,j}\}_{j\ne a}$, $\{\ket{j,a,j}\}_{j\ne a}$, and $\{\ket{j,j,a}\}_{j\ne a}$.
+  \item \emph{Weight-3 sectors} $W_{\{i,j,k\}}$ for unordered triples $\{i,j,k\} \subset \{1,\dots,n\}$ ($\binom{n}{3}$ sectors, each of dimension $6$, spanned by the $6$ permutations of $\ket{i,j,k}$);
+  \item \emph{Weight-1 sectors} $V_a$ for $a \in \{1,\dots,n\}$ ($n$ sectors, each of dimension $3n-2$), spanned by $\ket{a,a,a}$, $\{\ket{a,j,j}\}_{j\ne a}$, $\{\ket{j,a,j}\}_{j\ne a}$, and $\{\ket{j,j,a}\}_{j\ne a}$.
 \end{enumerate}
-As a dimension check, $n(3n-2) + 6\binom{n}{3} = 3n^2 - 2n + n(n-1)(n-2) = n^3$.
+The dimensions sum to $n(3n-2) + 6\binom{n}{3} = n^3$. The symmetric group $S_n \subset B_n$ permutes the sectors $\{V_a\}$ transitively (with stabilizer $S_{n-1}$ fixing $V_a$) and permutes the sectors $\{W_{\{i,j,k\}}\}$ transitively (with stabilizer $S_3 \times S_{n-3}$ fixing $W_{\{i,j,k\}}$).
 
 \textbf{Step 2: Spectrum on each weight-3 sector $W_{\{i,j,k\}}$.}
-On $W_{\{i,j,k\}}$, all three indices are distinct, so $\ketbra{\Omega}{\Omega}$ and $\Delta$ vanish identically on both $(\mathcal{X},\mathcal{Y})$ and $(\mathcal{X},\mathcal{Z})$. Hence $H(n)|_{W_{\{i,j,k\}}} = 2I + (12) + (13) \in \mathbb{C}[S_3]$ acting on the regular representation of $S_3$. Decomposing $\mathbb{C}[S_3] \cong \mathbf{1} \oplus \mathrm{sgn} \oplus \mathrm{std}^{\oplus 2}$:
-\begin{itemize}[leftmargin=1.4em]
-  \item On $\mathbf{1}$ (dim $1$): $(12)=(13)=1$, giving eigenvalue $2+1+1 = 4$.
-  \item On $\mathrm{sgn}$ (dim $1$): $(12)=(13)=-1$, giving eigenvalue $2-1-1 = 0$.
-  \item On $\mathrm{std}$ (dim $2$, multiplicity $2$): $(12)+(13)$ has trace $0$ and square $2I + (123) + (132) = I$ (since $I + (123) + (132) = 0$ on $\mathrm{std}$), so its eigenvalues are $+1$ and $-1$, giving eigenvalues $2+1=3$ and $2-1=1$, each with multiplicity $2$ per sector.
-\end{itemize}
-Across all $\binom{n}{3}$ weight-3 sectors, this contributes eigenvalues $4^{(\binom{n}{3})}$, $3^{(2\binom{n}{3})}$, $1^{(2\binom{n}{3})}$, and $0^{(\binom{n}{3})}$.
+On $W_{\{i,j,k\}}$, all three indices are distinct, so $\ketbra{\Omega}{\Omega}$ and $\Delta$ vanish on both $(\mathcal{X},\mathcal{Y})$ and $(\mathcal{X},\mathcal{Z})$, leaving $H(n)|_{W_{\{i,j,k\}}} = 2I + (12) + (13) \in \mathbb{C}[S_3]$ on the regular representation $\mathbb{C}[S_3] \cong \mathbf{1} \oplus \mathrm{sgn} \oplus \mathrm{std}^{\oplus 2}$. On $\mathbf{1}$ (dim $1$) this gives $4$; on $\mathrm{sgn}$ (dim $1$) it gives $0$; on $\mathrm{std}$ (dim $2$, multiplicity $2$), $(12)+(13)$ has trace $0$ and square $2I + (123) + (132) = I$, giving eigenvalues $3$ and $1$ each with multiplicity $2$. Across all $\binom{n}{3}$ sectors this contributes $4^{(\binom{n}{3})}$, $3^{(2\binom{n}{3})}$, $1^{(2\binom{n}{3})}$, and $0^{(\binom{n}{3})}$.
 
 \textbf{Step 3: Spectrum on each weight-1 sector $V_a$.}
-The stabilizer $S_{n-1} \subset S_n$ of index $a$ commutes with $H(n)|_{V_a}$ and acts trivially on $\ket{a,a,a}$ and by the natural permutation representation $\mathbf{1} \oplus \mathrm{std}_{n-1}$ on each of the three families $\{\ket{a,j,j}\}_{j\ne a}$, $\{\ket{j,a,j}\}_{j\ne a}$, $\{\ket{j,j,a}\}_{j\ne a}$. Hence $V_a$ splits orthogonally into:
+The stabilizer $S_{n-1}$ of index $a$ commutes with $H(n)|_{V_a}$ and decomposes $V_a$ as an $S_{n-1}$-module into
+\begin{equation}
+\label{eq:Va_module}
+V_a \cong \mathbf{1}^{\oplus 4} \oplus \bigl(\mathrm{Std}_{n-1} \otimes \mathbb{C}^3\bigr),
+\end{equation}
+where $\mathrm{Std}_{n-1} = \{c \in \mathbb{C}^{n-1} : \sum_{j\ne a} c_j = 0\}$ is the $(n-2)$-dimensional standard representation of $S_{n-1}$ (empty at $n=2$).
 \begin{itemize}[leftmargin=1.4em]
-  \item \emph{One $4$-dimensional $S_{n-1}$-trivial subspace} spanned by the orthonormal basis
+  \item \emph{Isotypic component $\mathbf{1}^{\oplus 4}$ ($\dim = 4$):} spanned by the orthonormal basis
   \begin{equation}
   \label{eq:u_basis}
   \begin{aligned}
@@ -244,7 +242,7 @@ The stabilizer $S_{n-1} \subset S_n$ of index $a$ commutes with $H(n)|_{V_a}$ an
   u_3 &= \frac{1}{\sqrt{n-1}}\sum_{j\ne a}\ket{j,j,a}.
   \end{aligned}
   \end{equation}
-  Direct evaluation of $A$ and $B$ on $(u_0, u_1, u_2, u_3)$ yields the exact symmetric $4\times 4$ matrices
+  Direct evaluation of $A$ and $B$ on $(u_0, u_1, u_2, u_3)$ yields the symmetric $4\times 4$ matrices
   \begin{equation}
   \label{eq:A4_B4}
   A_4 = \begin{pmatrix}
@@ -270,108 +268,144 @@ The stabilizer $S_{n-1} \subset S_n$ of index $a$ commutes with $H(n)|_{V_a}$ an
   \sqrt{n-1} & 1 & 0 & n
   \end{pmatrix}.
   \end{equation}
-  Conjugating by the positive diagonal matrix $D = \operatorname{diag}(\sqrt{n-1}, 1, 1, 1)$ eliminates all square roots and yields the integer matrix $\widetilde{H}_4(n) = D H_4(n) D^{-1}$ with identical spectrum. Direct cofactor expansion gives $\det(tI_4 - H_4(n)) = t(t-2)(t-n)(t-(n+2))$, so the eigenvalues of $H_4(n)$ are $\{n+2,\, n,\, 2,\, 0\}$, each simple, with explicit top eigenvector
+  Conjugating by $D = \operatorname{diag}(\sqrt{n-1}, 1, 1, 1)$ gives the integer matrix $\widetilde{H}_4(n) = D H_4(n) D^{-1}$ with identical spectrum. Cofactor expansion yields $\det(tI_4 - H_4(n)) = t(t-2)(t-n)(t-(n+2))$, giving eigenvalues $\{n+2, n, 2, 0\}$ (pairwise distinct for all $n \ge 3$, while at $n=2$ the characteristic polynomial is $t(t-2)^2(t-4)$ with $2$ repeated). For every $n \ge 2$, the top eigenvalue $n+2$ is simple in $H_4(n)$ with unit eigenvector
   \begin{equation}
   \label{eq:top_eigvec}
   v^*(n) = \frac{1}{\sqrt{2n(n+2)}}\bigl(2\sqrt{n-1},\; 2,\; n,\; n\bigr)^T.
   \end{equation}
-  Indeed, $H_4(n)(2\sqrt{n-1}, 2, n, n)^T = (2(n+2)\sqrt{n-1},\, 2(n+2),\, n(n+2),\, n(n+2))^T$.
-  \item \emph{$n-2$ copies of a $3$-dimensional $S_{n-1}$-standard subspace} (empty when $n=2$), each spanned for a unit vector $c \in \mathbb{R}^{n-1}$ with $\sum_{j\ne a} c_j = 0$ by $\sum_{j\ne a} c_j \ket{a,j,j}$, $\sum_{j\ne a} c_j \ket{j,a,j}$, and $\sum_{j\ne a} c_j \ket{j,j,a}$. Because $\sum_{j\ne a} c_j = 0$, the $\ketbra{\Omega}{\Omega}$ terms cancel identically on this subspace, and $A$ and $B$ act by the $n$-independent $3\times 3$ matrices
+  \item \emph{Isotypic component $\mathrm{Std}_{n-1} \otimes \mathbb{C}^3$ ($\dim = 3(n-2)$):} for any vector $c \in \mathrm{Std}_{n-1}$, the $\ketbra{\Omega}{\Omega}$ terms vanish identically because $\sum_{j\ne a} c_j = 0$, so $H(n)|_{\mathrm{Std}_{n-1}\otimes \mathbb{C}^3} = I_{n-2} \otimes H_3$ with $H_3 = A_3 + B_3$ given by
   \begin{equation}
   \label{eq:A3_B3}
   A_3 = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix},\qquad
   B_3 = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 0 & 0 \\ 1 & 0 & 1 \end{pmatrix},\qquad
-  H_3 = A_3 + B_3 = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}.
+  H_3 = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}.
   \end{equation}
-  The characteristic polynomial of $H_3$ is $\det(tI_3 - H_3) = t(t-1)(t-3)$, yielding eigenvalues $\{3, 1, 0\}$ with multiplicity $n(n-2)$ across all $n$ sectors $V_a$.
+  Since $\det(tI_3 - H_3) = t(t-1)(t-3)$, this contributes eigenvalues $\{3, 1, 0\}$ with multiplicity $n(n-2)$ across all $n$ sectors $V_a$.
 \end{itemize}
 
 \textbf{Step 4: Aggregation and spectral norm.}
-Combining the multiplicities of $3$ and $1$ from Step 2 and Step 3 gives $2\binom{n}{3} + n(n-2) = \frac{n(n-2)(n-1+3)}{3} = \frac{n(n^2-4)}{3}$, and combining $0$ gives $\binom{n}{3} + n + n(n-2) = \binom{n}{3} + n(n-1)$, establishing Table~\ref{tab:spectrum}. Dividing $H(n) = 2n^2 Q(n)$ by $2n$ gives the eigenvalues of $nQ(n)$. Because $n+2 > n$, $n+2 > 4$ for $n \ge 3$ (and multiplicity of $4$ is $0$ at $n=2$), and $n+2 > 3 > 2 > 1 > 0$ for all $n \ge 2$, the largest eigenvalue of $2n^2 Q(n)$ is strictly $n+2$ for every $n \ge 2$, proving $n\norm{Q(n)}_\infty = \frac{n+2}{2n} = \frac{1}{2}+\frac{1}{n}$. The small-$n$ degeneracies and spectral gap follow directly by comparing the seven rational formulas in Table~\ref{tab:spectrum}.
+Summing multiplicities across Steps 2 and 3 yields Table~\ref{tab:spectrum} (using $2\binom{n}{3} + n(n-2) = \frac{n(n^2-4)}{3}$ and $\binom{n}{3} + n + n(n-2) = \binom{n}{3} + n(n-1)$). Dividing $2n^2 Q(n)$ by $2n$ gives the eigenvalues of $nQ(n)$. Because $n+2 > n$, $n+2 > 4$ for $n \ge 3$ (and multiplicity of $4$ vanishes at $n=2$), and $n+2 > 3 > 2 > 1 > 0$ for all $n \ge 2$, we obtain $n\norm{Q(n)}_\infty = \frac{n+2}{2n} = \frac{1}{2}+\frac{1}{n}$. Direct comparison of the seven branches at $n=2,3,4$ and $n \ge 5$ yields the stated merged spectra and top gaps.
 \end{proof}
 
-\subsection{Strong SDP duality, explicit optimal cloner, and resolution of Conjecture C2}
+\subsection{Symmetric duality and coherent-attack protocol security for C2}
 
-\begin{theorem}[Strong SDP duality, explicit $1\to 2$ cloner, and $25\%$ noise tolerance]
+We now state the exact symmetric cloning duality and supply a self-contained coherent-attack security proof for Amiri and Arrazola's hidden-matching quantum money scheme across all even dimensions $n \ge 4$.
+
+\begin{theorem}[Strong SDP duality, explicit symmetric cloner, and coherent-attack protocol security]
 \label{thm:sdp_money}
 Let $n \ge 2$ be an integer.
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
-  \item \textbf{Unique $B_n$-invariant dual optimum.} The dual SDP of \eqref{eq:primal_sdp} achieves its minimum value $\frac{1}{2}+\frac{1}{n}$ at $Y^* = \bigl(\frac{1}{2n}+\frac{1}{n^2}\bigr)\Id_{\mathcal{X}}$, which is the unique $B_n$-invariant dual optimal operator.
-  \item \textbf{Explicit $n$-Kraus optimal symmetric cloner.} Define $n$ linear operators $K_a : \mathbb{C}^n \to \mathbb{C}^n \otimes \mathbb{C}^n$ ($a=1,\dots,n$) on the computational basis by
+  \item \textbf{Unique $B_n$-invariant dual optimum.} The dual SDP of \eqref{eq:primal_sdp} achieves its minimum $\frac{1}{2}+\frac{1}{n}$ at $Y^* = \bigl(\frac{1}{2n}+\frac{1}{n^2}\bigr)\Id_{\mathcal{X}}$, which is the unique $B_n$-invariant dual optimal operator.
+  \item \textbf{Explicit $n$-Kraus $B_n$-covariant symmetric cloner.} Define $n$ operators $K_a : \mathbb{C}^n \to \mathbb{C}^n \otimes \mathbb{C}^n$ ($a=1,\dots,n$) by
   \begin{equation}
   \label{eq:kraus_1to2}
   K_a\ket{a} = \frac{2(n-1)\ket{a,a} + 2\sum_{j\ne a}\ket{j,j}}{\sqrt{2n(n-1)(n+2)}},\qquad
   K_a\ket{x} = \frac{n(\ket{a,x} + \ket{x,a})}{\sqrt{2n(n-1)(n+2)}} \quad (x \ne a).
   \end{equation}
-  Then $\sum_{a=1}^n K_a^\dagger K_a = \Id_n$, so $\Psi_n^*(\rho) := \sum_{a=1}^n K_a \rho K_a^\dagger$ is a $B_n$-covariant symmetric CPTP cloner, and it achieves uniform per-state fidelity
+  Then $\sum_{a=1}^n K_a^\dagger K_a = \Id_n$, and the Kraus operators satisfy the $B_n$-covariance relations $D_s^{\otimes 2} K_a D_s^\dagger = (-1)^{s_a} K_a$ and $P_\pi^{\otimes 2} K_a P_\pi^\dagger = K_{\pi(a)}$ for all $s \in \{0,1\}^n$ and $\pi \in S_n$. Thus $\Psi_n^*(\rho) := \sum_{a=1}^n K_a \rho K_a^\dagger$ is a $B_n$-covariant symmetric CPTP cloner attaining uniform per-state fidelity
   \begin{equation}
   \label{eq:uniform_fidelity}
-  F_x(\Psi_n^*) = G_x(\Psi_n^*) = \frac{1}{2} + \frac{1}{n} \qquad \text{for every } x \in \{0,1\}^n.
+  F_x(\Psi_n^*) = G_x(\Psi_n^*) = \frac{1}{2} + \frac{1}{n} \qquad \text{for every } x \in \{0,1\}^n,
   \end{equation}
-  Consequently, $\overline{F}_{1\to 2}(n) = \frac{1}{2}+\frac{1}{n}$ holds with exact equality for all $n \ge 2$.
-  \item \textbf{Resolution of Conjecture C2 (hidden-matching quantum money).} For every even dimension $n \ge 4$, the single-game counterfeiting error probabilities in Amiri and Arrazola's hidden-matching protocol satisfy $p_{\mathrm{Ver}_1} + p_{\mathrm{Ver}_2} \ge \frac{1}{2}-\frac{1}{2(n-1)}$, with equality attained by $\Psi_n^*$. Hence the exact single-game noise-tolerance threshold is
+  so $\overline{F}_{1\to 2}(n) = \frac{1}{2}+\frac{1}{n}$ for all $n \ge 2$.
+  \item \textbf{Coherent-attack security and asymptotic $25\%$ threshold (Conjecture C2).} Let $n \ge 4$ be even, and consider a hidden-matching quantum money coin of $N$ independently prepared registers $\bigotimes_{i=1}^N \phi_{x^{(i)}}$ ($x^{(i)} \in \{0,1\}^n$ i.i.d.\ uniform) subjected to an arbitrary coherent counterfeiting attack $\Lambda$. Assume that Verifier $k \in \{1,2\}$ aborts if more than $\alpha_r N$ registers carry flag $r_{k,i}=1$, and that at most $\alpha_{\mathrm{aux}} N$ registers are exposed through auxiliary verifications, with $2\alpha_r + \alpha_{\mathrm{aux}} < 1$. Let $W \subseteq \{1,\dots,N\}$ be the white-register set ($r_{1,i} = r_{2,i} = 0$, not auxiliary-exposed) and let $S_k = \{i : r_{k,i}=0\}$ be Verifier $k$'s eligible pool, from which Verifier $k$ samples $\ell$ registers uniformly without replacement and accepts if the observed error rate is at most $\beta$. Define
   \begin{equation}
   \label{eq:hm_exact}
-  e_{\mathrm{opt}}^{\mathrm{HM}}(n) = \frac{1}{4} - \frac{1}{4(n-1)},
+  e_{\mathrm{opt}}^{\mathrm{HM}}(n) := \frac{1}{4} - \frac{1}{4(n-1)}, \qquad
+  \epsilon_r := \frac{\alpha_r + \alpha_{\mathrm{aux}}}{1 - \alpha_r}, \qquad
+  e_{\min}(n,\epsilon_r) := (1 - \epsilon_r)\, e_{\mathrm{opt}}^{\mathrm{HM}}(n).
   \end{equation}
-  which lies strictly below Amiri and Arrazola's Section IV Lemma 1 universal-cloning upper bound $e_{\max}^{\mathrm{univ}}(n) = \frac{1}{2}-\frac{1}{4}\frac{n+2}{n+1} = \frac{1}{4}-\frac{1}{4(n+1)}$ by the exact gap
-  \begin{equation}
-  \label{eq:hm_gap}
-  e_{\max}^{\mathrm{univ}}(n) - e_{\mathrm{opt}}^{\mathrm{HM}}(n) = \frac{1}{2(n^2-1)} > 0.
-  \end{equation}
-  In the full protocol with auxiliary-verification and $r$-register overhead fraction $\epsilon_r \in (0,1)$, the provable noise-tolerance threshold is $e_{\min}(n,\epsilon_r) = (1-\epsilon_r)(\frac{1}{4}-\frac{1}{4(n-1)})$, which converges to the fundamental $25\%$ bound as $n \to \infty$ and $\epsilon_r \to 0^+$. Under Amiri and Arrazola's fixed numerical overhead $\epsilon_r = 2/999$ (so $1-\epsilon_r = 997/999$), $e_{\min}(n, 2/999) = \frac{997}{999}(\frac{1}{4}-\frac{1}{4(n-1)})$ equals $\frac{997}{4329} \approx 23.0307\%$ at $n=14$ and converges to $\frac{997}{3996} \approx 24.94995\%$ as $n \to \infty$.
+  Then:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+    \item \emph{Single-register minimax threshold:} Over all single-register CPTP maps $\Psi$, one has $\min_\Psi \max\{p_{\mathrm{Ver}_1}(\Psi), p_{\mathrm{Ver}_2}(\Psi)\} = e_{\mathrm{opt}}^{\mathrm{HM}}(n)$ (attained by $\Psi_n^*$). This lies strictly below the Section III Lemma 1 universal-cloning bound $e_{\max}^{\mathrm{univ}}(n) = \frac{1}{4}-\frac{1}{4(n+1)}$ \cite{AmiriArrazola2017} by $\frac{1}{2(n^2-1)} > 0$.
+    \item \emph{Coherent-attack unforgeability:} For every threshold $\beta < e_{\min}(n,\epsilon_r)$ with margin $\delta := e_{\min}(n,\epsilon_r) - \beta > 0$,
+    \begin{equation}
+    \label{eq:coherent_bound}
+    \Pr\bigl(\text{both Ver}_1 \text{ and Ver}_2 \text{ accept}\bigr)
+    \le \exp\!\left(-\frac{|W|\,\delta^2}{2(1-\epsilon_r)^2}\right) + 2\exp\!\left(-\frac{\ell\,\delta^2}{2}\right),
+    \end{equation}
+    where $|W| \ge (1 - 2\alpha_r - \alpha_{\mathrm{aux}})N$.
+    \item \emph{Asymptotic limits:} As $n \to \infty$ and $\epsilon_r \to 0^+$, the conservative security threshold $e_{\min}(n,\epsilon_r)$ converges to $25\%$ (saturating the Lemma 1 limit). Under Amiri and Arrazola's fixed worst-case accounting parameters $\alpha_r = \alpha_{\mathrm{aux}} = 1/1000$ (so $\epsilon_r = 2/999$ and $1-\epsilon_r = 997/999$, Eq.\ (27) of \cite{AmiriArrazola2017}), $e_{\min}(n, 2/999)$ equals $\frac{997}{4329} \approx 23.0307\%$ at $n=14$ and approaches $\frac{997}{3996} \approx 24.94995\%$ as $n \to \infty$.
+  \end{enumerate}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(a) Since $Q(n)$ commutes with $U^{\otimes 3}$ for all $U \in B_n$, averaging any dual feasible $Y \in \mathrm{Herm}(\mathcal{X})$ via $\widetilde{Y} := |B_n|^{-1}\sum_{U \in B_n} U Y U^\dagger$ preserves feasibility ($\widetilde{Y} \otimes \Id_{\mathcal{Y}\mathcal{Z}} \succeq Q(n)$) and trace ($\Tr(\widetilde{Y}) = \Tr(Y)$). Because the defining representation of $B_n$ on $\mathbb{C}^n$ is irreducible (its commutant contains only scalar multiples of $\Id_n$, since commuting with all diagonal sign matrices $D_s$ forces diagonality and commuting with $S_n$ forces all diagonal entries to coincide), Schur's lemma gives $\widetilde{Y} = c \Id_{\mathcal{X}}$ for some $c \in \mathbb{R}$. Feasibility $c \Id_{\mathcal{X}\mathcal{Y}\mathcal{Z}} \succeq Q(n)$ holds if and only if $c \ge \norm{Q(n)}_\infty = \frac{1}{2n}+\frac{1}{n^2}$ by Theorem~\ref{thm:spectrum}, giving unique $B_n$-invariant dual optimum $Y^* = (\frac{1}{2n}+\frac{1}{n^2})\Id_{\mathcal{X}}$ with $\Tr(Y^*) = \frac{1}{2}+\frac{1}{n}$.
+(a) Averaging any dual feasible $Y \in \mathrm{Herm}(\mathcal{X})$ over $B_n$ gives $\widetilde{Y} = |B_n|^{-1}\sum_{U \in B_n} U Y U^\dagger$ with the same trace and feasibility. Because the defining representation of $B_n$ on $\mathbb{C}^n$ is irreducible (commuting with all $D_s$ forces diagonality and commuting with $S_n$ forces scalar multiples of $\Id_n$), Schur's lemma gives $\widetilde{Y} = c \Id_{\mathcal{X}}$, and $c \Id \succeq Q(n)$ holds if and only if $c \ge \norm{Q(n)}_\infty = \frac{1}{2n}+\frac{1}{n^2}$ by Theorem~\ref{thm:spectrum}.
 
-(b) For each $a \in \{1,\dots,n\}$, define the unit vector $\ket{w_a} \in V_a \subset \mathcal{X}\otimes\mathcal{Y}\otimes\mathcal{Z}$ corresponding to the top eigenvector $v^*(n)$ in \eqref{eq:top_eigvec} in the basis \eqref{eq:u_basis}:
+(b) For each $a \in \{1,\dots,n\}$, form the unit eigenvector $\ket{w_a} \in V_a$ from $v^*(n)$ in \eqref{eq:top_eigvec} and the basis \eqref{eq:u_basis}:
 \begin{equation}
 \ket{w_a} = \frac{1}{\sqrt{2n(n-1)(n+2)}}\biggl(2(n-1)\ket{a,a,a} + 2\sum_{j\ne a}\ket{a,j,j} + n\sum_{j\ne a}\ket{j,a,j} + n\sum_{j\ne a}\ket{j,j,a}\biggr).
 \end{equation}
-Comparing with $\ket{w_a} = \sum_{x=1}^n \ket{x}_{\mathcal{X}} \otimes (K_a\ket{x})_{\mathcal{Y}\mathcal{Z}}$ yields \eqref{eq:kraus_1to2}, and the Choi operator of $\Psi_n^*$ is $J(\Psi_n^*) = \sum_{a=1}^n \ketbra{w_a}{w_a} \succeq 0$. To verify trace preservation, observe that $\ket{w_a} \in V_a$ has fixed sign-parity character $e_a \in (\mathbb{Z}_2)^n$, so $\bra{x}\Tr_{\mathcal{Y}\mathcal{Z}}(\ketbra{w_a}{w_a})\ket{y} = 0$ whenever $x \ne y$ (changing $\mathcal{X}$ while fixing $\mathcal{Y},\mathcal{Z}$ changes parity). For every diagonal entry $k \in \{1,\dots,n\}$,
+Identifying $\ket{w_a} = \sum_{x=1}^n \ket{x}_{\mathcal{X}} \otimes (K_a\ket{x})_{\mathcal{Y}\mathcal{Z}}$ yields \eqref{eq:kraus_1to2} and $J(\Psi_n^*) = \sum_{a=1}^n \ketbra{w_a}{w_a} \succeq 0$. Because $\ket{w_a} \in V_a$ has fixed parity $e_a$, $\bra{x}\Tr_{\mathcal{Y}\mathcal{Z}}(\ketbra{w_a}{w_a})\ket{y} = 0$ for $x \ne y$. On every diagonal entry $k$,
 \begin{align}
 \bra{k}\sum_{a=1}^n K_a^\dagger K_a\ket{k}
 &= \norm{K_k\ket{k}}^2 + \sum_{a \ne k}\norm{K_a\ket{k}}^2 \nonumber \\
 &= \frac{4(n-1)^2 + 4(n-1) + (n-1)\cdot 2n^2}{2n(n-1)(n+2)}
 = \frac{4n + 2n^2}{2n(n+2)} = 1.
 \end{align}
-Thus $\Psi_n^*$ is CPTP. Because $\ket{w_a}$ is a unit eigenvector of $Q(n)$ with eigenvalue $\norm{Q(n)}_\infty = \frac{1}{2n}+\frac{1}{n^2}$ for every $a$, the average fidelity is
-\begin{equation}
-\overline{F}(\Psi_n^*) = \langle Q(n), J(\Psi_n^*)\rangle = \sum_{a=1}^n \bra{w_a}Q(n)\ket{w_a} = n\Bigl(\frac{1}{2n}+\frac{1}{n^2}\Bigr) = \frac{1}{2}+\frac{1}{n}.
-\end{equation}
-Moreover, $J(\Psi_n^*)$ is invariant under $\mathcal{Y} \leftrightarrow \mathcal{Z}$ and commutes with $D_s^{\otimes 3}$ for all $s \in \{0,1\}^n$ (since each $\ket{w_a}$ is an eigenvector of $D_s^{\otimes 3}$). Because $\ket{\phi_x} = D_x\ket{\phi_0}$, we have $F_x(\Psi_n^*) = G_x(\Psi_n^*) = F_0(\Psi_n^*) = \overline{F}(\Psi_n^*) = \frac{1}{2}+\frac{1}{n}$ for every $x \in \{0,1\}^n$.
+Thus $\Psi_n^*$ is CPTP. Direct inspection on the computational basis verifies $D_s^{\otimes 2} K_a D_s^\dagger = (-1)^{s_a} K_a$ and $P_\pi^{\otimes 2} K_a P_\pi^\dagger = K_{\pi(a)}$. Since each $\ket{w_a}$ is a unit $\norm{Q(n)}_\infty$-eigenvector of $Q(n)$, $\overline{F}(\Psi_n^*) = \langle Q(n), J(\Psi_n^*)\rangle = n(\frac{1}{2n}+\frac{1}{n^2}) = \frac{1}{2}+\frac{1}{n}$. By $\mathcal{Y}\leftrightarrow\mathcal{Z}$ symmetry and $D_s$-covariance ($\ket{\phi_x} = D_x\ket{\phi_0}$), $F_x(\Psi_n^*) = G_x(\Psi_n^*) = \frac{1}{2}+\frac{1}{n}$ for all $x \in \{0,1\}^n$.
 
-(c) For every even $n \ge 4$, the complete graph $K_n$ admits a 1-factorization into $n-1$ pairwise disjoint perfect matchings (standard round-robin tournament construction), so the single-register fidelity-to-error identity in Section III of \cite{AmiriArrazola2017} holds without restriction: $p_{\mathrm{Ver}_1} = \frac{n}{2(n-1)}(1-F)$ and $p_{\mathrm{Ver}_2} = \frac{n}{2(n-1)}(1-G)$. By part (b), $\frac{1}{2}(F+G) \le \frac{1}{2}+\frac{1}{n}$ with equality attained by $\Psi_n^*$, giving
+(c) For every even $n \ge 4$, $K_n$ admits a 1-factorization into $n-1$ pairwise disjoint perfect matchings, so by Section II Eq.\ (22) of \cite{AmiriArrazola2017} the incorrect-outcome POVM effect averaged over the $n-1$ matchings for state $\phi_x$ is $\Gamma_{\mathrm{inc},x} = \frac{n}{2(n-1)}(\Id - \phi_x)$, giving $p_{\mathrm{Ver}_1} = \frac{n}{2(n-1)}(1-F)$ and $p_{\mathrm{Ver}_2} = \frac{n}{2(n-1)}(1-G)$. By part (b), $\frac{1}{2}(F+G) \le \frac{1}{2}+\frac{1}{n}$ with equality for $\Psi_n^*$, giving $p_{\mathrm{Ver}_1} + p_{\mathrm{Ver}_2} \ge \frac{1}{2}-\frac{1}{2(n-1)} = 2e_{\mathrm{opt}}^{\mathrm{HM}}(n)$ and proving (i).
+
+To prove (ii) for arbitrary coherent attacks without teleportation corrections, assume neither verifier aborts on the $r$-flags, so $|S_k| \ge (1-\alpha_r)N$ and $|S_k \setminus W| \le (\alpha_r + \alpha_{\mathrm{aux}})N$ for both $k \in \{1,2\}$. Hence
 \begin{equation}
-p_{\mathrm{Ver}_1} + p_{\mathrm{Ver}_2} = \frac{n}{n-1}\Bigl(1 - \frac{F+G}{2}\Bigr) \ge \frac{n}{n-1}\Bigl(\frac{1}{2}-\frac{1}{n}\Bigr) = \frac{1}{2}-\frac{1}{2(n-1)}.
+\label{eq:white_ratio}
+\frac{|W|}{|S_k|} = 1 - \frac{|S_k \setminus W|}{|S_k|} \ge 1 - \frac{\alpha_r + \alpha_{\mathrm{aux}}}{1 - \alpha_r} = 1 - \epsilon_r \qquad (k \in \{1,2\}).
 \end{equation}
-Hence at least one verifier incurs error probability at least $\frac{1}{2}(p_{\mathrm{Ver}_1}+p_{\mathrm{Ver}_2}) \ge \frac{1}{4}-\frac{1}{4(n-1)} = e_{\mathrm{opt}}^{\mathrm{HM}}(n)$. By Amiri and Arrazola's teleportation reduction (Appendix A of \cite{AmiriArrazola2017}), this bound applies to every independent white register conditioned on prior verification outcomes, yielding $e_{\min}(n,\epsilon_r) = (1-\epsilon_r)e_{\mathrm{opt}}^{\mathrm{HM}}(n)$ and the stated limits and gap \eqref{eq:hm_gap}.
+Because the two verifiers' matching measurements commute across distinct registers, we may view all registers in $S_1$ and $S_2$ as measured first (yielding binary error indicators $E_{k,i} \in \{0,1\}$) and the test subsets $T_1 \subseteq S_1, T_2 \subseteq S_2$ of size $\ell$ as drawn independently and uniformly without replacement afterwards. Order the white registers as $W = \{i_1,\dots,i_{|W|}\}$.
+
+\emph{Stage 1 (Conditional CP-instrument bound and population martingale on $W$).}
+Fix $t \in \{1,\dots,|W|\}$ and condition on the classical history $h$ consisting of the $r$-flags, the auxiliary-verification transcript, all secret strings $\{x^{(j)}\}_{j \ne i_t}$, and all verifier measurement outcomes on $\{i_1,\dots,i_{t-1}\}$. Because register $i_t$ is prepared independently of $h$ with uniform $x^{(i_t)} \in \{0,1\}^n$ and is never accessed during auxiliary verification, applying the adversary's coherent channel $\Lambda$ together with the POVM element $M_h \succeq 0$ corresponding to history $h$ on all systems other than $(\mathcal{Y}_{i_t},\mathcal{Z}_{i_t})$ induces a trace-nonincreasing completely positive map $\mathcal{E}_h : L(\mathcal{X}_{i_t}) \to L(\mathcal{Y}_{i_t}\otimes\mathcal{Z}_{i_t})$ with Choi operator $J_h \succeq 0$. Since $2^{-n}\sum_{x} \phi_x = \Id_n / n$, the probability of history $h$ is $p_h = \Tr[\mathcal{E}_h(\Id_n/n)] = \Tr(J_h)/n$. Whenever $p_h > 0$, Bayes' rule gives $\Pr(x^{(i_t)} = x \mid h) = 2^{-n}\Tr[\mathcal{E}_h(\phi_x)]/p_h$, so the exact posterior-weighted conditional average marginal fidelity on register $i_t$ is
+\begin{equation}
+\label{eq:cond_choi}
+\overline{F}_h = \frac{\Tr(Q(n) J_h)}{p_h} \le \frac{\norm{Q(n)}_\infty \Tr(J_h)}{p_h} = n\norm{Q(n)}_\infty = \frac{1}{2} + \frac{1}{n}.
+\end{equation}
+Defining $Z_t := \frac{1}{2}(E_{1,i_t} + E_{2,i_t}) \in \{0, \frac{1}{2}, 1\}$ and filtration $\mathcal{F}_{t-1} = \sigma(h)$, Eq.\ \eqref{eq:cond_choi} yields
+\begin{equation}
+\mathbb{E}[Z_t \mid \mathcal{F}_{t-1}] = \frac{n}{2(n-1)}(1 - \overline{F}_h) \ge e_{\mathrm{opt}}^{\mathrm{HM}}(n) =: e_*.
+\end{equation}
+Therefore $D_t := \sum_{s=1}^t (e_* - Z_s)$ is a supermartingale with increments $e_* - Z_t \in [e_* - 1, e_*]$ of range width $1$. By the Azuma-Hoeffding inequality, for any $\delta_1 > 0$,
+\begin{equation}
+\label{eq:azuma}
+\Pr\!\left(\frac{1}{|W|}\sum_{t=1}^{|W|} Z_t \le e_* - \delta_1\right) \le \exp\bigl(-2|W|\delta_1^2\bigr).
+\end{equation}
+Whenever $\frac{1}{|W|}\sum_{t=1}^{|W|} Z_t > e_* - \delta_1$, at least one verifier $k \in \{1,2\}$ has white-register error average $\bar{E}_{k,W} > e_* - \delta_1$, and hence by \eqref{eq:white_ratio} has population error rate on $S_k$ satisfying
+\begin{equation}
+\bar{E}_{k, S_k} := \frac{1}{|S_k|}\sum_{i \in S_k} E_{k,i} \ge \frac{|W|}{|S_k|}\bar{E}_{k,W} > (1 - \epsilon_r)(e_* - \delta_1).
+\end{equation}
+
+\emph{Stage 2 (Sampling without replacement).}
+Conditioned on any fixed realization of $\{E_{k,i}\}_{i\in S_k}$, the sample error rate $\hat{E}_k := \frac{1}{\ell}\sum_{i\in T_k} E_{k,i}$ over a uniform $\ell$-subset $T_k \subseteq S_k$ drawn without replacement satisfies Hoeffding's without-replacement bound \cite[Theorem 4]{Hoeffding1963} (see also \cite[Proposition 1.2]{BardenetMaillard2015}): for every $\delta_2 > 0$,
+\begin{equation}
+\label{eq:wor_hoeffding}
+\Pr\bigl(\hat{E}_k \le \bar{E}_{k,S_k} - \delta_2 \mid \{E_{k,i}\}\bigr) \le \exp\bigl(-2\ell\delta_2^2\bigr).
+\end{equation}
+Setting $\delta_1 := \frac{\delta}{2(1-\epsilon_r)}$ and $\delta_2 := \frac{\delta}{2}$ (so $(1-\epsilon_r)(e_* - \delta_1) - \delta_2 = e_{\min}(n,\epsilon_r) - \delta = \beta$), both verifiers can accept ($\hat{E}_1 \le \beta$ and $\hat{E}_2 \le \beta$) only if either the population event in \eqref{eq:azuma} fails or the without-replacement deviation \eqref{eq:wor_hoeffding} occurs for at least one $k \in \{1,2\}$. Taking a union bound yields \eqref{eq:coherent_bound}. Part (iii) follows immediately from \eqref{eq:hm_exact} (note that the $(1-\epsilon_r)$ factor is a conservative worst-case accounting bound on auxiliary and $r$-flag exposure, rather than an exact attainability claim for the full protocol).
 \end{proof}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig1_error_thresholds.pdf}
-\caption{Exact error-tolerance thresholds for hidden-matching quantum money across even state dimensions $n \ge 4$. (a) Two-verifier ($M=2$) exact single-game threshold $\frac{1}{4}-\frac{1}{4(n-1)}$ (Theorem~\ref{thm:sdp_money}) compared with Amiri and Arrazola's fixed $\frac{997}{999}$ protocol curve ($\to 24.950\%$), the Section IV Lemma 1 universal-cloning upper bound $\frac{1}{4}-\frac{1}{4(n+1)}$, and the $25\%$ asymptote. (b) Exact multi-verifier gain from $M=2$ to isometric $M=3$ ($\to 33.\overline{3}\%$, Theorem~\ref{thm:multicopy}).}
+\caption{Hidden-matching error-tolerance thresholds across even state dimensions $n \ge 4$. (a) Two-verifier ($M=2$) single-game threshold $\frac{1}{4}-\frac{1}{4(n-1)}$ (Theorem~\ref{thm:sdp_money}) compared with the fixed $\frac{997}{999}$ protocol curve ($\to 24.950\%$), the Section III Lemma 1 universal-cloning upper bound $\frac{1}{4}-\frac{1}{4(n+1)}$, and the $25\%$ asymptote. (b) Multi-verifier single-game threshold gain from $M=2$ to isometric $M=3$ ($\to 33.\overline{3}\%$, Theorem~\ref{thm:multicopy}).}
 \label{fig:thresholds}
 \end{figure}
 
-Figure~\ref{fig:thresholds} illustrates the exact convergence of $e_{\mathrm{opt}}^{\mathrm{HM}}(n)$ to $25\%$ and compares it with the universal-cloning bound and the $M=3$ threshold proved in Section~\ref{sec:multicopy}. Numerical values for even dimensions $n \in \{4,6,8,10,12,14,16,20,50,100\}$ are compiled in Table~\ref{tab:numerics}.
+Figure~\ref{fig:thresholds} illustrates the convergence of $e_{\mathrm{opt}}^{\mathrm{HM}}(n)$ to $25\%$ and compares it with the universal-cloning bound and the $M=3$ single-game threshold from Section~\ref{sec:multicopy}. High-precision values for even $n \in \{4,6,8,10,12,14,16,20,50,100\}$ appear in Table~\ref{tab:numerics}.
 
 \section{Exact Asymmetric Cloning Pareto Frontier}
 \label{sec:pareto}
 
-A counterfeiter attacking two verifiers with unequal noise tolerances $\beta_1 \ne \beta_2$ seeks the full Pareto-optimal trade-off curve between $F = 2^{-n}\sum_x F_x$ and $G = 2^{-n}\sum_x G_x$. For any weight $\lambda \in [0,1]$, define the asymmetric Choi objective
+A counterfeiter attacking two verifiers with unequal noise tolerances seeks the Pareto-optimal trade-off between $F = 2^{-n}\sum_x F_x$ and $G = 2^{-n}\sum_x G_x$. For any weight $\lambda \in [0,1]$, define
 \begin{equation}
 \label{eq:Qlam_def}
 Q_\lambda(n) := \frac{1}{2^n}\sum_{x \in \{0,1\}^n}\Bigl(\lambda\,\phi_x^{\mathcal{X}}\otimes\phi_x^{\mathcal{Y}}\otimes\Id_{\mathcal{Z}} + (1-\lambda)\,\phi_x^{\mathcal{X}}\otimes\Id_{\mathcal{Y}}\otimes\phi_x^{\mathcal{Z}}\Bigr),
 \end{equation}
 so that $n^2 Q_\lambda(n) = \lambda A + (1-\lambda) B$ in the notation of Theorem~\ref{thm:spectrum}.
 
-\begin{theorem}[Exact asymmetric cloning frontier for all $n \ge 2$]
+\begin{theorem}[Asymmetric cloning support function and Pareto frontier for all $n \ge 2$]
 \label{thm:pareto}
-Let $n \ge 2$ and $\lambda \in [0,1]$. Define the monic cubic polynomial
+Let $n \ge 2$ and $\lambda \in [0,1]$, and define the monic cubic polynomial
 \begin{equation}
 \label{eq:Pn_cubic}
 P_n(t,\lambda) := t(t-2)(t-n) + \lambda(1-\lambda)\bigl((n^2-2n+4)t - n(n+2)\bigr).
@@ -383,65 +417,84 @@ P_n(t,\lambda) := t(t-2)(t-n) + \lambda(1-\lambda)\bigl((n^2-2n+4)t - n(n+2)\big
   h_n(\lambda) := \max_{\Psi}\bigl(\lambda F(\Psi) + (1-\lambda)G(\Psi)\bigr) = n\norm{Q_\lambda(n)}_\infty = \frac{t_{\max}(n,\lambda)}{n},
   \end{equation}
   where $t_{\max}(n,\lambda) \in [\frac{n+2}{2}, n]$ is the largest real root of $P_n(t,\lambda) = 0$.
-  \item \textbf{Explicit $B_n$-covariant attainment.} For every $\lambda \in [0,1]$, if $v(\lambda) = (v_0,v_1,v_2,v_3)^T \in \mathbb{R}^4$ is a unit eigenvector of $M_4(n,\lambda) := \lambda A_4 + (1-\lambda)B_4$ with eigenvalue $t_{\max}(n,\lambda)$, then the $n$-Kraus $B_n$-covariant Choi operator $J^*(\lambda) = \sum_{a=1}^n \ketbra{w_a(\lambda)}{w_a(\lambda)}$ built from $v(\lambda)$ in the basis \eqref{eq:u_basis} is CPTP and attains $\lambda F + (1-\lambda)G = t_{\max}(n,\lambda)/n$ with uniform per-state fidelities $F_x(\lambda) = F(\lambda)$ and $G_x(\lambda) = G(\lambda)$ for all $x \in \{0,1\}^n$.
-  \item \textbf{Exact Pareto frontier $(F,G)$.} For $n = 2$, $t_{\max}(2,\lambda) = 2$ for all $\lambda \in [0,1]$ and the Pareto frontier degenerates to the single point $(F,G) = (1,1)$. For every $n \ge 3$, $t_{\max}(n,\lambda)$ is a strictly simple root of $P_n(\cdot,\lambda)$ on $(0,1)$, and the upper Pareto boundary of achievable $(F,G)$ pairs is smooth and strictly concave, parametrized by $\lambda \in [0,1]$ via
-  \begin{equation}
-  \label{eq:FG_envelope}
-  F(\lambda) = \frac{t_{\max}}{n} + (1-\lambda)\frac{t'_{\max}}{n},\qquad
-  G(\lambda) = \frac{t_{\max}}{n} - \lambda\frac{t'_{\max}}{n},
-  \end{equation}
-  where
-  \begin{equation}
-  \label{eq:dt_dlam}
-  t'_{\max} := \frac{\partial t_{\max}}{\partial\lambda} = -\frac{(1-2\lambda)\bigl((n^2-2n+4)t_{\max} - n(n+2)\bigr)}{3t_{\max}^2 - 2(n+2)t_{\max} + 2n + \lambda(1-\lambda)(n^2-2n+4)}.
-  \end{equation}
-  Its endpoints are $(F,G) = (1, \frac{1}{n})$ at $\lambda = 1$ and $(\frac{1}{n}, 1)$ at $\lambda = 0$, and its symmetric midpoint is $(\frac{1}{2}+\frac{1}{n}, \frac{1}{2}+\frac{1}{n})$ at $\lambda = \frac{1}{2}$.
+  \item \textbf{Explicit $B_n$-covariant attainment.} If $v(\lambda) = (v_0,v_1,v_2,v_3)^T \in \mathbb{R}^4$ is a unit eigenvector of $M_4(n,\lambda) := \lambda A_4 + (1-\lambda)B_4$ with eigenvalue $t_{\max}(n,\lambda)$, then the $n$-Kraus $B_n$-covariant Choi operator $J^*(\lambda) = \sum_{a=1}^n \ketbra{w_a(\lambda)}{w_a(\lambda)}$ built from $v(\lambda)$ in the basis \eqref{eq:u_basis} is CPTP and attains $\lambda F + (1-\lambda)G = t_{\max}(n,\lambda)/n$ with uniform per-state fidelities $F_x(\lambda) = F(\lambda)$ and $G_x(\lambda) = G(\lambda)$ for all $x \in \{0,1\}^n$.
+  \item \textbf{Smoothness, strict concavity, and completeness of the Pareto frontier.} For $n = 2$, $t_{\max}(2,\lambda) = 2$ for all $\lambda \in [0,1]$ and the upper Pareto frontier collapses to $(1,1)$. For every $n \ge 3$:
+  \begin{itemize}[leftmargin=1.4em]
+    \item $t_{\max}(n,\lambda)$ is a simple root of $P_n(\cdot,\lambda)$ on $(0,1)$, and $h_n''(\lambda) > 0$ for all $\lambda \in (0,1)$;
+    \item every upper-right Pareto boundary point of the compact convex achievable region $\mathcal{R}_n = \{(F(\Psi),G(\Psi)) : \Psi \text{ CPTP}\}$ is swept out bijectively by $\lambda \in [0,1]$ via
+    \begin{equation}
+    \label{eq:FG_envelope}
+    F(\lambda) = \frac{t_{\max}}{n} + (1-\lambda)\frac{t'_{\max}}{n},\qquad
+    G(\lambda) = \frac{t_{\max}}{n} - \lambda\frac{t'_{\max}}{n},
+    \end{equation}
+    where
+    \begin{equation}
+    \label{eq:dt_dlam}
+    t'_{\max} := \frac{\partial t_{\max}}{\partial\lambda} = -\frac{(1-2\lambda)\bigl((n^2-2n+4)t_{\max} - n(n+2)\bigr)}{3t_{\max}^2 - 2(n+2)t_{\max} + 2n + \lambda(1-\lambda)(n^2-2n+4)};
+    \end{equation}
+    \item the boundary forms a real-analytic, strictly concave graph $G = \varphi_n(F)$ on the open interval $F \in (\frac{1}{n}, 1)$ with $\frac{d^2 G}{dF^2} = -\frac{1}{(1-\lambda)^3 h_n''(\lambda)} < 0$, extending continuously to $[\frac{1}{n}, 1]$ with horizontal tangent at $(\frac{1}{n}, 1)$ ($\lambda = 0$), symmetric midpoint $(\frac{1}{2}+\frac{1}{n}, \frac{1}{2}+\frac{1}{n})$ ($\lambda = \frac{1}{2}$), and vertical tangent at $(1, \frac{1}{n})$ ($\lambda = 1$).
+  \end{itemize}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(a) Because $Q_\lambda(n)$ is $B_n$-invariant for every $\lambda \in [0,1]$, the same $B_n$-twirling and Schur's lemma argument as in Theorem~\ref{thm:sdp_money}(a) shows that the dual SDP minimum equals $n\norm{Q_\lambda(n)}_\infty = n^{-1}\norm{n^2 Q_\lambda(n)}_\infty$. We inspect the three block types of $n^2 Q_\lambda(n) = \lambda A + (1-\lambda)B$ from Theorem~\ref{thm:spectrum}:
+(a) Since $Q_\lambda(n)$ is $B_n$-invariant for all $\lambda \in [0,1]$, $B_n$-twirling and Schur's lemma give dual optimum $n\norm{Q_\lambda(n)}_\infty = n^{-1}\norm{n^2 Q_\lambda(n)}_\infty$. On the three block types of $n^2 Q_\lambda(n) = \lambda A + (1-\lambda)B$ from Theorem~\ref{thm:spectrum}:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
-  \item \emph{Weight-3 blocks $W_{\{i,j,k\}}$:} $n^2 Q_\lambda(n)|_{W_{\{i,j,k\}}} = I + \lambda(12) + (1-\lambda)(13)$. By the triangle inequality, $\norm{I + \lambda(12) + (1-\lambda)(13)}_\infty \le 1 + \lambda + (1-\lambda) = 2$.
-  \item \emph{Weight-1 $S_{n-1}$-standard $3\times 3$ blocks:} $M_3(\lambda) := \lambda A_3 + (1-\lambda)B_3$ has characteristic polynomial $\det(tI_3 - M_3(\lambda)) = t\bigl(t^2 - 2t + 3\lambda(1-\lambda)\bigr)$, so its largest eigenvalue is $1 + \sqrt{1 - 3\lambda(1-\lambda)} \le 2$ for all $\lambda \in [0,1]$.
-  \item \emph{Weight-1 $S_{n-1}$-trivial $4\times 4$ blocks:} Direct expansion of $M_4(n,\lambda) = \lambda A_4 + (1-\lambda)B_4$ from \eqref{eq:A4_B4} yields $\det(tI_4 - M_4(n,\lambda)) = t\, P_n(t,\lambda)$ with $P_n(t,\lambda)$ given by \eqref{eq:Pn_cubic}. Evaluating $P_n$ at $t = \frac{n+2}{2}$ and $t = n$ gives the exact identities
+  \item On $W_{\{i,j,k\}}$: $n^2 Q_\lambda(n) = I + \lambda(12) + (1-\lambda)(13)$, which has operator norm at most $1 + \lambda + (1-\lambda) = 2$.
+  \item On $\mathrm{Std}_{n-1}\otimes \mathbb{C}^3 \subset V_a$: $M_3(\lambda) := \lambda A_3 + (1-\lambda)B_3$ has $\det(tI_3 - M_3(\lambda)) = t(t^2 - 2t + 3\lambda(1-\lambda))$, so its largest eigenvalue is $1 + \sqrt{1 - 3\lambda(1-\lambda)} \le 2$.
+  \item On $\mathbf{1}^{\oplus 4} \subset V_a$: direct expansion of $M_4(n,\lambda) = \lambda A_4 + (1-\lambda)B_4$ from \eqref{eq:A4_B4} yields $\det(tI_4 - M_4(n,\lambda)) = t\, P_n(t,\lambda)$ with $P_n(t,\lambda)$ as in \eqref{eq:Pn_cubic}. Evaluating at $t = \frac{n+2}{2}$ and $t = n$ gives
   \begin{align}
   P_n\!\left(\tfrac{n+2}{2}, \lambda\right) &= -\frac{(n+2)(n-2)^2}{8}(1-2\lambda)^2 \le 0, \label{eq:Pn_mid} \\
   P_n(n, \lambda) &= \lambda(1-\lambda)\, n(n-1)(n-2) \ge 0. \label{eq:Pn_right}
   \end{align}
 \end{enumerate}
-Since $P_n(t,\lambda)$ is monic cubic with all three roots real (as eigenvalues of the real symmetric matrix $M_4(n,\lambda)$), \eqref{eq:Pn_mid} implies that its largest root satisfies $t_{\max}(n,\lambda) \ge \frac{n+2}{2} \ge 2$ for all $n \ge 2$ and all $\lambda \in [0,1]$. Moreover, since $\norm{A_4}_\infty = \norm{B_4}_\infty = n$, we have $M_4(n,\lambda) \preceq nI_4$, so $t_{\max}(n,\lambda) \le n$, with $t_{\max}(n,\lambda) < n$ for $n \ge 3$ and $\lambda \in (0,1)$ by \eqref{eq:Pn_right}. Comparing with (i) and (ii) proves $\norm{n^2 Q_\lambda(n)}_\infty = t_{\max}(n,\lambda)$ for all $n \ge 2$ and $\lambda \in [0,1]$.
+Because $P_n(t,\lambda)$ is monic cubic with three real roots, \eqref{eq:Pn_mid} implies $t_{\max}(n,\lambda) \ge \frac{n+2}{2} \ge 2$ for all $n \ge 2$ and $\lambda \in [0,1]$, while $A_4, B_4 \preceq nI_4$ gives $t_{\max}(n,\lambda) \le n$ (strictly $< n$ for $n \ge 3, \lambda \in (0,1)$ by \eqref{eq:Pn_right}). Comparing with (i) and (ii) proves $\norm{n^2 Q_\lambda(n)}_\infty = t_{\max}(n,\lambda)$.
 
-(b) For any unit vector $v = (v_0,v_1,v_2,v_3)^T \in \mathbb{R}^4$, the parity argument of Theorem~\ref{thm:sdp_money}(b) shows that $\Tr_{\mathcal{Y}\mathcal{Z}}(\ketbra{w_a(\lambda)}{w_a(\lambda)})$ is diagonal with $(a,a)$ entry $v_0^2+v_1^2$ and $(j,j)$ entry $(v_2^2+v_3^2)/(n-1)$ for $j\ne a$. Summing over $a=1,\dots,n$ gives every diagonal entry equal to $(v_0^2+v_1^2) + (n-1)\frac{v_2^2+v_3^2}{n-1} = \norm{v}_2^2 = 1$, so $\Tr_{\mathcal{Y}\mathcal{Z}}(J^*(\lambda)) = \Id_{\mathcal{X}}$. Taking $v(\lambda)$ to be a unit top eigenvector of $M_4(n,\lambda)$ yields $\langle Q_\lambda(n), J^*(\lambda)\rangle = n \cdot t_{\max}(n,\lambda)/n^2 = t_{\max}(n,\lambda)/n$, proving strong duality and $B_n$-covariant uniform per-state attainment.
+(b) For any unit $v \in \mathbb{R}^4$, parity forces $\Tr_{\mathcal{Y}\mathcal{Z}}(\ketbra{w_a(\lambda)}{w_a(\lambda)})$ to be diagonal with $(a,a)$ entry $v_0^2+v_1^2$ and $(j,j)$ entry $(v_2^2+v_3^2)/(n-1)$ ($j \ne a$). Summing over $a=1,\dots,n$ yields $\norm{v}_2^2 \Id_{\mathcal{X}} = \Id_{\mathcal{X}}$. Choosing $v(\lambda)$ as a unit $t_{\max}$-eigenvector of $M_4(n,\lambda)$ gives $\langle Q_\lambda(n), J^*(\lambda)\rangle = t_{\max}(n,\lambda)/n$ with $D_s$-covariant uniform per-state fidelities.
 
-(c) At $n=2$, $P_2(t,\lambda) = (t-2)(t^2-2t+4\lambda(1-\lambda))$, whose largest root is $t_{\max}(2,\lambda) = 2$ for all $\lambda \in [0,1]$, giving $h_2(\lambda) = 1$ and the single corner $(1,1)$. For $n \ge 3$ and $\lambda \in (0,1)$, observe that $P_n(0,\lambda) = -\lambda(1-\lambda)n(n+2) < 0$, so all three real roots of $P_n(\cdot,\lambda)$ are strictly positive (as the product of the three roots is $\lambda(1-\lambda)n(n+2) > 0$, their sum is $n+2 > 0$, and $P_n(t,\lambda) < 0$ for all $t \le 0$ since $t(t-2)(t-n) \le 0$ and $(n^2-2n+4)t - n(n+2) < 0$). At $\lambda = \frac{1}{2}$, $P_n(t,\frac{1}{2}) = (t-\frac{n+2}{2})(t-\frac{n}{2})(t-1)$ has three strictly distinct roots $1 < \frac{n}{2} < \frac{n+2}{2}$. For $\lambda \in (0,1) \setminus \{\frac{1}{2}\}$, \eqref{eq:Pn_mid} gives $P_n(\frac{n+2}{2},\lambda) < 0$ while $P_n(n,\lambda) > 0$, so $t_{\max} > \frac{n+2}{2}$. Because the sum of the three positive roots equals $n+2$, the sum of the two smaller roots is strictly less than $\frac{n+2}{2}$, hence both smaller roots lie strictly below $\frac{n+2}{2} < t_{\max}$. Thus $t_{\max}(n,\lambda)$ is strictly simple on all of $(0,1)$, so $\frac{\partial P_n}{\partial t}(t_{\max},\lambda) > 0$ and $h_n(\lambda) = t_{\max}(n,\lambda)/n$ is real-analytic on $(0,1)$. By Danskin's envelope theorem for the convex support function $h_n(\lambda) = \max_{(F,G)}(\lambda F + (1-\lambda)G)$, the unique maximizing pair satisfies $h_n'(\lambda) = F(\lambda) - G(\lambda)$ and $\lambda F(\lambda) + (1-\lambda)G(\lambda) = h_n(\lambda)$, which solves immediately to \eqref{eq:FG_envelope} with implicit derivative \eqref{eq:dt_dlam}. At $\lambda \to 1^-$, $t_{\max}(n,1) = n$ and \eqref{eq:dt_dlam} gives $t'_{\max}(n,1^-) = \frac{n(n-1)(n-2)}{n(n-2)} = n-1$, yielding $(F(1), G(1)) = (1, \frac{1}{n})$, and symmetrically $(\frac{1}{n}, 1)$ at $\lambda = 0$.
+(c) At $n=2$, $P_2(t,\lambda) = (t-2)(t^2-2t+4\lambda(1-\lambda))$, giving $t_{\max}(2,\lambda) = 2$ and $h_2(\lambda) = 1$, so $(1,1)$ is achieved and dominates $[0,1]^2$. Now let $n \ge 3$ and $\lambda \in (0,1)$. For all $t \le 0$, $P_n(t,\lambda) < 0$, so all three roots of $P_n(\cdot,\lambda)$ are strictly positive and sum to $n+2$. At $\lambda = \frac{1}{2}$, $P_n(t,\frac{1}{2}) = (t-\frac{n+2}{2})(t-\frac{n}{2})(t-1)$ has simple largest root $\frac{n+2}{2}$. For $\lambda \in (0,1) \setminus \{\frac{1}{2}\}$, $P_n(\frac{n+2}{2},\lambda) < 0 < P_n(n,\lambda)$ forces $t_{\max} > \frac{n+2}{2}$, so the two smaller positive roots sum to $< \frac{n+2}{2} < t_{\max}$. Hence $t_{\max}(n,\lambda)$ is strictly simple on $(0,1)$, so $\frac{\partial P_n}{\partial t}(t_{\max},\lambda) > 0$ and $h_n(\lambda) = t_{\max}(n,\lambda)/n$ is real-analytic on $(0,1)$.
+
+To prove $h_n''(\lambda) > 0$ on $(0,1)$, write $M_4(n,\lambda) = B_4 + \lambda C$ with $C := A_4 - B_4$, let $v$ be the unit $t_{\max}$-eigenvector, and let $(t_j, v_j)$ ($j \ne \max$, $t_j < t_{\max}$) be the remaining orthonormal eigenpairs of $M_4(n,\lambda)$. Standard second-order perturbation theory for simple symmetric eigenvalues gives
+\begin{equation}
+\label{eq:perturb_second}
+t_{\max}''(\lambda) = 2\sum_{j \ne \max}\frac{\lvert\langle v_j, C v\rangle\rvert^2}{t_{\max} - t_j} \ge 0.
+\end{equation}
+If $t_{\max}''(\lambda) = 0$, then $Cv$ must be collinear with $v$, making $v$ a simultaneous eigenvector of $A_4$ and $B_4$ with eigenvalue $t_{\max} \ge \frac{n+2}{2} > 2$ (as $n \ge 3$). From \eqref{eq:A4_B4}, the eigenvalues of $A_4$ are $\{n, 2, 0, 0\}$, so any eigenvector of $A_4$ with eigenvalue strictly greater than $2$ is proportional to $(1, 0, 0, \sqrt{n-1})^T$. However, $B_4(1, 0, 0, \sqrt{n-1})^T = (1, \sqrt{n-1}, \sqrt{n-1}, \sqrt{n-1})^T$ has nonzero second entry $\sqrt{n-1} > 0$ and is not collinear with $(1, 0, 0, \sqrt{n-1})^T$. Thus $t_{\max}''(\lambda) > 0$ and $h_n''(\lambda) = t_{\max}''(\lambda)/n > 0$ for all $\lambda \in (0,1)$.
+
+Because $\mathcal{R}_n \subset [0,1]^2$ is compact and convex (as the linear image of the compact convex set of Choi operators), every upper-right Pareto boundary point admits a supporting line with normal $(\lambda, 1-\lambda)$ for some $\lambda \in [0,1]$. For $\lambda \in (0,1)$, differentiability of $h_n$ implies by Danskin's envelope theorem that the supporting line meets $\mathcal{R}_n$ at a unique point $(F(\lambda), G(\lambda))$ solving $\lambda F + (1-\lambda)G = h_n(\lambda)$ and $F - G = h_n'(\lambda)$, which yields \eqref{eq:FG_envelope} and \eqref{eq:dt_dlam}. Differentiating \eqref{eq:FG_envelope} gives
+\begin{equation}
+F'(\lambda) = (1-\lambda)h_n''(\lambda) > 0, \qquad
+G'(\lambda) = -\lambda h_n''(\lambda) < 0, \qquad
+\frac{d^2 G}{dF^2} = -\frac{1}{(1-\lambda)^3 h_n''(\lambda)} < 0,
+\end{equation}
+proving that the frontier is a real-analytic, strictly concave graph $G = \varphi_n(F)$ on $(\frac{1}{n}, 1)$. As $\lambda \to 1^-$, $t_{\max}(n,1) = n$ and \eqref{eq:dt_dlam} yields $t'_{\max}(n,1^-) = \frac{n(n-1)(n-2)}{n(n-2)} = n-1$, giving $(F(1), G(1)) = (1, \frac{1}{n})$ with vertical slope $\frac{dG}{dF} = -\frac{\lambda}{1-\lambda} \to -\infty$, and symmetrically $(\frac{1}{n}, 1)$ with horizontal slope at $\lambda \to 0^+$.
 \end{proof}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig2_pareto_frontier.pdf}
-\caption{Exact asymmetric cloning and counterfeiting Pareto frontiers from Theorem~\ref{thm:pareto}. (a) Achievable fidelity boundary $(F,G)$ for $n=3,4,6,14$ and large-$n$ reference $n=200$, with dots marking the symmetric optima $(\frac{1}{2}+\frac{1}{n},\frac{1}{2}+\frac{1}{n})$. (b) Corresponding hidden-matching error-probability frontier $(p_{\mathrm{Ver}_1}, p_{\mathrm{Ver}_2})$ for even dimensions, showing the supporting tangent $p_{\mathrm{Ver}_1}+p_{\mathrm{Ver}_2}=\frac{6}{13}$ at $n=14$.}
+\caption{Asymmetric cloning and counterfeiting Pareto frontiers from Theorem~\ref{thm:pareto}. (a) Achievable fidelity boundary $(F,G)$ for $n=3,4,6,14$ and large-$n$ reference $n=200$, with dots marking the symmetric optima $(\frac{1}{2}+\frac{1}{n},\frac{1}{2}+\frac{1}{n})$. (b) Corresponding hidden-matching error-probability frontier $(p_{\mathrm{Ver}_1}, p_{\mathrm{Ver}_2})$ for even dimensions, showing the supporting tangent $p_{\mathrm{Ver}_1}+p_{\mathrm{Ver}_2}=\frac{6}{13}$ at $n=14$.}
 \label{fig:pareto}
 \end{figure}
 
-Figure~\ref{fig:pareto} displays the exact asymmetric fidelity frontier $(F,G)$ and corresponding hidden-matching error-probability frontier $(p_{\mathrm{Ver}_1}, p_{\mathrm{Ver}_2})$. Notably, for $n=14$ at $\lambda = 0.6$, an adversary prioritizing $\mathrm{Ver}_1$ can push $p_{\mathrm{Ver}_1}$ down to $1.195\%$ ($F = 0.97780$), but only by driving $p_{\mathrm{Ver}_2}$ up to $47.439\%$ ($G = 0.11899$), far above the symmetric tangent sum $46.154\%$.
+Figure~\ref{fig:pareto} shows the asymmetric fidelity frontier $(F,G)$ and hidden-matching error frontier $(p_{\mathrm{Ver}_1}, p_{\mathrm{Ver}_2})$. For example, at $n=14$ and $\lambda = 0.6$, prioritizing $\mathrm{Ver}_1$ reduces $p_{\mathrm{Ver}_1}$ to $1.195\%$ ($F = 0.97780$) while driving $p_{\mathrm{Ver}_2}$ up to $47.439\%$ ($G = 0.11899$); the combined error $p_{\mathrm{Ver}_1} + p_{\mathrm{Ver}_2} = 48.634\%$ exceeds the symmetric minimum $\frac{6}{13} \approx 46.154\%$ by $2.481$ percentage points.
 
-\section{Exact Isometric \texorpdfstring{$1 \to 3$}{1-to-3} Binary Cloner, Measure-and-Prepare Limit, and All-\texorpdfstring{$M$}{M} Multi-Verifier Bounds}
+\section{Isometric \texorpdfstring{$1 \to 3$}{1-to-3} Binary Cloner, \texorpdfstring{$1 \to \infty$}{1-to-infinity} Estimation Limit, and All-\texorpdfstring{$M$}{M} Bounds}
 \label{sec:multicopy}
 
 For any number of verifiers $M \ge 2$, the symmetric $1 \to M$ binary cloning SDP maximizes $\langle Q^{(1\to M)}(n), X\rangle$ over Choi operators $X \succeq 0$ with $\Tr_{\mathcal{Y}_1\cdots\mathcal{Y}_M}(X) = \Id_{\mathcal{X}}$, where
 \begin{equation}
 \label{eq:QM_def}
 Q^{(1\to M)}(n) := \frac{1}{M}\sum_{r=1}^{M} M_2^{\mathrm{Choi}}(n)_{\mathcal{X}\mathcal{Y}_r} \otimes \Id_{\mathcal{Y}_{\ne r}}
-= \frac{1}{Mn^2}\sum_{r=1}^{M} \bigl(I + F + \ketbra{\Omega}{\Omega} - 2\Delta\bigr)_{\mathcal{X}\mathcal{Y}_r} \otimes \Id_{\mathcal{Y}_{\ne r}}.
+= \frac{1}{Mn^2}\sum_{r=1}^{M} \bigl(I + \Swap + \ketbra{\Omega}{\Omega} - 2\Delta\bigr)_{\mathcal{X}\mathcal{Y}_r} \otimes \Id_{\mathcal{Y}_{\ne r}}.
 \end{equation}
-Because $X = n^{-M}\Id$ is strictly positive definite and primal feasible on $(\mathbb{C}^n)^{\otimes(M+1)}$, while $Y = (\norm{Q^{(1\to M)}(n)}_\infty + 1)\Id_{\mathcal{X}}$ is strictly dual feasible, Slater's condition holds strictly for every $M \ge 2$ and $n \ge 2$. Together with $B_n$-twirling and Schur's lemma on $\mathcal{X}$, this yields strong duality unconditionally:
+Since $X = n^{-M}\Id$ is strictly primal feasible and $Y = (\norm{Q^{(1\to M)}(n)}_\infty + 1)\Id_{\mathcal{X}}$ is strictly dual feasible, Slater's condition holds for all $M, n \ge 2$. Together with $B_n$-twirling and Schur's lemma on $\mathcal{X}$, this yields strong duality:
 \begin{equation}
 \label{eq:QM_strong_dual}
 \overline{F}_{1\to M}(n;q=2) = n\norm{Q^{(1\to M)}(n)}_\infty \qquad \text{for all } M \ge 2,\; n \ge 2.
 \end{equation}
 
-\begin{theorem}[Exact $1 \to 3$ isometric cloning, $1 \to \infty$ measure-and-prepare limit, and all-$M$ bounds]
+\begin{theorem}[Isometric $1 \to 3$ binary cloning, $1 \to \infty$ estimation limit, and all-$M$ bounds]
 \label{thm:multicopy}
 Let $n \ge 2$ be an integer.
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
@@ -450,16 +503,16 @@ Let $n \ge 2$ be an integer.
   \label{eq:F13_exact}
   \overline{F}_{1\to 3}(n;q=2) = n\norm{Q^{(1\to 3)}(n)}_\infty = \frac{n + 6 + \sqrt{n^2 + 12n - 12}}{6n}.
   \end{equation}
-  Moreover, $\overline{F}_{1\to 3}(n;q=2)$ is attained for every $n \ge 2$ by an explicit \emph{pure isometry} $V_n^{(1\to 3)} : \mathbb{C}^n \to (\mathbb{C}^n)^{\otimes 3}$ (Choi rank $1$),
+  Whereas our explicit $B_n$-covariant $1 \to 2$ cloner $\Psi_n^*$ in \eqref{eq:kraus_1to2} has Kraus rank $n$ (not necessarily minimal, since lower-rank optimal cloners exist at small $n$ such as rank $1$ at $n=2$ and rank $2$ at $n=4$), optimal $1 \to 3$ binary cloning is achieved for every $n \ge 2$ by a pure rank-1 Choi isometry $V_n^{(1\to 3)} : \mathbb{C}^n \to (\mathbb{C}^n)^{\otimes 3}$,
   \begin{equation}
   \label{eq:isometry_1to3}
   V_n^{(1\to 3)}\ket{a} = \alpha_n \ket{a,a,a} + \frac{\beta_n}{\sqrt{3(n-1)}}\sum_{b \ne a}\bigl(\ket{a,b,b} + \ket{b,a,b} + \ket{b,b,a}\bigr),
   \end{equation}
-  where $(\alpha_n, \beta_n)^T \in \mathbb{R}_{>0}^2$ ($\alpha_n^2+\beta_n^2=1$) is the unique positive unit top eigenvector of $M_{W_0}(n) = \bigl(\begin{smallmatrix} 3 & \sqrt{3(n-1)} \\ \sqrt{3(n-1)} & n+3 \end{smallmatrix}\bigr)$, giving uniform per-state fidelity $\overline{F}_{1\to 3}(n;q=2)$ for every $x \in \{0,1\}^n$ and every output copy $r \in \{1,2,3\}$. For every $n \ge 3$, the top eigenspace of $Q^{(1\to 3)}(n)$ is strictly $1$-dimensional, so $V_n^{(1\to 3)}$ is the unique optimal $1 \to 3$ binary cloner up to global phase.
-  \item \textbf{Exact $1 \to \infty$ measure-and-prepare fidelity.} Over all entanglement-breaking channels $\Psi(\rho) = \sum_\omega \Tr(E_\omega\rho)\sigma_\omega$ on $\mathbb{C}^n$, the maximum average fidelity on binary phase states is
+  where $(\alpha_n, \beta_n)^T \in \mathbb{R}_{>0}^2$ ($\alpha_n^2+\beta_n^2=1$) is the unique positive unit top eigenvector of $M_{W_0}(n) = \bigl(\begin{smallmatrix} 3 & \sqrt{3(n-1)} \\ \sqrt{3(n-1)} & n+3 \end{smallmatrix}\bigr)$, achieving uniform per-state fidelity $\overline{F}_{1\to 3}(n;q=2)$ for every $x \in \{0,1\}^n$ and every copy $r \in \{1,2,3\}$. For every $n \ge 3$, the top eigenspace of $Q^{(1\to 3)}(n)$ is $1$-dimensional, so $V_n^{(1\to 3)}$ is the unique optimal $1 \to 3$ binary cloner up to global phase.
+  \item \textbf{Exact $1 \to \infty$ cloning-estimation limit.} For every $n \ge 2$, the infinite-copy cloning limit coincides with the optimal measure-and-prepare (entanglement-breaking) fidelity and equals
   \begin{equation}
   \label{eq:F_MP_q2}
-  \overline{F}_{\mathrm{MP}}(n;q=2) = \frac{3}{n} - \frac{2}{n^2},
+  \lim_{M \to \infty} \overline{F}_{1\to M}(n;q=2) = \overline{F}_{\mathrm{MP}}(n;q=2) = \frac{3}{n} - \frac{2}{n^2},
   \end{equation}
   attained by the covariant POVM $E_y = \frac{n}{2^n}\ketbra{\phi_y}{\phi_y}$ ($y \in \{0,1\}^n$) followed by preparing $\sigma_y = \ketbra{\phi_y}{\phi_y}$.
   \item \textbf{All-$M$ multi-verifier bounds and asymptotic threshold.} For every integer $M \ge 2$ and every $n \ge 2$,
@@ -469,7 +522,7 @@ Let $n \ge 2$ be an integer.
   \le \overline{F}_{1\to M}(n;q=2)
   \le \frac{1}{M} + \frac{3M-1}{Mn}.
   \end{equation}
-  Consequently, for every fixed $M \ge 2$, $\lim_{n\to\infty}\overline{F}_{1\to M}(n;q=2) = \frac{1}{M}$. For $M$-verifier hidden-matching quantum money (even $n \ge 4$), the exact single-game threshold $e_{\mathrm{opt}}^{\mathrm{HM},(M)}(n) := \frac{n}{2(n-1)}(1-\overline{F}_{1\to M}(n;q=2))$ therefore satisfies
+  Consequently, for every fixed $M \ge 2$, $\lim_{n\to\infty}\overline{F}_{1\to M}(n;q=2) = \frac{1}{M}$. For $M$-verifier single-register hidden-matching games (even $n \ge 4$), output-register symmetrization shows that the minimax single-register error threshold equals $e_{\mathrm{opt}}^{\mathrm{HM},(M)}(n) := \frac{n}{2(n-1)}(1-\overline{F}_{1\to M}(n;q=2))$, which satisfies
   \begin{equation}
   \label{eq:M_limit}
   \lim_{n\to\infty} e_{\mathrm{opt}}^{\mathrm{HM},(M)}(n) = \frac{M-1}{2M}.
@@ -478,9 +531,9 @@ Let $n \ge 2$ be an integer.
 \end{theorem}
 
 \begin{proof}
-(a) Set $H^{(1\to 3)}(n) := 3n^2 Q^{(1\to 3)}(n) = \sum_{r=1}^3 (I+F+\ketbra{\Omega}{\Omega}-2\Delta)_{\mathcal{X}\mathcal{Y}_r}\otimes\Id_{\mathcal{Y}_{\ne r}}$. By Lemma~\ref{lem:moment}, $H^{(1\to 3)}(n)$ is real symmetric and \emph{entrywise nonnegative} in the computational basis of $(\mathbb{C}^n)^{\otimes 4}$. Under $(\mathbb{Z}_2)^n$, the parity character $\chi(x,y_1,y_2,y_3) = e_x + e_{y_1} + e_{y_2} + e_{y_3} \bmod 2$ has even Hamming weight $0$, $2$, or $4$, splitting $(\mathbb{C}^n)^{\otimes 4}$ orthogonally into:
+(a) Set $H^{(1\to 3)}(n) := 3n^2 Q^{(1\to 3)}(n) = \sum_{r=1}^3 (I+\Swap+\ketbra{\Omega}{\Omega}-2\Delta)_{\mathcal{X}\mathcal{Y}_r}\otimes\Id_{\mathcal{Y}_{\ne r}}$. By Lemma~\ref{lem:moment}, $H^{(1\to 3)}(n)$ is real symmetric and entrywise nonnegative in the computational basis of $(\mathbb{C}^n)^{\otimes 4}$. Under $(\mathbb{Z}_2)^n$, the parity character $\chi(x,y_1,y_2,y_3) = e_x + e_{y_1} + e_{y_2} + e_{y_3} \bmod 2$ has even Hamming weight $0$, $2$, or $4$, splitting $(\mathbb{C}^n)^{\otimes 4}$ orthogonally into:
 \begin{itemize}[leftmargin=1.4em]
-  \item \emph{Sector $W_0$ (parity weight $0$, single sector, $\dim = n + 3n(n-1)$).} The symmetry group $G_0 = S_n \times S_3(\mathcal{Y}_1,\mathcal{Y}_2,\mathcal{Y}_3)$ commutes with $H^{(1\to 3)}(n)|_{W_0}$ and partitions the computational basis of $W_0$ into two orbits: $\mathcal{O}_{0,1} = \{\ket{a,a,a,a}\}$ (size $n$) and $\mathcal{O}_{0,2} = \{\ket{a,a,b,b},\ket{a,b,a,b},\ket{a,b,b,a} : a \ne b\}$ (size $3n(n-1)$). Let $v \ge 0$ be a nonzero Perron-Frobenius eigenvector of the entrywise-nonnegative symmetric matrix $H^{(1\to 3)}(n)|_{W_0}$ for its largest eigenvalue $\lambda_{\max}(W_0)$. Its group average $\bar{v} = |G_0|^{-1}\sum_{g \in G_0} P_g v$ has the same strictly positive entry sum as $v$, hence $\bar{v} \ne 0$, and satisfies $H^{(1\to 3)}(n)\bar{v} = \lambda_{\max}(W_0)\bar{v}$. Thus $\lambda_{\max}(W_0)$ equals the largest eigenvalue of the $2\times 2$ symmetrized orbit quotient matrix
+  \item \emph{Sector $W_0$ (parity weight $0$, single sector, $\dim = n + 3n(n-1)$).} The symmetry group $G_0 = S_n \times S_3(\mathcal{Y}_1,\mathcal{Y}_2,\mathcal{Y}_3)$ commutes with $H^{(1\to 3)}(n)|_{W_0}$ and partitions its computational basis into two orbits: $\mathcal{O}_{0,1} = \{\ket{a,a,a,a}\}$ (size $n$) and $\mathcal{O}_{0,2} = \{\ket{a,a,b,b},\ket{a,b,a,b},\ket{a,b,b,a} : a \ne b\}$ (size $3n(n-1)$). If $v \ge 0$ is a nonzero Perron-Frobenius eigenvector of the nonnegative symmetric matrix $H^{(1\to 3)}(n)|_{W_0}$ for its largest eigenvalue $\lambda_{\max}(W_0)$, its group average $\bar{v} = |G_0|^{-1}\sum_{g \in G_0} P_g v$ has the same strictly positive entry sum, hence $\bar{v} \ne 0$ and $H^{(1\to 3)}(n)\bar{v} = \lambda_{\max}(W_0)\bar{v}$. Thus $\lambda_{\max}(W_0)$ equals the largest eigenvalue of the $2\times 2$ symmetrized orbit quotient matrix
   \begin{equation}
   M_{W_0}(n) = \begin{pmatrix} 3 & \sqrt{3(n-1)} \\ \sqrt{3(n-1)} & n+3 \end{pmatrix},
   \end{equation}
@@ -489,16 +542,13 @@ Let $n \ge 2$ be an integer.
   \label{eq:W0_max}
   W_0^{\max}(n) := \lambda_{\max}(W_0) = \frac{n + 6 + \sqrt{n^2 + 12n - 12}}{2}.
   \end{equation}
-  Notice that for every $n \ge 2$, $(n+4)^2 - (n+6)(n+4) + 12 = -2(n-2) \le 0$ (strictly $< 0$ for $n \ge 3$), so $W_0^{\max}(n) \ge n+4$ for all $n \ge 2$ and $W_0^{\max}(n) > n+4 \ge 7$ for all $n \ge 3$. Moreover, because every computational basis state in $W_0$ is connected by $H^{(1\to 3)}(n)$ (via $\ket{a,a,a,a} \leftrightarrow \ket{b,b,a,a}$ and swaps among the $\mathcal{Y}$-registers), $H^{(1\to 3)}(n)|_{W_0}$ is irreducible, so by the Perron-Frobenius theorem its largest eigenvalue $W_0^{\max}(n)$ is strictly simple on $W_0$ for all $n \ge 2$.
-  \item \emph{Sectors $W_4$ (parity weight $4$, $\binom{n}{4}$ sectors, empty for $n \le 3$).} On any fixed $4$-element subset $\{i,j,k,l\}$, all four indices are distinct, so $\ketbra{\Omega}{\Omega}$ and $\Delta$ vanish identically and $H^{(1\to 3)}(n)|_{W_4} = 3I + (12) + (13) + (14)$, whose operator norm is at most $3+1+1+1 = 6 < 8 < W_0^{\max}(n)$ for all $n \ge 4$.
-  \item \emph{Sectors $W_2$ (parity weight $2$, $\binom{n}{2}$ sectors, each $\dim = 8 + 12(n-2)$).} Fix a pair $\{a,b\}$ ($a \ne b$). The symmetry group $G_2 = S_2(\{a,b\}) \times S_{n-2} \times S_3(\mathcal{Y}_1,\mathcal{Y}_2,\mathcal{Y}_3)$ commutes with $H^{(1\to 3)}(n)|_{W_2}$ and partitions its computational basis into four orbits (for $n \ge 3$; only the first two exist at $n=2$):
-  \begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
-    \item $\mathcal{O}_2$ (size $2$): $\ket{b,a,a,a}$ and $\ket{a,b,b,b}$;
-    \item $\mathcal{O}_1$ (size $6$): $\mathcal{X} \in \{a,b\}$ matches two $\mathcal{Y}$-slots and differs from one;
-    \item $\mathcal{O}_3$ (size $6(n-2)$): $\mathcal{X} \in \{a,b\}$, one $\mathcal{Y}$-slot is the other of $\{a,b\}$, and two $\mathcal{Y}$-slots equal $c \notin \{a,b\}$;
-    \item $\mathcal{O}_4$ (size $6(n-2)$): $\mathcal{X} = c \notin \{a,b\}$, one $\mathcal{Y}$-slot equals $c$, and the remaining two $\mathcal{Y}$-slots are $\{a,b\}$.
-  \end{enumerate}
-  By the same Perron-Frobenius group-averaging argument as on $W_0$, $\lambda_{\max}(W_2)$ equals the largest eigenvalue of the $4\times 4$ orbit row-quotient matrix $M_{W_2}(n)$ (equivalently its positive-diagonally similar real symmetric matrix $S_{W_2}(n) = D^{1/2} M_{W_2}(n) D^{-1/2}$ with $D = \operatorname{diag}(2, 6, 6(n-2), 6(n-2))$):
+  For every $n \ge 2$, $(n+4)^2 - (n+6)(n+4) + 12 = -2(n-2) \le 0$ (strictly $< 0$ for $n \ge 3$), so $W_0^{\max}(n) \ge n+4$ for all $n \ge 2$ and $W_0^{\max}(n) > n+4 \ge 7$ for all $n \ge 3$. Moreover, $H^{(1\to 3)}(n)|_{W_0}$ is irreducible: for any $a \ne b$, the valid three-edge path
+  \begin{equation}
+  \ket{a,a,a,a} \longleftrightarrow \ket{b,b,a,a} \longleftrightarrow \ket{a,b,b,a} \longleftrightarrow \ket{b,b,b,b}
+  \end{equation}
+  uses equal-index replacement ($\ketbra{\Omega}{\Omega}_{\mathcal{X}\mathcal{Y}_1}$ and $\ketbra{\Omega}{\Omega}_{\mathcal{X}\mathcal{Y}_3}$) on the first and third steps and input-output swap ($\Swap$ on $(\mathcal{X},\mathcal{Y}_2)$) on the middle step; every remaining basis state in $\mathcal{O}_{0,2}$ has an equal $(\mathcal{X},\mathcal{Y}_r)$ pair $(a,a)$ and connects in one edge via $\ketbra{\Omega}{\Omega}_{\mathcal{X}\mathcal{Y}_r}$ to $\ket{b,b,b,b}$. By the Perron-Frobenius theorem, $W_0^{\max}(n)$ is strictly simple on $W_0$ for every $n \ge 2$.
+  \item \emph{Sectors $W_4$ (parity weight $4$, $\binom{n}{4}$ sectors, empty for $n \le 3$).} On any fixed $4$-element subset $\{i,j,k,l\}$, all four indices are distinct, so $\ketbra{\Omega}{\Omega}$ and $\Delta$ vanish and $H^{(1\to 3)}(n)|_{W_4} = 3I + (12) + (13) + (14)$, whose operator norm is at most $6 < 8 < W_0^{\max}(n)$ for all $n \ge 4$.
+  \item \emph{Sectors $W_2$ (parity weight $2$, $\binom{n}{2}$ sectors, each $\dim = 8 + 12(n-2)$).} Fix $\{a,b\}$ ($a \ne b$). The symmetry group $G_2 = S_2(\{a,b\}) \times S_{n-2} \times S_3(\mathcal{Y}_1,\mathcal{Y}_2,\mathcal{Y}_3)$ partitions the computational basis of $W_2$ into four orbits (only the first two exist at $n=2$): $\mathcal{O}_2$ (size $2$: $\ket{b,a,a,a}, \ket{a,b,b,b}$), $\mathcal{O}_1$ (size $6$: $\mathcal{X} \in \{a,b\}$ matches two $\mathcal{Y}$-slots and differs from one), $\mathcal{O}_3$ (size $6(n-2)$: $\mathcal{X} \in \{a,b\}$, one $\mathcal{Y}$-slot is the other of $\{a,b\}$, two equal $c \notin \{a,b\}$), and $\mathcal{O}_4$ (size $6(n-2)$: $\mathcal{X} = c \notin \{a,b\}$, one $\mathcal{Y}$-slot equals $c$, the other two are $\{a,b\}$). By Perron-Frobenius group averaging over $G_2$, $\lambda_{\max}(W_2)$ equals the largest eigenvalue of the orbit row-quotient matrix $M_{W_2}(n)$ and its positive-diagonally similar real symmetric matrix $S_{W_2}(n) = D^{1/2} M_{W_2}(n) D^{-1/2}$ ($D = \operatorname{diag}(2, 6, 6(n-2), 6(n-2))$):
   \begin{equation}
   \label{eq:MW2}
   M_{W_2}(n) = \begin{pmatrix}
@@ -514,63 +564,61 @@ Let $n \ge 2$ be an integer.
   0 & 2\sqrt{n-2} & 2 & n
   \end{pmatrix}.
   \end{equation}
-  At $n=2$, orbits $\mathcal{O}_3, \mathcal{O}_4$ are empty and the remaining $2\times 2$ block has eigenvalues $\{2,6\}$, matching $W_0^{\max}(2) = 6$. For every $n \ge 3$, we apply Sylvester's criterion to the real symmetric matrix $tI_4 - S_{W_2}(n)$ evaluated at $t = W_0^{\max}(n) > n+4 \ge 7$. Because $D$ is positive diagonal, the four leading principal minors of $tI_4 - S_{W_2}(n)$ coincide with those of $tI_4 - M_{W_2}(n)$:
+  At $n=2$, $\mathcal{O}_3, \mathcal{O}_4$ are empty and the $2\times 2$ block has eigenvalues $\{2,6\}$, matching $W_0^{\max}(2) = 6$. For $n \ge 3$, the four leading principal minors of $tI_4 - S_{W_2}(n)$ coincide with those of $tI_4 - M_{W_2}(n)$:
   \begin{align}
   D_1(t) &= t - 3, \qquad
   D_2(t) = (t-2)(t-6), \qquad
   D_3(t) = (t-2)(t-4)(t-6), \label{eq:sylv_123} \\
   D_4(t) &= (t^2 - 6t + 2n)\bigl(t^2 - (n+6)t + 12\bigr) + 2(n-2)(nt - 12). \label{eq:sylv_4}
   \end{align}
-  At $t = W_0^{\max}(n) > 7$, clearly $D_1(t), D_2(t), D_3(t) > 0$. Furthermore, $t^2 - (n+6)t + 12 = 0$ identically at $t = W_0^{\max}(n)$, so $D_4(W_0^{\max}(n)) = 2(n-2)(n W_0^{\max}(n) - 12) > 2(n-2)(7n-12) > 0$ for all $n \ge 3$. By Sylvester's criterion, $W_0^{\max}(n) I_4 - S_{W_2}(n) \succ 0$, proving $\lambda_{\max}(W_2) < W_0^{\max}(n)$ strictly for all $n \ge 3$.
+  At the real root $t = W_0^{\max}(n) > n+4 \ge 7$, clearly $D_1(t), D_2(t), D_3(t) > 0$, and $t^2 - (n+6)t + 12 = 0$ identically, so $D_4(W_0^{\max}(n)) = 2(n-2)(n W_0^{\max}(n) - 12) > 2(n-2)(7n-12) > 0$. By Sylvester's criterion, $W_0^{\max}(n) I_4 - S_{W_2}(n) \succ 0$, proving $\lambda_{\max}(W_2) < W_0^{\max}(n)$ strictly for all $n \ge 3$.
 \end{itemize}
-Therefore $\norm{H^{(1\to 3)}(n)}_\infty = W_0^{\max}(n)$ for every $n \ge 2$, proving \eqref{eq:F13_exact} via $n\norm{Q^{(1\to 3)}(n)}_\infty = W_0^{\max}(n)/(3n)$. For primal attainment, let
+Therefore $\norm{H^{(1\to 3)}(n)}_\infty = W_0^{\max}(n)$ for all $n \ge 2$, proving \eqref{eq:F13_exact}. For primal attainment, let
 \begin{equation*}
 \ket{u^*} = \frac{\alpha_n}{\sqrt{n}}\sum_{a=1}^n \ket{a,a,a,a} + \frac{\beta_n}{\sqrt{3n(n-1)}}\sum_{a\ne b}\bigl(\ket{a,a,b,b}+\ket{a,b,a,b}+\ket{a,b,b,a}\bigr) \in W_0
 \end{equation*}
-be the unique normalized positive top eigenvector of $H^{(1\to 3)}(n)|_{W_0}$, and set $J^* := n\ketbra{u^*}{u^*}$. Because $\ket{u^*}$ is $B_n$-invariant (under $U^{\otimes 4}$ for all $U \in B_n$), $\Tr_{\mathcal{Y}_1\mathcal{Y}_2\mathcal{Y}_3}(\ketbra{u^*}{u^*})$ commutes with $B_n$ on $\mathcal{X} = \mathbb{C}^n$, so Schur's lemma gives $\Tr_{\mathcal{Y}_1\mathcal{Y}_2\mathcal{Y}_3}(\ketbra{u^*}{u^*}) = \frac{1}{n}\Id_{\mathcal{X}}$, whence $\Tr_{\mathcal{Y}_1\mathcal{Y}_2\mathcal{Y}_3}(J^*) = \Id_{\mathcal{X}}$. Thus $J^*$ is the rank-1 Choi operator of the pure isometry $V_n^{(1\to 3)}$ in \eqref{eq:isometry_1to3}, attaining $\langle Q^{(1\to 3)}(n), J^*\rangle = n \cdot \frac{W_0^{\max}(n)}{3n^2} = \overline{F}_{1\to 3}(n;q=2)$ uniformly for all $x \in \{0,1\}^n$. For $n \ge 3$, since $W_0^{\max}(n)$ is simple on $W_0$ and strictly dominates $W_2$ and $W_4$, the top eigenspace of $Q^{(1\to 3)}(n)$ is $1$-dimensional, so any optimal Choi operator $X \succeq 0$ with $\Tr_{\mathcal{Y}_1\mathcal{Y}_2\mathcal{Y}_3}(X) = \Id_{\mathcal{X}}$ satisfies $\langle \norm{Q^{(1\to 3)}(n)}_\infty \Id - Q^{(1\to 3)}(n), X\rangle = 0$ and hence $X = c\ketbra{u^*}{u^*}$ with $c = \Tr(X) = n$, proving uniqueness of $V_n^{(1\to 3)}$ up to global phase.
+be the unique positive unit top eigenvector of $H^{(1\to 3)}(n)|_{W_0}$, and set $J^* := n\ketbra{u^*}{u^*}$. Because $\ket{u^*}$ is $B_n$-invariant, Schur's lemma gives $\Tr_{\mathcal{Y}_1\mathcal{Y}_2\mathcal{Y}_3}(\ketbra{u^*}{u^*}) = \frac{1}{n}\Id_{\mathcal{X}}$, so $\Tr_{\mathcal{Y}_1\mathcal{Y}_2\mathcal{Y}_3}(J^*) = \Id_{\mathcal{X}}$. Thus $J^*$ is the rank-1 Choi operator of the pure isometry $V_n^{(1\to 3)}$ in \eqref{eq:isometry_1to3}, attaining $\overline{F}_{1\to 3}(n;q=2)$ uniformly for all $x \in \{0,1\}^n$. For $n \ge 3$, simplicity of $W_0^{\max}(n)$ and strict dominance over $W_2$ and $W_4$ imply that the top eigenspace of $Q^{(1\to 3)}(n)$ is $1$-dimensional, so any optimal Choi operator $X$ satisfies $X = n\ketbra{u^*}{u^*}$, proving uniqueness of $V_n^{(1\to 3)}$ up to global phase.
 
-(b) Any measure-and-prepare channel $\Psi(\rho) = \sum_\omega \Tr(E_\omega\rho)\sigma_\omega$ (POVM $E_\omega \succeq 0$, $\sum_\omega E_\omega = \Id_n$, states $\sigma_\omega \succeq 0$, $\Tr(\sigma_\omega)=1$) has average fidelity
+(b) We first show the asymptotic cloning-estimation equivalence $\lim_{M\to\infty}\overline{F}_{1\to M}(n;q) = \overline{F}_{\mathrm{MP}}(n;q)$ for every $n \ge 2$ and every $q \ge 2$ (cf.\ \cite{BaeAcin2006}). Discarding one output gives $\overline{F}_{1\to M+1}(n;q) \le \overline{F}_{1\to M}(n;q)$, while preparing $M$ identical copies from a measure-and-prepare channel gives $\overline{F}_{1\to M}(n;q) \ge \overline{F}_{\mathrm{MP}}(n;q)$, so the limit $L := \lim_{M\to\infty} \overline{F}_{1\to M}(n;q) \ge \overline{F}_{\mathrm{MP}}(n;q)$ exists. For each $M \ge 2$, average an optimal $1 \to M$ cloner over all $S_M$ permutations of its outputs to obtain an output-symmetric optimal cloner $\Psi_M$, and let $\Phi_M(\rho) := \Tr_{\mathcal{Y}_2\cdots\mathcal{Y}_M}[\Psi_M(\rho)]$ be its $1 \to 1$ reduced channel with normalized Choi state $\tau_M := \frac{1}{n}J(\Phi_M)$ on $\mathcal{X}\otimes\mathcal{Y}_1$. Because $\frac{1}{n}J(\Psi_M)$ is an $M$-symmetric extension of $\tau_M$ on $\mathcal{Y}_1$, $\tau_M$ is $M$-extendible. By compactness of the finite-dimensional state space, a subsequence $\tau_{M_k}$ converges to a Choi state $\tau_\infty = \frac{1}{n}J(\Phi_\infty)$ that is $m$-extendible for every $m \ge 1$. By the quantum de Finetti theorem (infinite symmetric extendibility implies separability), $\tau_\infty$ is separable, so $\Phi_\infty$ is entanglement-breaking (measure-and-prepare) \cite{HorodeckiShorRuskai2003}. Therefore $L = \lim_{k\to\infty} n\Tr[M_q^{\mathrm{Choi}}(n)\tau_{M_k}] = n\Tr[M_q^{\mathrm{Choi}}(n)\tau_\infty] = \overline{F}(\Phi_\infty) \le \overline{F}_{\mathrm{MP}}(n;q)$, proving $L = \overline{F}_{\mathrm{MP}}(n;q)$.
+
+Now specialize to $q=2$. Any measure-and-prepare channel $\Psi(\rho) = \sum_\omega \Tr(E_\omega\rho)\sigma_\omega$ (POVM $E_\omega \succeq 0$, $\sum_\omega E_\omega = \Id_n$, states $\sigma_\omega \succeq 0$, $\Tr(\sigma_\omega)=1$) has Choi operator $J(\Psi) = \sum_\omega E_\omega^T \otimes \sigma_\omega$. Using $\Tr[(E_\omega^T\otimes\sigma_\omega)\Swap] = \Tr(E_\omega^T\sigma_\omega)$ and $\Tr[(E_\omega^T\otimes\sigma_\omega)\ketbra{\Omega}{\Omega}] = \Tr(E_\omega\sigma_\omega)$, Lemma~\ref{lem:moment} gives
 \begin{align}
-\overline{F}(\Psi) &= \sum_\omega \Tr\bigl[(E_\omega \otimes \sigma_\omega)\, M_2^{\mathrm{Choi}}(n)\bigr] \nonumber \\
+\overline{F}(\Psi) &= \sum_\omega \Tr\bigl[(E_\omega^T \otimes \sigma_\omega)\, M_2^{\mathrm{Choi}}(n)\bigr] \nonumber \\
 &= \frac{1}{n^2}\sum_\omega \Bigl[\Tr(E_\omega) + \Tr(E_\omega\sigma_\omega) + \Tr(E_\omega^T\sigma_\omega) - 2\sum_{i=1}^n (E_\omega)_{ii}(\sigma_\omega)_{ii}\Bigr].
 \end{align}
-Fix $\omega$ and let $A := \frac{1}{2}(E_\omega + E_\omega^T) \succeq 0$ (real symmetric, $\Tr(A) = \Tr(E_\omega)$). Then $\Tr(E_\omega\sigma_\omega) + \Tr(E_\omega^T\sigma_\omega) - 2\sum_i (E_\omega)_{ii}(\sigma_\omega)_{ii} = 2\Tr(A\sigma_\omega) - 2\sum_i A_{ii}(\sigma_\omega)_{ii}$. Since this is linear in $\sigma_\omega$ and $A$ is real symmetric, its maximum over density matrices $\sigma_\omega$ is attained at a real pure state $\sigma_\omega = \ketbra{v}{v}$ ($v \in \mathbb{R}^n$, $\norm{v}_2 = 1$). Writing $A = \sum_k \ketbra{u_k}{u_k}$ ($u_k \in \mathbb{R}^n$, $\sum_k \norm{u_k}_2^2 = \Tr(A)$) and setting $z_{k,i} := u_{k,i} v_i$, Cauchy-Schwarz yields
+Let $A := \frac{1}{2}(E_\omega + E_\omega^T) \succeq 0$ (real symmetric, $\Tr(A) = \Tr(E_\omega)$). Maximizing the linear functional $2\Tr(A\sigma_\omega) - 2\sum_i A_{ii}(\sigma_\omega)_{ii}$ over $\sigma_\omega$ attains its optimum at a real pure state $\sigma_\omega = \ketbra{v}{v}$ ($v \in \mathbb{R}^n$, $\norm{v}_2 = 1$). Writing $A = \sum_k \ketbra{u_k}{u_k}$ ($u_k \in \mathbb{R}^n$) and $z_{k,i} := u_{k,i} v_i$, Cauchy-Schwarz yields
 \begin{equation}
 \label{eq:mp_cs}
 \bra{v}A\ket{v} - \sum_{i=1}^n A_{ii}v_i^2
 = \sum_k \Biggl[\biggl(\sum_{i=1}^n z_{k,i}\biggr)^2 - \sum_{i=1}^n z_{k,i}^2\Biggr]
 \le \sum_k \Bigl(1 - \frac{1}{n}\Bigr)\biggl(\sum_{i=1}^n z_{k,i}\biggr)^2
-\le \Bigl(1 - \frac{1}{n}\Bigr)\Tr(E_\omega),
+\le \Bigl(1 - \frac{1}{n}\Bigr)\Tr(E_\omega).
 \end{equation}
-using $\sum_{i=1}^n z_{k,i}^2 \ge \frac{1}{n}(\sum_{i=1}^n z_{k,i})^2$ and $(\sum_i u_{k,i}v_i)^2 \le \norm{u_k}_2^2 \norm{v}_2^2 = \norm{u_k}_2^2$. Substituting \eqref{eq:mp_cs} and summing $\sum_\omega \Tr(E_\omega) = n$ gives $\overline{F}(\Psi) \le \frac{1}{n^2}(1 + 2(1-\frac{1}{n}))n = \frac{3}{n}-\frac{2}{n^2}$. For attainment, $E_y = \frac{n}{2^n}\phi_y$ satisfies $\sum_y E_y = \Id_n$ and has $(E_y)_{ii} = \frac{1}{2^n}$, while $\sigma_y = \phi_y$ achieves equality in every step of \eqref{eq:mp_cs}, attaining $\frac{3}{n}-\frac{2}{n^2}$.
+Summing over $\omega$ with $\sum_\omega \Tr(E_\omega) = n$ gives $\overline{F}(\Psi) \le \frac{1}{n^2}(1 + 2(1-\frac{1}{n}))n = \frac{3}{n}-\frac{2}{n^2}$, attained by $E_y = \frac{n}{2^n}\phi_y$ and $\sigma_y = \phi_y$.
 
-(c) For the upper bound, split $nQ^{(1\to M)}(n) = P_M(n) + \frac{1}{Mn}\sum_{r=1}^M (I + F - 2\Delta)_{\mathcal{X}\mathcal{Y}_r}\otimes\Id_{\mathcal{Y}_{\ne r}}$, where $P_M(n) := \frac{1}{Mn}\sum_{r=1}^M \ketbra{\Omega}{\Omega}_{\mathcal{X}\mathcal{Y}_r}\otimes\Id_{\mathcal{Y}_{\ne r}}$. On $\mathbb{C}^n \otimes \mathbb{C}^n$, $I+F-2\Delta$ annihilates $\ket{i,i}$ and antisymmetric states $\ket{i,j}-\ket{j,i}$ while acting as $2$ on symmetric off-diagonal states $\ket{i,j}+\ket{j,i}$ ($i \ne j$), so $0 \preceq I+F-2\Delta \preceq 2I$. To bound $P_M(n)$, write $\ketbra{\Omega}{\Omega}_{\mathcal{X}\mathcal{Y}_r}\otimes\Id_{\mathcal{Y}_{\ne r}} = n A_r A_r^\dagger$, where $A_r : (\mathbb{C}^n)^{\otimes(M-1)} \to (\mathbb{C}^n)^{\otimes(M+1)}$ inserts $n^{-1/2}\ket{\Omega}$ into slots $(\mathcal{X},\mathcal{Y}_r)$. Then $P_M(n) = \frac{1}{M}\sum_{r=1}^M A_r A_r^\dagger$ shares its nonzero spectrum with the $M\times M$ block Gram matrix $G = [G_{r,s}]_{r,s=1}^M$, where $G_{r,s} = \frac{1}{M} A_r^\dagger A_s$ equals $\frac{1}{M}\Id$ for $r=s$ and $\frac{1}{Mn}\pi_{r,s}$ (with $\pi_{r,s}$ a unitary wire permutation) for $r \ne s$. For any block unit vector $x = (x_1,\dots,x_M)$,
+(c) Split $nQ^{(1\to M)}(n) = P_M(n) + \frac{1}{Mn}\sum_{r=1}^M (I + \Swap - 2\Delta)_{\mathcal{X}\mathcal{Y}_r}\otimes\Id_{\mathcal{Y}_{\ne r}}$, where $P_M(n) := \frac{1}{Mn}\sum_{r=1}^M \ketbra{\Omega}{\Omega}_{\mathcal{X}\mathcal{Y}_r}\otimes\Id_{\mathcal{Y}_{\ne r}}$. On $\mathbb{C}^n \otimes \mathbb{C}^n$, $0 \preceq I+\Swap-2\Delta \preceq 2I$. Writing $\ketbra{\Omega}{\Omega}_{\mathcal{X}\mathcal{Y}_r}\otimes\Id_{\mathcal{Y}_{\ne r}} = n A_r A_r^\dagger$, where $A_r : (\mathbb{C}^n)^{\otimes(M-1)} \to (\mathbb{C}^n)^{\otimes(M+1)}$ inserts $n^{-1/2}\ket{\Omega}$ into $(\mathcal{X},\mathcal{Y}_r)$, $P_M(n) = \frac{1}{M}\sum_{r=1}^M A_r A_r^\dagger$ has the same nonzero spectrum as the $M\times M$ block Gram matrix $G = [G_{r,s}]$ with $G_{r,r} = \frac{1}{M}\Id$ and $G_{r,s} = \frac{1}{Mn}\pi_{r,s}$ ($r \ne s$, unitary wire permutation $\pi_{r,s}$). For any block unit vector $x = (x_1,\dots,x_M)$,
 \begin{equation}
 \bra{x}G\ket{x} \le \sum_{r,s=1}^M \norm{G_{r,s}}_\infty \norm{x_r}\norm{x_s}
-\le \frac{1}{M}\Bigl(1 + \frac{M-1}{n}\Bigr)\sum_{r=1}^M \norm{x_r}^2 = \frac{n+M-1}{Mn},
+\le \frac{1}{M}\Bigl(1 + \frac{M-1}{n}\Bigr)\sum_{r=1}^M \norm{x_r}^2 = \frac{n+M-1}{Mn}.
 \end{equation}
-so $\norm{P_M(n)}_\infty \le \frac{n+M-1}{Mn}$ (in fact, equality holds on the uniform block vector with $\ket{1}^{\otimes(M-1)}$ in each block). Hence by \eqref{eq:QM_strong_dual},
-\begin{equation}
-\overline{F}_{1\to M}(n;q=2) = n\norm{Q^{(1\to M)}(n)}_\infty \le \frac{n+M-1}{Mn} + \frac{2}{n} = \frac{1}{M} + \frac{3M-1}{Mn}.
-\end{equation}
-For the lower bound, forwarding the input to a uniformly random output register and preparing $\frac{1}{n}\Id$ on the remaining $M-1$ registers achieves $\frac{1}{M} + \frac{M-1}{Mn}$, while applying the measure-and-prepare strategy of part (b) to prepare $M$ identical copies of $\ket{\phi_y}$ achieves $\frac{3}{n}-\frac{2}{n^2}$. Passing to $n \to \infty$ gives \eqref{eq:M_limit}.
+Hence \eqref{eq:QM_strong_dual} gives $\overline{F}_{1\to M}(n;q=2) \le \frac{n+M-1}{Mn} + \frac{2}{n} = \frac{1}{M} + \frac{3M-1}{Mn}$. Lower bounds follow from forwarding the input to a uniformly random verifier (preparing $\frac{1}{n}\Id$ on the rest), achieving $\frac{1}{M} + \frac{M-1}{Mn}$, and from the measure-and-prepare strategy of part (b), achieving $\frac{3}{n}-\frac{2}{n^2}$. For $M$-verifier single-register hidden-matching games (even $n \ge 4$), $\max_r p_{\mathrm{Ver}_r} \ge \frac{1}{M}\sum_{r=1}^M p_{\mathrm{Ver}_r} = \frac{n}{2(n-1)}(1 - \overline{F})$, and randomly permuting the $M$ outputs of an optimal cloner equalizes all marginal fidelities to $\overline{F}_{1\to M}(n;q=2)$, yielding the minimax threshold $e_{\mathrm{opt}}^{\mathrm{HM},(M)}(n)$ and its limit \eqref{eq:M_limit}.
 \end{proof}
 
-\section{Exact \texorpdfstring{$q=2$}{q=2} versus \texorpdfstring{$q \ge 3$}{q>=3} Phase-Alphabet Dichotomy}
+\section{\texorpdfstring{$q=2$}{q=2} versus \texorpdfstring{$q \ge 3$}{q>=3} Two-Copy Moment Dichotomy}
 \label{sec:qary}
 
-We now show that the binary alphabet $q=2$ used by Amiri and Arrazola is algebraically distinguished from every higher phase alphabet $q \ge 3$. By Lemma~\ref{lem:moment}, for every $q \ge 3$, the $1 \to 2$ Choi objective operator is independent of $q$ and equals
+By Lemma~\ref{lem:moment}, for every $q \ge 3$ the $1 \to 2$ Choi objective is independent of $q$ and equals
 \begin{equation}
 \label{eq:Q3_def}
 2n^2 Q_{\ge 3}(n) = (I + \ketbra{\Omega}{\Omega} - \Delta)_{\mathcal{X}\mathcal{Y}} \otimes \Id_{\mathcal{Z}}
                   + (I + \ketbra{\Omega}{\Omega} - \Delta)_{\mathcal{X}\mathcal{Z}} \otimes \Id_{\mathcal{Y}}.
 \end{equation}
 
-\begin{theorem}[Exact $q=2$ versus $q \ge 3$ phase-alphabet dichotomy]
+\begin{theorem}[$q=2$ versus $q \ge 3$ cloning and estimation dichotomy]
 \label{thm:qary}
 Let $n \ge 2$ and $q \ge 3$ be integers.
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
-  \item \textbf{Complete $U(1)^n$-spectrum of $nQ_{\ge 3}(n)$.} The operator $nQ_{\ge 3}(n)$ is invariant under $\overline{D_\theta} \otimes D_\theta \otimes D_\theta$ for all diagonal unitaries $D_\theta \in U(1)^n$ and under $S_n$. Its complete spectrum consists of five branches whose multiplicities sum identically to $n^3$:
+  \item \textbf{Full $U(1)^n$-spectrum of $nQ_{\ge 3}(n)$.} The operator $nQ_{\ge 3}(n)$ is invariant under $\overline{D_\theta} \otimes D_\theta \otimes D_\theta$ ($D_\theta \in U(1)^n$) and under $S_n$. Its complete spectrum consists of five eigenvalue branches whose multiplicities sum identically to $n^3$:
   \begin{equation}
   \label{eq:spec_q3}
   \begin{aligned}
@@ -583,70 +631,73 @@ Let $n \ge 2$ and $q \ge 3$ be integers.
   \biggr\}.
   \end{aligned}
   \end{equation}
-  \item \textbf{Exact $1 \to 2$ cloning fidelity and strict binary advantage.} For every $q \ge 3$ and every $n \ge 2$, the optimal $1 \to 2$ cloning fidelity of the $\mathbb{Z}_q^n$ phase ensemble coincides identically with the continuous $U(1)^n$ phase-covariant cloning fidelity \cite{Bruss2000,Fan2003}:
+  All five branches are pairwise distinct for $n \ge 3$; at $n=2$, the $\frac{1}{2n}$ branch has zero multiplicity and $\frac{1}{n} = \frac{1}{2}$, yielding three distinct eigenvalues $\{(\frac{2+\sqrt{2}}{4})^{(2)}, (\frac{1}{2})^{(4)}, (\frac{2-\sqrt{2}}{4})^{(2)}\}$.
+  \item \textbf{Exact $1 \to 2$ cloning fidelity and binary advantage.} For every $q \ge 3$ and $n \ge 2$, the optimal $1 \to 2$ cloning fidelity coincides with the continuous $U(1)^n$ phase-covariant cloning fidelity \cite{Bruss2000,Fan2003,Durt2005}:
   \begin{equation}
   \label{eq:F12_q3}
   \overline{F}_{1\to 2}(n;q \ge 3) = n\norm{Q_{\ge 3}(n)}_\infty = \frac{n+2+\sqrt{n^2+4n-4}}{4n},
   \end{equation}
-  attained uniformly for all $x \in \mathbb{Z}_q^n$ by an explicit $n$-Kraus $U(1)^n \rtimes S_n$-covariant cloner. For every $n \ge 2$, the binary ensemble ($q=2$) strictly exceeds every $q \ge 3$ ensemble by the exact rationalized gap
+  attained uniformly for all $x \in \mathbb{Z}_q^n$ by an explicit $n$-Kraus $U(1)^n \rtimes S_n$-covariant cloner. For every $n \ge 2$, the binary ensemble ($q=2$) strictly exceeds every $q \ge 3$ ensemble by
   \begin{equation}
   \label{eq:delta_F}
   \Delta F(n) := \overline{F}_{1\to 2}(n;q=2) - \overline{F}_{1\to 2}(n;q \ge 3) = \frac{2}{n\bigl(n+2+\sqrt{n^2+4n-4}\bigr)} > 0.
   \end{equation}
-  \item \textbf{Exact $1 \to \infty$ measure-and-prepare fidelity.} For every $q \ge 3$ and every $n \ge 2$,
+  \item \textbf{Exact $1 \to \infty$ cloning-estimation limit.} For every $q \ge 3$ and $n \ge 2$,
   \begin{equation}
   \label{eq:F_MP_q3}
-  \overline{F}_{\mathrm{MP}}(n;q \ge 3) = \frac{2}{n} - \frac{1}{n^2},
+  \lim_{M \to \infty}\overline{F}_{1\to M}(n;q) = \overline{F}_{\mathrm{MP}}(n;q \ge 3) = \frac{2}{n} - \frac{1}{n^2},
   \end{equation}
-  attained by the covariant POVM $E_y = \frac{n}{q^n}\phi_y^{(q)}$ followed by preparing $\sigma_y = \phi_y^{(q)}$, strictly below $\overline{F}_{\mathrm{MP}}(n;q=2)$ by $\frac{n-1}{n^2} > 0$.
+  matching the continuous multi-phase estimation bound \cite{Macchiavello2003}, attained by $E_y = \frac{n}{q^n}\phi_y^{(q)}$ and $\sigma_y = \phi_y^{(q)}$, and lying strictly below $\overline{F}_{\mathrm{MP}}(n;q=2)$ by $\frac{n-1}{n^2} > 0$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(a) Under $\overline{D_\theta} \otimes D_\theta \otimes D_\theta$, each basis vector $\ket{x,y,z}$ has conserved $U(1)^n$ charge vector $c(x,y,z) := e_y + e_z - e_x \in \mathbb{Z}^n$. The Hilbert space $(\mathbb{C}^n)^{\otimes 3}$ splits orthogonally into charge sectors:
+(a) Under $\overline{D_\theta} \otimes D_\theta \otimes D_\theta$, each basis vector $\ket{x,y,z}$ has conserved $U(1)^n$ charge vector $c(x,y,z) := e_y + e_z - e_x \in \mathbb{Z}^n$, splitting $(\mathbb{C}^n)^{\otimes 3}$ orthogonally into:
 \begin{itemize}[leftmargin=1.4em]
-  \item \emph{Charge $c = e_a$ ($n$ sectors $U_a$, each $\dim = 2n-1$):} spanned by $\ket{a,a,a}$, $\{\ket{j,a,j}\}_{j\ne a}$, and $\{\ket{j,j,a}\}_{j\ne a}$. Under $S_{n-1}$, $U_a$ decomposes into one $3$-dimensional $S_{n-1}$-trivial subspace (basis $\ket{a,a,a}$, $(n-1)^{-1/2}\sum_{j\ne a}\ket{j,a,j}$, $(n-1)^{-1/2}\sum_{j\ne a}\ket{j,j,a}$) where $2n^2 Q_{\ge 3}(n)$ acts as
+  \item \emph{Charge $c = e_a$ ($n$ sectors $U_a$, each $\dim = 2n-1$, permuted transitively by $S_n$):} spanned by $\ket{a,a,a}$, $\{\ket{j,a,j}\}_{j\ne a}$, and $\{\ket{j,j,a}\}_{j\ne a}$. Under the stabilizer $S_{n-1}$, $U_a \cong \mathbf{1}^{\oplus 3} \oplus (\mathrm{Std}_{n-1} \otimes \mathbb{C}^2)$. On $\mathbf{1}^{\oplus 3}$ (basis $\ket{a,a,a}$, $(n-1)^{-1/2}\sum_{j\ne a}\ket{j,a,j}$, $(n-1)^{-1/2}\sum_{j\ne a}\ket{j,j,a}$), $2n^2 Q_{\ge 3}(n)$ acts as
   \begin{equation}
   M_3^{(q\ge 3)}(n) = \begin{pmatrix} 2 & \sqrt{n-1} & \sqrt{n-1} \\ \sqrt{n-1} & n & 0 \\ \sqrt{n-1} & 0 & n \end{pmatrix},
   \end{equation}
-  with characteristic polynomial $(t-n)(t^2-(n+2)t+2)$ (eigenvalues $\frac{n+2\pm\sqrt{n^2+4n-4}}{2}$ and $n$, each with multiplicity $n$ across all $U_a$), and $n-2$ copies of a $2$-dimensional $S_{n-1}$-standard subspace on which $\ketbra{\Omega}{\Omega}$ vanishes and $2n^2 Q_{\ge 3}(n)$ acts as $I_2$ (eigenvalue $1$, total multiplicity $2n(n-2)$).
-  \item \emph{All other charges ($c = 2e_b - e_a$ with $a\ne b$, $n(n-1)$ 1D sectors; and $c = e_b + e_c - e_a$ with distinct $a,b,c$, $n\binom{n-1}{2}$ 2D sectors; total dimension $n(n-1)^2$):} on every basis state $\ket{x,y,z}$ in these sectors, $x \ne y$ and $x \ne z$, so $\ketbra{\Omega}{\Omega}$ and $\Delta$ vanish identically and $2n^2 Q_{\ge 3}(n) = 2I$ (eigenvalue $2$, multiplicity $n(n-1)^2$).
+  with characteristic polynomial $(t-n)(t^2-(n+2)t+2)$ (eigenvalues $\frac{n+2\pm\sqrt{n^2+4n-4}}{2}$ and $n$, each with multiplicity $n$). On $\mathrm{Std}_{n-1} \otimes \mathbb{C}^2$ (dim $2(n-2)$), $\ketbra{\Omega}{\Omega}$ vanishes and $2n^2 Q_{\ge 3}(n)$ acts as $I_{n-2}\otimes I_2$ (eigenvalue $1$, total multiplicity $2n(n-2)$).
+  \item \emph{All other charges ($c = 2e_b - e_a$ with $a\ne b$, $n(n-1)$ 1D sectors; $c = e_b + e_c - e_a$ with distinct $a,b,c$, $n\binom{n-1}{2}$ 2D sectors; total dimension $n(n-1)^2$):} on every basis state $\ket{x,y,z}$ here, $x \ne y$ and $x \ne z$, so $\ketbra{\Omega}{\Omega}$ and $\Delta$ vanish and $2n^2 Q_{\ge 3}(n) = 2I$ (eigenvalue $2$, multiplicity $n(n-1)^2$).
 \end{itemize}
-Dividing by $2n$ gives \eqref{eq:spec_q3}, and $3n + 2n(n-2) + n(n-1)^2 = n^3$.
+Dividing by $2n$ gives \eqref{eq:spec_q3}, with $3n + 2n(n-2) + n(n-1)^2 = n^3$.
 
-(b) For every $n \ge 2$, $\sqrt{n^2+4n-4} > n-2$ (since $8n-8 > 0$), so $\frac{n+2+\sqrt{n^2+4n-4}}{2} > n \ge 2 > 1$, proving $n\norm{Q_{\ge 3}(n)}_\infty = \frac{n+2+\sqrt{n^2+4n-4}}{4n}$. Strong duality holds via $U(1)^n \rtimes S_n$-twirling and Schur's lemma, and primal attainment follows by taking the top unit eigenvector $(u_0, u_1, u_1)^T$ of $M_3^{(q\ge 3)}(n)$ ($u_0^2 + 2u_1^2 = 1$), forming $\ket{w_a^{(q\ge 3)}} = u_0\ket{a,a,a} + \frac{u_1}{\sqrt{n-1}}\sum_{j\ne a}(\ket{j,a,j}+\ket{j,j,a}) \in U_a$, and setting $J^{(q\ge 3)*} = \sum_{a=1}^n \ketbra{w_a^{(q\ge 3)}}{w_a^{(q\ge 3)}}$. By $U(1)^n$ charge conservation, $\Tr_{\mathcal{Y}\mathcal{Z}}(\ketbra{w_a^{(q\ge 3)}}{w_a^{(q\ge 3)}})$ is diagonal with $(a,a)$ entry $u_0^2$ and $(j,j)$ entry $\frac{2u_1^2}{n-1}$ ($j \ne a$), summing over $a$ to $(u_0^2 + 2u_1^2)\Id_{\mathcal{X}} = \Id_{\mathcal{X}}$. Rationalizing the numerator of $\frac{1}{2}+\frac{1}{n} - \frac{n+2+\sqrt{n^2+4n-4}}{4n} = \frac{n+2-\sqrt{n^2+4n-4}}{4n}$ via $(n+2)^2 - (n^2+4n-4) = 8$ yields \eqref{eq:delta_F}.
+(b) Since $\sqrt{n^2+4n-4} > n-2$ for $n \ge 2$, $\frac{n+2+\sqrt{n^2+4n-4}}{2} > n \ge 2 > 1$, proving $n\norm{Q_{\ge 3}(n)}_\infty = \frac{n+2+\sqrt{n^2+4n-4}}{4n}$. Strong duality follows by $U(1)^n \rtimes S_n$-twirling and Schur's lemma, and primal attainment follows from the unit top eigenvector $(u_0, u_1, u_1)^T$ of $M_3^{(q\ge 3)}(n)$ ($u_0^2 + 2u_1^2 = 1$) via $\ket{w_a^{(q\ge 3)}} = u_0\ket{a,a,a} + \frac{u_1}{\sqrt{n-1}}\sum_{j\ne a}(\ket{j,a,j}+\ket{j,j,a}) \in U_a$ and $J^{(q\ge 3)*} = \sum_{a=1}^n \ketbra{w_a^{(q\ge 3)}}{w_a^{(q\ge 3)}}$, which has $\Tr_{\mathcal{Y}\mathcal{Z}}(J^{(q\ge 3)*}) = (u_0^2 + 2u_1^2)\Id_{\mathcal{X}} = \Id_{\mathcal{X}}$ by $U(1)^n$ charge conservation. Rationalizing $\frac{n+2-\sqrt{n^2+4n-4}}{4n}$ via $(n+2)^2 - (n^2+4n-4) = 8$ gives \eqref{eq:delta_F}.
 
-(c) For any measure-and-prepare channel $\Psi(\rho) = \sum_\omega \Tr(E_\omega\rho)\sigma_\omega$, Lemma~\ref{lem:moment} gives
+(c) The asymptotic limit $\lim_{M\to\infty}\overline{F}_{1\to M}(n;q) = \overline{F}_{\mathrm{MP}}(n;q)$ was established for all $q \ge 2$ in the proof of Theorem~\ref{thm:multicopy}(b). For any measure-and-prepare channel $\Psi(\rho) = \sum_\omega \Tr(E_\omega\rho)\sigma_\omega$, its Choi operator is $J(\Psi) = \sum_\omega E_\omega^T \otimes \sigma_\omega$. Since $\Tr[(A \otimes B)\ketbra{\Omega}{\Omega}] = \Tr(A^T B)$, we have $\Tr[(E_\omega^T \otimes \sigma_\omega)\ketbra{\Omega}{\Omega}] = \Tr(E_\omega \sigma_\omega)$, so Lemma~\ref{lem:moment} gives
 \begin{equation}
-\overline{F}(\Psi) = \frac{1}{n^2}\sum_\omega \Bigl[\Tr(E_\omega) + \Tr(E_\omega^T \sigma_\omega) - \sum_{i=1}^n (E_\omega)_{ii}(\sigma_\omega)_{ii}\Bigr].
+\label{eq:q3_mp_trace}
+\overline{F}(\Psi) = \sum_\omega \Tr\bigl[(E_\omega^T \otimes \sigma_\omega)\, M_q^{\mathrm{Choi}}(n)\bigr]
+= \frac{1}{n^2}\sum_\omega \Bigl[\Tr(E_\omega) + \Tr(E_\omega \sigma_\omega) - \sum_{i=1}^n (E_\omega)_{ii}(\sigma_\omega)_{ii}\Bigr].
 \end{equation}
-Writing $E_\omega^T = \sum_k \ketbra{u_k}{u_k}$ ($u_k \in \mathbb{C}^n$) and maximizing over pure $\sigma_\omega = \ketbra{v}{v}$ ($v \in \mathbb{C}^n$, $\norm{v}_2 = 1$), the triangle inequality and Cauchy-Schwarz give
+Writing $E_\omega = \sum_k \ketbra{u_k}{u_k}$ ($u_k \in \mathbb{C}^n$) and maximizing over pure $\sigma_\omega = \ketbra{v}{v}$ ($v \in \mathbb{C}^n$, $\norm{v}_2 = 1$), the triangle inequality and Cauchy-Schwarz give
 \begin{equation}
-\bra{v}E_\omega^T\ket{v} - \sum_{i=1}^n (E_\omega)_{ii}|v_i|^2
-\le \sum_k \Biggl[\biggl(\sum_{i=1}^n |u_{k,i}||v_i|\biggr)^2 - \sum_{i=1}^n |u_{k,i}|^2|v_i|^2\Biggr]
+\bra{v}E_\omega\ket{v} - \sum_{i=1}^n (E_\omega)_{ii}\lvert v_i\rvert^2
+\le \sum_k \Biggl[\biggl(\sum_{i=1}^n \lvert u_{k,i}\rvert\lvert v_i\rvert\biggr)^2 - \sum_{i=1}^n \lvert u_{k,i}\rvert^2\lvert v_i\rvert^2\Biggr]
 \le \Bigl(1-\frac{1}{n}\Bigr)\Tr(E_\omega),
 \end{equation}
-just as in \eqref{eq:mp_cs}. Summing over $\omega$ gives $\overline{F}(\Psi) \le \frac{1}{n^2}(2-\frac{1}{n})n = \frac{2}{n}-\frac{1}{n^2}$, attained by $E_y = \frac{n}{q^n}\phi_y^{(q)}$ and $\sigma_y = \phi_y^{(q)}$.
+just as in \eqref{eq:mp_cs}. Summing over $\omega$ gives $\overline{F}(\Psi) \le \frac{1}{n^2}(2-\frac{1}{n})n = \frac{2}{n}-\frac{1}{n^2}$, attained by $E_y = \frac{n}{q^n}\phi_y^{(q)}$ and $\sigma_y = \phi_y^{(q)}$ (for which $\Tr(E_y \sigma_y) = \frac{n}{q^n}$ and $\sum_i (E_y)_{ii}(\sigma_y)_{ii} = \frac{1}{q^n}$).
 \end{proof}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig3_multicopy_qary.pdf}
-\caption{Multi-copy cloning hierarchy, phase-alphabet dichotomy, and exact $B_n$ spectrum. (a) Optimal fidelities across $M \in \{2,3,\infty\}$ and phase alphabets $q=2$ versus $q \ge 3$ (Theorems~\ref{thm:spectrum}, \ref{thm:multicopy}, \ref{thm:qary}). (b) All six nonzero rational eigenvalue branches of $nQ(n)$ from Table~\ref{tab:spectrum}, highlighting the exact top spectral gap $\frac{1}{n}$ for all $n \ge 4$ ($\frac{1}{6}$ at $n=3$).}
+\caption{Cloning hierarchy, phase-alphabet dichotomy, and binary spectrum. (a) Analyzed cloning and estimation fidelities across $M \in \{2,3,\infty\}$ for $q=2$ and $M \in \{2,\infty\}$ for $q \ge 3$ (Theorems~\ref{thm:spectrum}, \ref{thm:sdp_money}, \ref{thm:multicopy}, \ref{thm:qary}). (b) All six nonzero rational eigenvalue branches of $nQ(n)$ from Table~\ref{tab:spectrum}, with the shaded region indicating the exact top spectral gap ($\frac{1}{6}$ at $n=3$ and $\frac{1}{n}$ for all $n \ge 4$).}
 \label{fig:multicopy}
 \end{figure}
 
-Figure~\ref{fig:multicopy} visualizes the full hierarchy of optimal fidelities across $M$ and $q$ together with the nonzero spectrum of $nQ(n)$, and Table~\ref{tab:numerics} reports high-precision values cross-checked against our 50-digit arbitrary-precision suite.
+Figure~\ref{fig:multicopy} summarizes the analyzed fidelity curves and nonzero spectrum of $nQ(n)$, and Table~\ref{tab:numerics} reports rounded high-precision values across even dimensions.
 
 \begin{table}[t]
 \centering
-\caption{Exact cloning fidelities and hidden-matching error-tolerance thresholds for even dimensions $n \in \{4,6,8,10,12,14,16,20,50,100\}$ (rounded to five decimal places for fidelities and three decimal places for percentages from 50-digit \texttt{mpmath} values in \texttt{verify/hp\_values.json}).}
+\caption{Cloning fidelities and hidden-matching error-tolerance thresholds for even dimensions $n \in \{4,6,8,10,12,14,16,20,50,100\}$ (rounded to five decimal places for fidelities and three decimal places for percentages from 50-digit \texttt{mpmath} calculations serialized in \texttt{verify/hp\_values.json}).}
 \label{tab:numerics}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}rccccccc@{}}
 \toprule
-$n$ & $\overline{F}_{1\to 2}(q=2)$ & $\overline{F}_{1\to 2}(q\ge 3)$ & $\overline{F}_{1\to 3}(q=2)$ & $\overline{F}_{\mathrm{MP}}(q=2)$ & $e_{\mathrm{opt}}^{\mathrm{HM}}$ (\%) & $e_{\min}(\frac{997}{999})$ (\%) & $e_{\mathrm{opt}}^{\mathrm{HM},(3)}$ (\%) \\
+$n$ & $\overline{F}_{1\to 2}(q=2)$ & $\overline{F}_{1\to 2}(q\ge 3)$ & $\overline{F}_{1\to 3}(q=2)$ & $\overline{F}_{\mathrm{MP}}(q=2)$ & $e_{\mathrm{opt}}^{\mathrm{HM}}$ (\%) & $e_{\min}(n,\tfrac{2}{999})$ (\%) & $e_{\mathrm{opt}}^{\mathrm{HM},(3)}$ (\%) \\
 \midrule
 4   & 0.75000 & 0.70572 & 0.71713 & 0.62500 & 16.667 & 16.633 & 18.858 \\
 6   & 0.66667 & 0.64514 & 0.60550 & 0.44444 & 20.000 & 19.960 & 23.670 \\
@@ -667,79 +718,79 @@ $\infty$ & 0.50000 & 0.50000 & 0.33333 & 0.00000 & 25.000 & 24.950 & 33.333 \\
 \section{Conclusion}
 \label{sec:conclusion}
 
-By combining the exact two-copy Choi moment identity of Lemma~\ref{lem:moment} with the representation theory of the hyperoctahedral group $B_n = (\mathbb{Z}_2)^n \rtimes S_n$, we have resolved both conjectures of Amiri and Arrazola \cite{AmiriArrazola2017} unconditionally across all dimensions. Every $n \ge 2$ satisfies $n\norm{Q(n)}_\infty = \frac{1}{2}+\frac{1}{n}$ with complete seven-branch spectrum (Theorem~\ref{thm:spectrum}), attained with uniform per-state fidelity by the explicit $n$-Kraus $B_n$-covariant cloner $\Psi_n^*$ (Theorem~\ref{thm:sdp_money}). For every even dimension $n \ge 4$, this establishes the exact single-game hidden-matching noise-tolerance threshold $e_{\mathrm{opt}}^{\mathrm{HM}}(n) = \frac{1}{4}-\frac{1}{4(n-1)}$ and proves that the protocol threshold converges to the fundamental $25\%$ limit as $n \to \infty$ and auxiliary overhead $\epsilon_r \to 0^+$ (and to $\frac{997}{3996} \approx 24.950\%$ for fixed $\epsilon_r = 2/999$).
-
-Beyond the symmetric two-verifier setting, the same $B_n$ framework yields the exact cubic Pareto frontier $(F,G)$ for asymmetric cloning for all $n \ge 2$ (Theorem~\ref{thm:pareto}), uncovers an exact pure-isometry $1 \to 3$ optimal binary cloner with $\overline{F}_{1\to 3}(n;q=2) = \frac{n+6+\sqrt{n^2+12n-12}}{6n}$ alongside the exact measure-and-prepare limit $\frac{3}{n}-\frac{2}{n^2}$ and all-$M$ asymptotic thresholds $\frac{M-1}{2M}$ (Theorem~\ref{thm:multicopy}), and proves an exact algebraic dichotomy separating $q=2$ from all $q \ge 3$ phase alphabets (Theorem~\ref{thm:qary}). All algebraic, spectral, Sylvester, and trace-preservation certificates are independently reproduced across exact rational arithmetic, 50-digit \texttt{mpmath} checks, adversarial test controls, and a Lean 4.36.0 formalization detailed in Appendix~\ref{app:repro}.
+Hyperoctahedral representation theory yields a unified analysis of cloning, state estimation, and counterfeiting security for discrete phase-state ensembles. Beyond the symmetric $1 \to 2$ binary cloning bound independently established in \cite{TruReturing2026}, our results provide the full seven-branch spectrum and spectral gaps of $nQ(n)$ (Theorem~\ref{thm:spectrum}), a self-contained coherent-attack security proof for Amiri and Arrazola's hidden-matching quantum money scheme across all even $n \ge 4$ confirming the asymptotic $25\%$ noise-tolerance threshold as $n \to \infty$ and $\epsilon_r \to 0^+$ (Theorem~\ref{thm:sdp_money}), the exact cubic asymmetric Pareto frontier $(F,G)$ with proved strict concavity (Theorem~\ref{thm:pareto}), the unique pure-isometry $1 \to 3$ binary cloner together with the $1 \to \infty$ estimation limit $\frac{3}{n}-\frac{2}{n^2}$ and all-$M$ thresholds $\frac{M-1}{2M}$ (Theorem~\ref{thm:multicopy}), and the two-copy Choi moment dichotomy separating $q=2$ from all $q \ge 3$ phase alphabets (Theorem~\ref{thm:qary}). Appendix~\ref{app:repro} documents the companion verification repository and distinguishes paper-level analytical proofs from finite-dimensional computational checks and machine-checked Lean 4.36.0 algebraic certificates.
 
 \appendix
 
-\section{Reproducibility and Multi-Layer Verification Ledger}
+\section{Companion Verification Repository and Coverage Matrix}
 \label{app:repro}
 
-The complete companion verification repository is publicly available under the MIT License at \url{https://github.com/lluiseriksson/amiri-arrazola-quantum-money}. Every mathematical theorem in this paper is proved analytically in the main text; the companion repository provides four independent computational and formal verification layers plus automated manuscript-parity checking, summarized in Table~\ref{tab:layers}.
+The companion verification repository is publicly available under the MIT License at \url{https://github.com/lluiseriksson/amiri-arrazola-quantum-money}. Every main theorem in Sections~\ref{sec:prelim} to \ref{sec:qary} is proved analytically in the text. The repository provides supplementary finite-dimensional exact-rational checks, arbitrary-precision numerical evaluations, matrix-level regression tests, and machine-checked Lean 4.36.0 proofs of 21 selected algebraic identities. Table~\ref{tab:layers} documents the exact implemented scope of each component, and Table~\ref{tab:lean} inventories all 21 audited Lean theorems alongside their exact types and axiom sets.
 
 \begin{table}[t]
 \centering
-\caption{Exact verification coverage across the five layers of the companion repository.}
+\caption{Implemented verification components in the companion repository, distinguishing mathematical checks from finite-dimensional regression tests and editorial scripts.}
 \label{tab:layers}
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{6.6cm} @{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{6.7cm} @{}}
 \toprule
-Layer / File & Tooling & Exact Verification Scope \\
+Component / File & Tooling & Exact Implemented Scope \\
 \midrule
-1. Exact rational / symbolic \newline \texttt{verify/verify\_zero\_float.py} & Python \texttt{fractions}, \texttt{sympy}, AST audit \texttt{(0,0,0)} & Exact integer/rational verification of 8 symbolic and finite-$n$ certificates: exact Choi moment identities ($n \le 5$, $q \in \{2,3,4\}$), exact $B_n$ spectrum of $nQ(n)$ ($n=2,3,4$), Kraus TP and uniform fidelity ($n=2,3,4,5$), asymmetric cubic factorization and endpoint identities, $1\to 3$ $W_0$/$W_2$ quotient matrices and Sylvester polynomial division, $q\ge 3$ spectrum ($n=2,3,4$), and rationalized gap $\Delta F(n)$. Zero floating-point literals, calls, or imports verified by AST inspection. \\
+1. Exact rational checks \newline \texttt{verify/verify\_zero\_float.py} & Python \texttt{fractions} and standard library (no \texttt{sympy}); AST check \texttt{(0,0,0)} & Verifies 8 finite-dimensional and exact-interpolation certificates: Choi moments ($n=2,\dots,5$, $q \in \{2,3,4\}$); full binary spectrum of $nQ(n)$ ($n=2,\dots,5$); Kraus TP and uniform fidelity ($n=2,\dots,6$); hidden-matching thresholds (even $n=4,\dots,100$); asymmetric cubic determinant on 42 $(n,\lambda)$ pairs via exact polynomial interpolation; polynomial division of the hard-coded $W_2$ quotient matrix; $q \ge 3$ $3\times 3$ charpoly and multiplicity sum; and Gram-matrix $1\to M$ identity. The AST check verifies absence of float literals, specified float imports, and named float calls in this script. \\
 \addlinespace
-2. 50-digit precision \newline \texttt{verify/hp\_check.py} & Python \texttt{mpmath} (50 decimal digits) & High-precision numerical cross-checks of all entries in Table~\ref{tab:numerics}, Pareto frontier samples $(F,G,p_{\mathrm{Ver}_1},p_{\mathrm{Ver}_2})$ at $n \in \{4,6,14\}$, Sylvester $D_4(W_0^{\max}) > 0$ for $n=3,\dots,14$, and protocol asymptotic limits; outputs \texttt{verify/hp\_values.json}. \\
+2. High-precision arithmetic \newline \texttt{verify/hp\_check.py} & Python \texttt{mpmath} (50-digit internal precision) & Evaluates closed-form formulas for Table~\ref{tab:numerics}, Pareto samples at $n \in \{4,6,14\}$, Sylvester $D_4(W_0^{\max}) > 0$ for every $n=3,\dots,14$ (plus boundary $D_4(6)=0$ at $n=2$), and closed-form asymptotic limits; serializes 12 to 15 significant digits to \texttt{verify/hp\_values.json}. \\
 \addlinespace
-3. Adversarial test suite \newline \texttt{tests/test\_all.py} & \texttt{pytest -v -W error} (6 test suites) & Full matrix-level eigenvalue checks of $Q(n)$, $Q_\lambda(n)$, $Q^{(1\to 3)}(n)$, and $Q_{\ge 3}(n)$ at small $n$, explicit Kraus channel simulation on all $2^n$ binary states, plus 5 adversarial negative controls (perturbed eigenvalues, non-TP Kraus perturbation, wrong cubic coefficient, invalid $n=2$ Sylvester assumption, and $q=2$ vs.\ $q=3$ mismatch). \\
+3. Matrix regression tests \newline \texttt{tests/test\_all.py} & \texttt{pytest -v -W error} (6 test functions) & Numerical diagonalization of full operators $Q(n)$, $Q_\lambda(n)$, $Q^{(1\to 3)}(n)$, $Q^{(1\to 4)}(n)$, and $Q_{\ge 3}(n)$ at small $n$; direct check of $V_n^{(1\to 3)}$ Choi eigenvector residual and per-state fidelity on all $2^n$ binary states ($n \le 4$); direct check of the complex $q=3,4$ measure-and-prepare trace formula \eqref{eq:q3_mp_trace} ($n=2,3$); and 5 boundary/contrast checks ($n=2$ zero error, universal-cloning gap, $q=4$ complex state under $\Psi_4^*$, depolarizing mixture drop, and $W_2$ tie at $n=2$ vs.\ strict gap for $n=3,\dots,6$). \\
 \addlinespace
-4. Formal kernel proofs \newline \texttt{lean/AmiriArrazola.lean} \newline \texttt{lean/AuditAxioms.lean} & Lean 4.36.0 (\texttt{Init}-only, \texttt{-DwarningAsError=true}) & 827 lines, 21 machine-checked theorems using constructive polynomial reflection; zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or \texttt{Classical.choice}. All 21 theorems depend only on standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$. \\
+4. Formal algebraic proofs \newline \texttt{lean/AmiriArrazola.lean} \newline \texttt{lean/AuditAxioms.lean} & Lean 4.36.0 (\texttt{Init}-only, \texttt{-DwarningAsError=true}) & 804 lines in \texttt{AmiriArrazola.lean} (23 public theorems: 2 polynomial-reflection infrastructure theorems plus 21 audited mathematical identities) and 23 lines in \texttt{AuditAxioms.lean} (827 lines total). Zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or \texttt{Classical.choice}; 19 audited theorems use $\{\texttt{propext}, \texttt{Quot.sound}\}$ and 2 use $\{\texttt{propext}\}$. \\
 \addlinespace
-5. Manuscript parity \newline \texttt{scripts/check\_tex\_parity.py} \newline \texttt{scripts/make\_figures.py} & Python + \texttt{mpmath} + \texttt{matplotlib} + \texttt{pdflatex} & Parses actual cells of Table~\ref{tab:numerics} and inline constants against \texttt{verify/hp\_values.json} and \texttt{verify/certificates.json}, enforces ASCII author branding, zero prose dashes, and zero local path leaks; regenerates Figures~\ref{fig:thresholds} to \ref{fig:multicopy} at 300 DPI. \\
+5. Figures and table parity \newline \texttt{scripts/make\_figures.py} \newline \texttt{scripts/check\_tex\_parity.py} & \texttt{mpmath}, \texttt{matplotlib}, Python & Generates vector PDFs and 300-DPI PNGs for Figures~\ref{fig:thresholds} to \ref{fig:multicopy}. \texttt{check\_tex\_parity.py} parses all 11 rows (77 cells) of Table~\ref{tab:numerics} and selected inline constants against \texttt{verify/hp\_values.json}, verifies the Figure 3(b) gap formula and Table 2 heading, and confirms presence of all 21 audited Lean identifiers and 8 certificate keys. Separate editorial checks enforce ASCII author metadata and dash-free prose. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Lean 4.36.0 formalization scope and axiom audit}
+\subsection{Coverage boundary and Lean 4.36.0 theorem inventory}
 
-Table~\ref{tab:lean} inventories all 21 exported Lean 4.36.0 theorems in \texttt{AmiriArrazola.lean} together with the exact axioms reported by \texttt{\#print axioms} in \texttt{AuditAxioms.lean} (both in \texttt{lean/}), maintaining complete transparency between machine-checked algebraic certificates and paper-level analytical arguments. Analytical steps in Hilbert-space operator theory (representation-theoretic block decomposition, $B_n$ and $U(1)^n$ twirling, Schur's lemma, Perron-Frobenius group averaging, and Danskin's envelope theorem) are proved analytically in Sections~\ref{sec:prelim} to \ref{sec:qary}, while every algebraic multiplicity identity, characteristic polynomial factorization, explicit eigenvector equation, Kraus trace-preservation identity, error-threshold identity, Sylvester determinant division and integer positivity certificate, all-$M$ sandwich consistency, and $q=2$ versus $q\ge 3$ rationalized gap identity is formally checked in Lean 4.36.0 for all symbolic integers $n$ (and $t, M, a, b$).
+All analytical operator-theoretic arguments in Sections~\ref{sec:prelim} to \ref{sec:qary} are proved directly in the text: the two-copy Choi moment derivation, $B_n$ and $U(1)^n$ block decompositions, $H_3$, $W_{\{i,j,k\}}$, and $M_3(\lambda)$ spectra, $B_n$-twirling and Schur's lemma, the trace-nonincreasing conditional Choi bound, Azuma-Hoeffding martingale and without-replacement sampling concentration, the second-order perturbation proof of $h_n''(\lambda) > 0$, Danskin's envelope theorem, $W_0$ irreducibility and Perron-Frobenius orbit reduction, real-root Sylvester evaluation at $t = W_0^{\max}(n)$, trace preservation for the asymmetric, $1 \to 3$, and $q \ge 3$ cloners, and quantum de Finetti cloning-estimation equivalence.
+
+Table~\ref{tab:lean} lists the exact 21 mathematical theorems formally checked in \texttt{AmiriArrazola.lean} and audited by \texttt{AuditAxioms.lean}. In particular, note that \texttt{sylvester\_all\_four\_minors\_pos} proves positivity of $D_1(t), D_2(t), D_3(t)$ and the division \emph{remainder} $2(n-2)(nt-12)$ over $\mathbb{Z}$ for $n \ge 3$ and $t \ge n+4$ (it does not claim $D_4(t) > 0$ for arbitrary integer $t \ge n+4$, since $D_4(n+4) = -8(n-2) < 0$; evaluating \eqref{eq:sylv_4} at the real root $t = W_0^{\max}(n) > n+4$, where $t^2-(n+6)t+12=0$, is the paper-level step in Theorem~\ref{thm:multicopy}(a)).
 
 \begin{table}[t]
 \centering
-\caption{Complete inventory of all 21 theorems formally proved in \texttt{lean/AmiriArrazola.lean} (Lean 4.36.0, \texttt{Init}-only, \texttt{-DwarningAsError=true}) and audited by \texttt{lean/AuditAxioms.lean}. Matrix identities are encoded over \texttt{Int} via positive diagonal conjugation eliminating square roots.}
+\caption{Exact inventory of the 21 mathematical theorems audited by \texttt{lean/AuditAxioms.lean} (out of 23 public theorems in \texttt{lean/AmiriArrazola.lean}; the remaining 2 are reflection lemmas \texttt{evalPoly4\_normExpr4} and \texttt{expr4\_eq\_of\_norm}). Matrix identities are encoded over \texttt{Int} via positive diagonal conjugation.}
 \label{tab:lean}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{6.9cm} >{\raggedright\arraybackslash}p{3.2cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{7.1cm} >{\raggedright\arraybackslash}p{3.2cm} @{}}
 \toprule
-Lean Theorem Identifier & Paper Result & Axioms Used \\
+Lean Theorem Identifier & Exact Formalized Statement & Axioms Used \\
 \midrule
-\texttt{mult\_sum\_q2} & Thm.~\ref{thm:spectrum} ($n^3$ multiplicity sum, all $n$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{charpoly\_M4\_sym\_factor} & Thm.~\ref{thm:spectrum} ($\det(tI_4-\widetilde{H}_4)=t(t-2)(t-n)(t-n-2)$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{eigenvector\_M4\_top\_row1..4} (4 thms.) & Thm.~\ref{thm:spectrum} (all 4 rows of $\widetilde{H}_4 \tilde{v}^* = (n+2)\tilde{v}^*$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{top\_eig\_dominates\_all} & Thm.~\ref{thm:spectrum} ($n+2$ dominates all other eigenvalues, $n \ge 2$) & $\{\texttt{propext}\}$ \\
-\texttt{cloner\_1to2\_tp\_identity} & Thm.~\ref{thm:sdp_money}(b) ($\sum_a K_a^\dagger K_a = \Id_n$ numerator identity) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{hm\_error\_threshold\_exact} & Thm.~\ref{thm:sdp_money}(c) ($\frac{n}{2(n-1)}(1-(\frac{1}{2}+\frac{1}{n})) = \frac{1}{4}-\frac{1}{4(n-1)}$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{hm\_error\_strictly\_below\_univ} & Thm.~\ref{thm:sdp_money}(c) (cross-multiplied gap $(n-2)(n+1) < n(n-1)$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{asymmetric\_charpoly\_exact} & Thm.~\ref{thm:pareto}(a) (homogenized $\det(tI_4-\widetilde{M}_4(n,\lambda)) = t P_n(t,\lambda)$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{asymmetric\_cubic\_sym\_factor} & Thm.~\ref{thm:pareto}(c) ($P_n(t,\frac{1}{2})$ exact 3-root factorization) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{asymmetric\_endpoint\_identity} & Thm.~\ref{thm:pareto}(c) ($P_n(n,\lambda)$ and $t=n$ slope numerator identity) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{sylvester\_D4\_division\_identity} & Thm.~\ref{thm:multicopy}(a) ($D_4(t)$ exact polynomial division \eqref{eq:sylv_4}) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{W0\_quadratic\_at\_n\_plus\_4} & Thm.~\ref{thm:multicopy}(a) ($(n+4)^2-(n+6)(n+4)+12 = -2(n-2)$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{sylvester\_all\_four\_minors\_pos} & Thm.~\ref{thm:multicopy}(a) ($D_1,D_2,D_3,D_4 > 0$ for integer $n \ge 3$, $t \ge n+4$) & $\{\texttt{propext}\}$ \\
-\texttt{all\_M\_sandwich\_consistent} & Thm.~\ref{thm:multicopy}(c) (all-$M$ sandwich inequality consistency, $M,n \ge 2$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{mult\_sum\_q3} & Thm.~\ref{thm:qary}(a) ($q\ge 3$ $n^3$ multiplicity sum, all $n$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{charpoly\_M3\_q3\_factor} & Thm.~\ref{thm:qary}(a) ($\det(tI_3-\widetilde{M}_3^{(q\ge 3)}) = (t-n)(t^2-(n+2)t+2)$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{q3\_cloning\_gap\_rationalized} & Thm.~\ref{thm:qary}(b) (exact rationalized $(n+2)^2-(n^2+4n-4)=8$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
-\texttt{mp\_q2\_vs\_q3\_gap} & Thm.~\ref{thm:qary}(c) ($\overline{F}_{\mathrm{MP}}(q=2) - \overline{F}_{\mathrm{MP}}(q\ge 3) = \frac{n-1}{n^2} > 0$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{mult\_sum\_q2} & Thm.~\ref{thm:spectrum}: cleared-denominator $n^3$ multiplicity sum ($6n^3$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{charpoly\_M4\_sym\_factor} & Thm.~\ref{thm:spectrum}: $\det(tI_4-\widetilde{H}_4)=t(t-2)(t-n)(t-n-2)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{eigenvector\_M4\_top\_row1..4} (4) & Thm.~\ref{thm:spectrum}: all 4 rows of $\widetilde{H}_4 \tilde{v}^* = (n+2)\tilde{v}^*$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{top\_eig\_dominates\_all} & Thm.~\ref{thm:spectrum}: $n+2 \ge \max(n,4,3,2,1,0)$ for integer $n \ge 2$ & $\{\texttt{propext}\}$ \\
+\texttt{cloner\_1to2\_tp\_identity} & Thm.~\ref{thm:sdp_money}(b): scalar numerator identity for $\sum_a K_a^\dagger K_a = \Id_n$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{hm\_error\_threshold\_exact} & Thm.~\ref{thm:sdp_money}(c): cleared-denominator single-game threshold identity & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{hm\_error\_strictly\_below\_univ} & Thm.~\ref{thm:sdp_money}(c): cross-multiplied gap $(n-2)(n+1) < n(n-1)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{asymmetric\_charpoly\_exact} & Thm.~\ref{thm:pareto}(a): homogenized $\det(tI_4-\widetilde{M}_4(n,\lambda)) = t P_n(t,\lambda)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{asymmetric\_cubic\_sym\_factor} & Thm.~\ref{thm:pareto}(c): $4 P_n(t,\frac{1}{2}) = (t-1)(2t-n)(2t-n-2)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{asymmetric\_endpoint\_identity} & Thm.~\ref{thm:pareto}(c): $t=n$ numerator identity for $P_n(n,\lambda)$ and $t'_{\max}(n,1^-)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{sylvester\_D4\_division\_identity} & Thm.~\ref{thm:multicopy}(a): $D_4(t)$ exact polynomial division \eqref{eq:sylv_4} & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{W0\_quadratic\_at\_n\_plus\_4} & Thm.~\ref{thm:multicopy}(a): $(n+4)^2-(n+6)(n+4)+12 = -2(n-2)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{sylvester\_all\_four\_minors\_pos} & Thm.~\ref{thm:multicopy}(a): $D_1,D_2,D_3 > 0$ and remainder $2(n-2)(nt-12) > 0$ ($n \ge 3, t \ge n+4$ in $\mathbb{Z}$) & $\{\texttt{propext}\}$ \\
+\texttt{all\_M\_sandwich\_consistent} & Thm.~\ref{thm:multicopy}(c): lower-bound $\le$ upper-bound inequalities ($M,n \ge 2$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{mult\_sum\_q3} & Thm.~\ref{thm:qary}(a): $3n + n(n-1)^2 + 2n(n-2) = n^3$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{charpoly\_M3\_q3\_factor} & Thm.~\ref{thm:qary}(a): $\det(tI_3-\widetilde{M}_3^{(q\ge 3)}) = (t-n)(t^2-(n+2)t+2)$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{q3\_cloning\_gap\_rationalized} & Thm.~\ref{thm:qary}(b): $(n+2)^2-(n^2+4n-4)=8$ & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+\texttt{mp\_q2\_vs\_q3\_gap} & Thm.~\ref{thm:qary}(c): $(3n-2) - (2n-1) = n - 1 > 0$ ($n \ge 2$) & $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Exact reproduction commands}
+\subsection{Reproduction commands and CI scope}
 
-From the root of the companion repository, every verification layer reproduces deterministically via:
+GitHub Actions CI (pinned Python dependencies in \texttt{.github/workflows/ci.yml} plus Lean 4.36.0 via \texttt{elan}) executes the following commands automatically on every push; \texttt{pdflatex} compilation of \texttt{paper/main.tex} is run separately outside CI:
 \begin{verbatim}
 python -W error verify/verify_zero_float.py
 python -W error verify/hp_check.py
@@ -755,6 +806,16 @@ python -W error scripts/check_tex_parity.py
 R.~Amiri and J.~M.~Arrazola,
 \emph{Quantum money with nearly optimal error tolerance},
 Phys.\ Rev.\ A \textbf{95}, 062334 (2017).
+
+\bibitem{BaeAcin2006}
+J.~Bae and A.~Ac\'in,
+\emph{Asymptotic quantum cloning is state estimation},
+Phys.\ Rev.\ Lett.\ \textbf{97}, 030402 (2006).
+
+\bibitem{BardenetMaillard2015}
+R.~Bardenet and O.-A.~Maillard,
+\emph{Concentration inequalities for sampling without replacement},
+Bernoulli \textbf{21}, 1361 to 1385 (2015).
 
 \bibitem{BarYossef2004}
 Z.~Bar-Yossef, T.~S.~Jayram, and I.~Kerenidis,
@@ -776,10 +837,10 @@ D.~Bru\ss, M.~Cinchetti, G.~M.~D'Ariano, and C.~Macchiavello,
 \emph{Phase-covariant quantum cloning},
 Phys.\ Rev.\ A \textbf{62}, 012302 (2000).
 
-\bibitem{CrokeKent2012}
-S.~Croke and A.~Kent,
-\emph{Security details for bit commitment by transmitting measurement outcomes},
-Phys.\ Rev.\ A \textbf{86}, 052309 (2012).
+\bibitem{Durt2005}
+T.~Durt, J.~Fiur\'a\v{s}ek, and N.~J.~Cerf,
+\emph{Economical quantum cloning in any dimension},
+Phys.\ Rev.\ A \textbf{72}, 052322 (2005).
 
 \bibitem{Fan2003}
 H.~Fan, H.~Imai, K.~Matsumoto, and X.-B.~Wang,
@@ -796,10 +857,35 @@ M.~Georgiou and I.~Kerenidis,
 \emph{New constructions for quantum money},
 in \emph{10th Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2015)}, LIPIcs \textbf{44}, pp.\ 92 to 110 (2015).
 
+\bibitem{Guan2018}
+J.-Y.~Guan, J.~M.~Arrazola, R.~Amiri, W.~Zhang, H.~Li, L.~You, Z.~Wang, Q.~Zhang, and J.-W.~Pan,
+\emph{Experimental preparation and verification of quantum money},
+Phys.\ Rev.\ A \textbf{97}, 032338 (2018).
+
+\bibitem{Hoeffding1963}
+W.~Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+J.\ Am.\ Stat.\ Assoc.\ \textbf{58}, 13 to 30 (1963).
+
+\bibitem{HorodeckiShorRuskai2003}
+M.~Horodecki, P.~W.~Shor, and M.~B.~Ruskai,
+\emph{Entanglement breaking channels},
+Rev.\ Math.\ Phys.\ \textbf{15}, 629 to 641 (2003).
+
 \bibitem{KeylWerner1999}
 M.~Keyl and R.~F.~Werner,
 \emph{Optimal cloning of pure states, testing single clones},
 J.\ Math.\ Phys.\ \textbf{40}, 3283 to 3299 (1999).
+
+\bibitem{Kumar2019}
+N.~Kumar,
+\emph{Practically feasible robust quantum money with classical verification},
+Cryptography \textbf{3}, 26 (2019), arXiv:1908.04114.
+
+\bibitem{Macchiavello2003}
+C.~Macchiavello,
+\emph{Optimal estimation of multiple phases},
+Phys.\ Rev.\ A \textbf{67}, 062302 (2003).
 
 \bibitem{Pastawski2012}
 F.~Pastawski, N.~Y.~Yao, L.~Jiang, M.~D.~Lukin, and J.~I.~Cirac,
@@ -810,6 +896,12 @@ Proc.\ Natl.\ Acad.\ Sci.\ U.S.A.\ \textbf{109}, 16079 to 16082 (2012).
 V.~Scarani, S.~Iblisdir, N.~Gisin, and A.~Ac\'in,
 \emph{Quantum cloning},
 Rev.\ Mod.\ Phys.\ \textbf{77}, 1225 to 1256 (2005).
+
+\bibitem{TruReturing2026}
+The Omega Institute (TruReturing),
+\emph{Amiri-Arrazola hidden-matching cloning bound (op-aa1610)},
+preregistration issue \#24701 (31 October 2026) and Lean formalization (merged 28 November 2026),
+\url{https://www.trureturing.org/research/op-aa1610/}.
 
 \bibitem{Watrous2018}
 J.~Watrous,

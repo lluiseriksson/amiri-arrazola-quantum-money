@@ -124,6 +124,14 @@ def main() -> None:
     ]
     assert sorted(certs.keys()) == expected_keys
 
+    # 6. Verify corrected Table 2 heading, Fig 3(b) spectral-gap shading formula, and hp_check n=2..14 range
+    assert r"e_{\min}(n,\tfrac{2}{999})" in tex, "Missing corrected Table 2 heading e_min(n, 2/999)"
+    assert r"e_{\min}(\frac{997}{999})" not in tex, "Old incorrect Table 2 heading still present"
+    fig_src = (ROOT / "scripts" / "make_figures.py").read_text(encoding="utf-8")
+    assert "top2 = [max(0.5, 2.0 / n) for n in ns_spec]" in fig_src, "Fig 3(b) top2 shading not fixed"
+    for n_req in range(2, 15):
+        assert str(n_req) in hp["table_all_n"], f"hp_values.json missing n={n_req} in table_all_n"
+
     print(
         f"TEX_PARITY_ALL_PASS rows_checked={rows_checked} "
         f"lean_theorems_checked={len(audited)} certs={len(certs)}/8"

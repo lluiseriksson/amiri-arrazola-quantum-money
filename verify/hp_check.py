@@ -125,7 +125,7 @@ def main():
     assert abs(100 * e_hm_univ(14) - mp.mpf("23.33333333333333")) < mp.mpf("1e-10")
 
     # Table 2: all n in {2, 3, 4, 5, 6, 7, 8, 10, 14} including odd n
-    for n in [2, 3, 4, 5, 6, 7, 8, 10, 14]:
+    for n in list(range(2, 15)):
         # Verify W0_max > W2_max for n >= 3 via exact 4x4 Sylvester determinant
         w0 = (n + 6 + mp.sqrt(n * n + 12 * n - 12)) / 2
         d4 = 2 * (n - 2) * (n * w0 - 12)

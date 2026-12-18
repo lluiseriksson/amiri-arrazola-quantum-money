@@ -172,6 +172,21 @@ def test_theorem4_1to3_isometric_cloner_and_all_M_bounds():
                     V[b * n * n + a * n + b, a] = c_off
                     V[b * n * n + b * n + a, a] = c_off
         assert np.allclose(V.T @ V, np.eye(n), atol=1e-13)
+        # Verify Choi eigenvector residual and exact uniform per-state fidelity on all 2^n binary states
+        u_star = V.T.reshape(-1) / np.sqrt(n)  # |u*> = (1/sqrt(n)) sum_a |a>_X (V|a>)_{Y1 Y2 Y3}
+        assert abs(float(np.linalg.norm(u_star)) - 1.0) < 1e-13
+        resid = float(np.linalg.norm((n * Q3) @ u_star - expected * u_star))
+        assert resid < 1e-11
+        if n <= 4:
+            for bits in range(1 << n):
+                phi = np.array([1.0 if ((bits >> i) & 1) == 0 else -1.0 for i in range(n)]) / np.sqrt(n)
+                psi_out = (V @ phi).reshape(n, n, n)
+                for axis in (0, 1, 2):
+                    # Marginal density matrix of output copy `axis`
+                    other = tuple(ax for ax in (0, 1, 2) if ax != axis)
+                    rho_r = np.tensordot(psi_out, psi_out, axes=(other, other))
+                    fid = float(phi @ rho_r @ phi)
+                    assert abs(fid - expected) < 1e-11
         # Check sandwich bounds for M=3
         lb = max(1 / 3 + 2 / (3 * n), 3 / n - 2 / (n * n))
         ub = 1 / 3 + 8 / (3 * n)
@@ -215,6 +230,36 @@ def test_theorem5_qary_dichotomy_and_full_spectrum():
         gap = (0.5 + 1.0 / n) - lam_plus
         assert abs(gap - 2.0 / (n * (n + 2 + np.sqrt(n * n + 4 * n - 4)))) < 1e-12
         assert gap > 0.0
+
+    # Verify complex q=3,4 measure-and-prepare trace formula Tr(E*sigma) (NOT Tr(E^T*sigma)) for n=2,3
+    for q in (3, 4):
+        omega = np.exp(2j * np.pi / q)
+        for n in (2, 3):
+            # Enumerate all q^n phase states
+            states = []
+            for idx in range(q**n):
+                tmp = idx
+                vec = np.empty(n, dtype=np.complex128)
+                for i in range(n):
+                    vec[i] = omega ** (tmp % q)
+                    tmp //= q
+                states.append(vec / np.sqrt(n))
+            # Covariant POVM E_y = (n/q^n) |phi_y><phi_y|, sigma_y = |phi_y><phi_y|
+            # Direct average fidelity over all x, y
+            direct_f = 0.0
+            trace_formula_f = 0.0
+            for y in states:
+                E_y = (n / (q**n)) * np.outer(y, y.conj())
+                sig_y = np.outer(y, y.conj())
+                trace_formula_f += float(np.real(
+                    np.trace(E_y) + np.trace(E_y @ sig_y) - np.sum(np.diag(E_y) * np.diag(sig_y))
+                )) / (n * n)
+                for x in states:
+                    ov = abs(np.vdot(x, y)) ** 2
+                    direct_f += (n / (q**n)) * (ov * ov) / (q**n)
+            expected_mp = 2.0 / n - 1.0 / (n * n)
+            assert abs(direct_f - expected_mp) < 1e-12
+            assert abs(trace_formula_f - expected_mp) < 1e-12
 
 
 def test_adversarial_negative_controls():

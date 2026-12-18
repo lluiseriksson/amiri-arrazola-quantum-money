@@ -1,26 +1,26 @@
-# Exact Hyperoctahedral Resolution of the Amiri-Arrazola Quantum Money Conjectures
+# Hyperoctahedral Cloning Theory for Discrete Phase States
 
-Companion multi-layer verification repository for:
+Companion verification repository for:
 
-> **Lluis Eriksson**, *Exact Hyperoctahedral Resolution of the Amiri-Arrazola Quantum Money Conjectures, Asymmetric Cloning Frontier, Multi-Verifier Cloning, and Phase-Alphabet Dichotomy* (December 2026).
+> **Lluis Eriksson**, *Hyperoctahedral Cloning Theory for Discrete Phase States: Hidden-Matching Quantum Money Security, Asymmetric Pareto Frontier, Isometric 1-to-3 Cloning, and Phase-Alphabet Dichotomy* (December 2026).
 
-## Main Results Resolved
+## Main Results
 
-1. **Theorem 1 (Complete B_n Spectrum, Conjecture C1):** Exact closed-form 7-branch spectrum of `n Q(n)` for all `n >= 2`, proving `n ||Q(n)||_inf = 1/2 + 1/n` unconditionally with exact top spectral gap `1/n` for all `n >= 4` (`1/6` at `n = 3`, `1/2` at `n = 2`).
-2. **Theorem 2 (Strong SDP Duality, Explicit Cloner, Conjecture C2):** Explicit `n`-Kraus `B_n`-covariant symmetric cloner attaining uniform per-state fidelity `1/2 + 1/n`, proving exact hidden-matching single-game threshold `1/4 - 1/(4(n-1))` for all even `n >= 4` (strictly below the Lemma 1 universal-cloning bound `1/4 - 1/(4(n+1))`) and `25%` asymptotic noise tolerance as `n -> inf, eps_r -> 0+` (`24.950%` under fixed `997/999`).
-3. **Theorem 3 (Asymmetric Cloning Pareto Frontier):** Exact cubic support function `P_n(t, lam) = 0` and closed-form frontier `(F, G)` for all `n >= 2` and `lam in [0, 1]`.
-4. **Theorem 4 (Isometric 1-to-3 Binary Cloning, Measure-and-Prepare, All-M Bounds):** Exact `1 -> 3` fidelity `(n + 6 + sqrt(n^2 + 12n - 12)) / (6n)` for all `n >= 2` via Perron-Frobenius orbit reduction and Sylvester's criterion, uniquely attained for `n >= 3` by a pure rank-1 Choi isometry `V_n^(1->3)`; exact MP limit `3/n - 2/n^2`; all-`M` sandwich bounds yielding asymptotic threshold `(M - 1) / (2M)`.
-5. **Theorem 5 (q=2 vs. q>=3 Phase-Alphabet Dichotomy):** Exact collapse of every `q >= 3` ensemble to continuous `U(1)^n` cloning with fidelity `(n + 2 + sqrt(n^2 + 4n - 4)) / (4n)`, strict binary gap `2 / (n(n + 2 + sqrt(n^2 + 4n - 4))) > 0`, and MP limit `2/n - 1/n^2`.
+1. **Theorem 3.1 (Full B_n Spectrum of n Q(n)):** Seven-branch rational spectrum, multiplicities, small-n degeneracies, and exact top spectral gap (`1/2` at `n=2`, `1/6` at `n=3`, `1/n` for `n >= 4`) for all `n >= 2`.
+2. **Theorem 3.2 (Symmetric Duality and Coherent-Attack Security):** Explicit `n`-Kraus `B_n`-covariant symmetric cloner plus a self-contained coherent-attack security proof for hidden-matching quantum money (even `n >= 4`) via trace-nonincreasing conditional Choi maps, a paired white-register Azuma-Hoeffding martingale, and without-replacement sampling concentration below `e_min(n, eps_r) = (1 - eps_r)(1/4 - 1/(4(n-1))) -> 25%` (`24.950%` under fixed `eps_r = 2/999`).
+3. **Theorem 4.1 (Asymmetric Cloning Pareto Frontier):** Exact cubic support function `P_n(t, lam) = 0`, second-order perturbation proof of `h_n''(lam) > 0`, and smooth strictly concave frontier `(F, G)` for all `n >= 3` (`(1, 1)` at `n = 2`).
+4. **Theorem 5.1 (Isometric 1-to-3 Cloner, 1-to-inf Estimation Limit, All-M Bounds):** Exact `1 -> 3` fidelity `(n + 6 + sqrt(n^2 + 12n - 12)) / (6n)` uniquely attained for `n >= 3` by a pure rank-1 Choi isometry `V_n^(1->3)`; exact `1 -> inf` cloning-estimation limit `3/n - 2/n^2`; all-`M` sandwich bounds yielding asymptotic threshold `(M - 1)/(2M)`.
+5. **Theorem 6.1 (q=2 vs. q>=3 Two-Copy Moment Dichotomy):** Exact collapse of two-copy Choi moments for all `q >= 3` to continuous `U(1)^n`, giving `1 -> 2` fidelity `(n + 2 + sqrt(n^2 + 4n - 4)) / (4n)`, strict binary gap `2 / (n(n + 2 + sqrt(n^2 + 4n - 4))) > 0`, and `1 -> inf` limit `2/n - 1/n^2`.
 
-## Verification Layers
+## Verification Components
 
-| Layer | Script / Module | Scope |
+| Component | Script / Module | Implemented Scope |
 |---|---|---|
-| 1. Exact rational / symbolic | `verify/verify_zero_float.py` | AST `(0,0,0)` zero-float audit + 8 exact certificates |
-| 2. 50-digit precision | `verify/hp_check.py` | `mpmath` 50-digit table, Pareto, and Sylvester checks |
-| 3. Adversarial test suite | `tests/test_all.py` | `pytest -v -W error` (6 suites + 5 negative controls) |
-| 4. Formal kernel proofs | `lean/AmiriArrazola.lean` | Lean 4.36.0 `Init`-only, 21 theorems, axioms subset of `{propext, Quot.sound}` |
-| 5. Manuscript parity | `scripts/check_tex_parity.py` | Parses Table 2 cells, inline constants, and Lean ledger against artifacts |
+| 1. Exact rational checks | `verify/verify_zero_float.py` | Python `fractions` + stdlib (no SymPy); AST `(0,0,0)` check + 8 finite-dimensional/interpolation certificates |
+| 2. High-precision arithmetic | `verify/hp_check.py` | `mpmath` 50-digit internal precision (`n=2..14` Sylvester checks, Table 2 values, Pareto samples) |
+| 3. Matrix regression tests | `tests/test_all.py` | `pytest -v -W error` (6 test functions incl. `V_n^(1->3)` residual/fidelity, complex `q=3,4` MP trace, 5 boundary checks) |
+| 4. Formal algebraic proofs | `lean/AmiriArrazola.lean` | Lean 4.36.0 `Init`-only (804 lines, 23 public theorems: 2 reflection lemmas + 21 audited mathematical identities in `AuditAxioms.lean`, axioms subset of `{propext, Quot.sound}`) |
+| 5. Figures and table parity | `scripts/make_figures.py`, `scripts/check_tex_parity.py` | Vector PDFs + 300-DPI PNGs, Table 2 (77 cells) parity, editorial checks |
 
 ## Reproduction
 
