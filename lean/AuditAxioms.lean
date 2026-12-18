@@ -1,0 +1,23 @@
+import AmiriArrazola
+
+#print axioms AmiriArrazola.mult_sum_q2
+#print axioms AmiriArrazola.charpoly_M4_sym_factor
+#print axioms AmiriArrazola.eigenvector_M4_top_row1
+#print axioms AmiriArrazola.eigenvector_M4_top_row2
+#print axioms AmiriArrazola.eigenvector_M4_top_row3
+#print axioms AmiriArrazola.eigenvector_M4_top_row4
+#print axioms AmiriArrazola.top_eig_dominates_all
+#print axioms AmiriArrazola.cloner_1to2_tp_identity
+#print axioms AmiriArrazola.hm_error_threshold_exact
+#print axioms AmiriArrazola.hm_error_strictly_below_univ
+#print axioms AmiriArrazola.asymmetric_charpoly_exact
+#print axioms AmiriArrazola.asymmetric_cubic_sym_factor
+#print axioms AmiriArrazola.asymmetric_endpoint_identity
+#print axioms AmiriArrazola.sylvester_D4_division_identity
+#print axioms AmiriArrazola.W0_quadratic_at_n_plus_4
+#print axioms AmiriArrazola.sylvester_all_four_minors_pos
+#print axioms AmiriArrazola.all_M_sandwich_consistent
+#print axioms AmiriArrazola.mult_sum_q3
+#print axioms AmiriArrazola.charpoly_M3_q3_factor
+#print axioms AmiriArrazola.q3_cloning_gap_rationalized
+#print axioms AmiriArrazola.mp_q2_vs_q3_gap

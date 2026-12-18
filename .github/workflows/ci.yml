@@ -1,0 +1,64 @@
+name: Multi-Layer Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scientific Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install sympy mpmath numpy pytest matplotlib
+      - name: Layer 1 - Exact zero-float symbolic verification
+        run: python -W error verify/verify_zero_float.py
+      - name: Layer 2 - 50-digit mpmath high-precision verification
+        run: python -W error verify/hp_check.py
+      - name: Layer 3 - Adversarial pytest suite
+        run: pytest -v -W error tests/test_all.py
+      - name: Layer 5a - Regenerate 300-DPI figures
+        run: python -W error scripts/make_figures.py
+      - name: Layer 5b - Manuscript parity and branding audit
+        run: python -W error scripts/check_tex_parity.py
+
+  lean-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Layer 4 - Build Lean 4.36.0 proofs and audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean > audit.out
+          cat audit.out
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          src = Path("AmiriArrazola.lean").read_text(encoding="utf-8")
+          src_nc = re.sub(r"/-.*?-/", "", src, flags=re.S)
+          src_nc = re.sub(r"--.*", "", src_nc)
+          for forbidden in ["sorry", "admit", "native_decide", "axiom "]:
+              assert forbidden not in src_nc, f"Forbidden token in Lean code: {forbidden}"
+          out = Path("audit.out").read_text(encoding="utf-8")
+          lines = [ln for ln in out.splitlines() if "depends on axioms:" in ln]
+          assert len(lines) == 21, f"Expected 21 audited theorems, got {len(lines)}"
+          allowed = {"propext", "Quot.sound"}
+          for ln in lines:
+              m = re.search(r"\[(.*)\]", ln)
+              assert m is not None, f"Unexpected axiom line: {ln}"
+              ax = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              assert ax.issubset(allowed), f"Disallowed axiom in: {ln}"
+          print("LEAN_CI_AUDIT_PASS 21/21 theorems <= {propext, Quot.sound}")
+          PY
